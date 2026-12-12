@@ -1,0 +1,227 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  Outlet,
+  Link,
+  createRootRouteWithContext,
+  useRouter,
+  HeadContent,
+  Scripts,
+  useRouterState,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
+import { useEffect, useLayoutEffect, type ReactNode } from "react";
+
+import appCss from "../styles.css?url";
+import { reportLovableError } from "../lib/lovable-error-reporting";
+import { setupServiceWorker } from "../lib/pwa";
+import { Toaster } from "@/components/ui/sonner";
+import {
+  AdminOwnerBanner,
+  AppHeader,
+  BottomNav,
+  DemoModeBanner,
+  DesktopSidebar,
+} from "@/components/farm/app-chrome";
+import { AdminPanelDialog } from "@/components/farm/admin-panel";
+import { FormsProvider } from "@/components/farm/forms-context";
+import { FarmDialogs } from "@/components/farm/forms";
+import { SiteFooter, WhatsAppButton } from "@/components/site/site-footer";
+import { MarketingLayout } from "@/components/site/marketing-layout";
+import { supabase } from "@/integrations/supabase/client";
+import { startDomTranslation, useLang } from "@/lib/i18n";
+import { startCloudSync } from "@/lib/farm/cloud-sync";
+
+function NotFoundComponent() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">पान सापडले नाही</h2>
+        <p className="mt-2 text-sm text-muted-foreground">तुम्ही शोधत असलेले पान उपलब्ध नाही.</p>
+        <div className="mt-6">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            मुख्य पानावर जा
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  console.error(error);
+  const router = useRouter();
+  useEffect(() => {
+    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+  }, [error]);
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          This page didn't load
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Something went wrong on our end. You can try refreshing or head back home.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Try again
+          </button>
+          <a
+            href="/"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            Go home
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  head: () => ({
+    // Each content route, / included, sets its own head(). Never add og:image or
+    // twitter:image here: every page without its own would inherit the root's preview image.
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "GavRan Farm · Smart Tracker" },
+      {
+        name: "description",
+        content:
+          "मातीचा सुगंध, तंत्रज्ञानाची साथ · अंडी, खाद्य, बॅच, विक्री आणि उधारीचा रोजचा हिशोब एका ॲपमध्ये.",
+      },
+      { name: "author", content: "GavRan Farm" },
+      { name: "theme-color", content: "#133B2E" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "GavRan Farm" },
+      { property: "og:title", content: "GavRan Farm · Smart Tracker" },
+      {
+        property: "og:description",
+        content:
+          "मातीचा सुगंध, तंत्रज्ञानाची साथ · अंडी, खाद्य, बॅच, विक्री आणि उधारीचा रोजचा हिशोब एका ॲपमध्ये.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@400;500;600;700;800&display=swap",
+      },
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: NotFoundComponent,
+  errorComponent: ErrorComponent,
+});
+
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="mr">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const lang = useLang();
+  useEffect(() => {
+    setupServiceWorker();
+  }, []);
+  useLayoutEffect(() => {
+    let stopTranslation: (() => void) | undefined;
+    const onReady = () => {
+      if (!stopTranslation) stopTranslation = startDomTranslation();
+    };
+    document.addEventListener("gavranfarm:translation-ready", onReady);
+    return () => {
+      document.removeEventListener("gavranfarm:translation-ready", onReady);
+      stopTranslation?.();
+    };
+  }, []);
+  useEffect(() => startCloudSync(), []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      router.invalidate();
+      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
+
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isMarketingRoute =
+    pathname === "/site" ||
+    pathname === "/about" ||
+    pathname === "/privacy" ||
+    pathname === "/terms";
+  const isAuthRoute = pathname === "/auth";
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <FormsProvider>
+        {isMarketingRoute ? (
+          <MarketingLayout>
+            <Outlet />
+          </MarketingLayout>
+        ) : isAuthRoute ? (
+          <Outlet />
+        ) : (
+          <div className="min-h-dvh w-full max-w-full overflow-x-hidden bg-background">
+            <AppHeader />
+            <AdminOwnerBanner />
+            <DemoModeBanner />
+            <div className="mx-auto flex w-full max-w-7xl overflow-x-hidden">
+              <DesktopSidebar />
+              <div className="flex min-w-0 w-full flex-1 flex-col">
+                <main className="mx-auto w-full max-w-full flex-1 overflow-x-hidden px-3.5 pb-24 pt-4 sm:px-5 md:pb-10 lg:max-w-5xl lg:px-8 lg:py-6">
+                  {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+                  <Outlet />
+                </main>
+                <SiteFooter />
+              </div>
+            </div>
+            <WhatsAppButton />
+            <BottomNav />
+          </div>
+        )}
+        <FarmDialogs />
+        <AdminPanelDialog />
+        <Toaster position="top-center" richColors />
+      </FormsProvider>
+    </QueryClientProvider>
+  );
+}

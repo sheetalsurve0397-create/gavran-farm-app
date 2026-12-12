@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795491168119,
+      "tag": "0000_reviews_visitors_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795571126829,
+      "tag": "0001_farm_gallery_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796112757263,
+      "tag": "0002_farm_gallery_owner_only_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796264783099,
+      "tag": "0003_farm_data_and_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796367515134,
+      "tag": "0004_tighten_early_access_insert",
+      "breakpoints": true
+    }
+  ]
+}

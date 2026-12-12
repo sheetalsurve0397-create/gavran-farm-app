@@ -1,0 +1,31 @@
+# GavRanFarm roadmap
+- [x] Design system (green/cream), header, bottom nav
+- [x] Home: banner (village मु. पो. वाडीकोतावडे), 5 overview cards, quick actions
+- [x] Forms: daily eggs/feed, sales/credit, feed purchase, batches, payments
+- [x] Pages: आढावा, नोंद भरा, हिशोब, अधिक (batches + settings)
+- [x] Offline PWA + icons
+- [x] Tests for calculations
+- [x] Vaccination reminders per batch (schedule by bird age, due/overdue on home, mark done)
+- [x] Header wordmark GavRan (green) + Farm (gold), new circular logo + icons
+- [x] New wooden/green banner as hero; remove location/calendar; editable owner name (+ phone) overlay bottom-right
+- [x] Feed quantities in kg or grams (entry toggle + display)
+- [x] Broken eggs metric on home + lists
+- [x] Edit button on every saved record (batches, daily, feed, sales, payments, customers, vaccines)
+- [ ] Customer reviews on home (submit → pending, approved list) + thank-you message
+- [ ] Farm login (owner sheetalsurve0397@gmail.com) dashboard: Manage Reviews (approve/delete, red pending badge), visitor count
+- [ ] Total Visitors counter in footer
+- [ ] Marathi/Hindi/English dropdown and full interface translation
+- [x] Contact replacement: +91 9185266472 and UPI sheetalsurve0397@okaxis
+- [ ] Home 7/30-day egg chart and typed feed stock tracker
+- [x] Active/completed batches, weight, mortality, feed and accounts
+- [ ] Verify batch creation, weights, vaccination, completion/reopening and showcase navigation; save this update
+- [ ] Accounting totals, customer ledgers, invoice and monthly PDF downloads
+- [ ] Farm showcase gallery uploads and WhatsApp inquiry
+- [ ] End-to-end verification and saved version
+- [x] Per-account cloud save of farm records (login on More), support email, Farm Lab page (incubator story, hatch logs, ₹75 e-book link, ₹99/₹799 plans + early-access form)
+
+## Current refinement
+- [ ] Finish demo broken-eggs/chart checks, language checks and batch lifecycle verification
+- [ ] Royal forest/gold/cream theme, original logo and slogan, Marathi/English only
+- [ ] Correct ₹99 e-book and PRO purchase links, e-book preview
+- [ ] Run tests, check preview and save version
