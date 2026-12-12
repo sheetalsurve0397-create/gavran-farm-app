@@ -26,6 +26,8 @@ const pwaPlugins = (
       "apple-touch-icon.png",
       "icon-192.png",
       "icon-512.png",
+      "pwa-maskable-512x512.png",
+      "manifest.json",
       "manifest.webmanifest",
     ],
     devOptions: { enabled: false },

@@ -25,6 +25,7 @@ import {
 import { AdminPanelDialog } from "@/components/farm/admin-panel";
 import { FormsProvider } from "@/components/farm/forms-context";
 import { FarmDialogs } from "@/components/farm/forms";
+import { OfflineIndicator } from "@/components/farm/pwa-install";
 import { SiteFooter, WhatsAppButton } from "@/components/site/site-footer";
 import { MarketingLayout } from "@/components/site/marketing-layout";
 import { supabase } from "@/integrations/supabase/client";
@@ -104,7 +105,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "GavRan Farm" },
       { name: "theme-color", content: "#133B2E" },
+      { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: "GavRan Farm" },
       { property: "og:title", content: "GavRan Farm · Smart Tracker" },
       {
@@ -128,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "manifest", href: "/manifest.json" },
     ],
   }),
   shellComponent: RootShell,
@@ -220,6 +223,7 @@ function RootComponent() {
         )}
         <FarmDialogs />
         <AdminPanelDialog />
+        <OfflineIndicator />
         <Toaster position="top-center" richColors />
       </FormsProvider>
     </QueryClientProvider>

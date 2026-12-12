@@ -35,6 +35,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useForms } from "@/components/farm/forms-context";
 import { useEffectiveAdmin, useIsProLocked } from "@/components/farm/pro-activation";
+import { PWAInstallButton } from "@/components/farm/pwa-install";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -285,6 +286,7 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
       ) : null}
 
       <div className="grid gap-1.5 border-t border-white/10 pt-2">
+        <PWAInstallButton variant="sidebar" />
         <a
           href={WHATSAPP_HELP_URL}
           target="_blank"
@@ -440,6 +442,7 @@ export function AppHeader() {
         </div>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <PWAInstallButton variant="header" />
           {admin.isAdmin ? (
             <button
               type="button"

@@ -38,10 +38,15 @@ export function setupServiceWorker() {
     void unregisterAppWorkers().catch(() => {});
     return;
   }
-  window.addEventListener("load", () => {
-    void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
-  });
+  const register = () => {
+    void navigator.serviceWorker
+      .register("/sw.js", { scope: "/" })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
+  };
   if (document.readyState === "complete") {
-    void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    register();
+  } else {
+    window.addEventListener("load", register, { once: true });
   }
 }

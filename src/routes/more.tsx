@@ -21,6 +21,7 @@ import { Batches } from "@/components/farm/batches";
 import { DataBackupCard } from "@/components/farm/data-backup";
 import { useForms } from "@/components/farm/forms-context";
 import { useEffectiveAdmin, useHasFreeEbook } from "@/components/farm/pro-activation";
+import { PWAInstallButton } from "@/components/farm/pwa-install";
 import { PageTitle, Panel, SectionHeader } from "@/components/farm/ui-bits";
 import { UserGuide } from "@/components/site/user-guide";
 import { Button } from "@/components/ui/button";
@@ -303,6 +304,7 @@ function More() {
   return (
     <div className="grid w-full min-w-0 gap-5">
       <PageTitle title="अधिक" sub="फार्म बदला, PRO प्लॅन्स, मदत आणि सेटिंग्ज" />
+      <PWAInstallButton variant="card" />
       <FarmSwitcher />
       <PlansAndSupport />
       <AccountSync />
