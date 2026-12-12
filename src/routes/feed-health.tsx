@@ -65,7 +65,7 @@ function FeedHealthPage() {
     <div className="grid w-full min-w-0 gap-5">
       <PageTitle title="खाद्य व आरोग्य" sub="उपलब्ध खाद्य साठा, खरेदी, हर्बल व लसीकरण" />
       <ProRouteGuard feature="खाद्य व आरोग्य / स्टॉक">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2">
           <StatCard
             label="खाद्य शिल्लक"
             value={fmtKg(stock, lang)}
@@ -97,9 +97,9 @@ function FeedHealthPage() {
             <ul className="grid gap-3">
               {byType.map((f) => (
                 <li key={f.type} className="rounded-2xl border bg-muted/40 p-3">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-semibold">{tr(f.type, lang)}</span>
-                    <span className="font-display font-bold tabular-nums text-primary">
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-sm">
+                    <span className="min-w-0 font-semibold">{tr(f.type, lang)}</span>
+                    <span className="shrink-0 font-display font-bold tabular-nums text-primary">
                       {fmtKg(f.remaining, lang)}
                     </span>
                   </div>

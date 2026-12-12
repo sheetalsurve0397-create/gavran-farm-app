@@ -3,23 +3,46 @@ import type { FarmData, PayMode, VaccineDose } from "./types";
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
-/** Birds placed minus deaths minus birds sold */
+/** Birds placed minus deaths, birds sold, and birds dispatched out of the farm */
 export function totalBirds(d: FarmData): number {
+  const dispatchedBirds = sum(
+    (d.transfers ?? [])
+      .filter((t) => t.type === "dispatch" && (t.unit ?? "birds") === "birds")
+      .map((t) => t.qty),
+  );
   return (
     (d.settings.looseBirds ?? 0) +
     sum(d.batches.map((b) => b.birdCount)) -
     sum(d.daily.map((e) => e.mortality)) -
-    sum(d.sales.filter((s) => s.item === "birds").map((s) => s.qty))
+    sum(d.sales.filter((s) => s.item === "birds").map((s) => s.qty)) -
+    dispatchedBirds
   );
 }
 
 export function batchBirds(d: FarmData, batchId: string): number {
   const b = d.batches.find((x) => x.id === batchId);
   if (!b) return 0;
+  const transfers = d.transfers ?? [];
+  const dispatched = sum(
+    transfers
+      .filter(
+        (t) => t.type === "dispatch" && t.batchId === batchId && (t.unit ?? "birds") === "birds",
+      )
+      .map((t) => t.qty),
+  );
+  const shedOut = sum(
+    transfers.filter((t) => t.type === "shed" && t.batchId === batchId).map((t) => t.qty),
+  );
+  const shedIn = sum(
+    transfers.filter((t) => t.type === "shed" && t.toBatchId === batchId).map((t) => t.qty),
+  );
   return (
     b.birdCount -
     sum(d.daily.filter((e) => e.batchId === batchId).map((e) => e.mortality)) -
-    sum(d.sales.filter((s) => s.item === "birds" && s.batchId === batchId).map((s) => s.qty))
+    sum(d.sales.filter((s) => s.item === "birds" && s.batchId === batchId).map((s) => s.qty)) -
+    dispatched -
+    shedOut +
+    shedIn
   );
 }
 
@@ -35,11 +58,17 @@ export function brokenOn(d: FarmData, date: string): number {
   return sum(d.daily.filter((e) => e.date === date).map((e) => e.brokenEggs));
 }
 
-/** Good eggs collected (total minus broken and home use) minus eggs sold and eggs set in hatchery */
+/** Good eggs collected (total minus broken and home use) minus eggs sold, dispatched trays, and hatchery set */
 export function eggStock(d: FarmData): number {
+  const dispatchedEggs = sum(
+    (d.transfers ?? [])
+      .filter((t) => t.type === "dispatch" && t.unit === "trays")
+      .map((t) => t.qty * 30),
+  );
   return (
     sum(d.daily.map((e) => e.eggs - e.brokenEggs - (e.homeEggs ?? 0))) -
     sum(d.sales.filter((s) => s.item === "eggs").map((s) => s.qty)) -
+    dispatchedEggs -
     sum(d.hatches.map((h) => h.eggsSet))
   );
 }
@@ -272,6 +301,16 @@ export function cashBankBalances(d: FarmData) {
   }
   for (const sp of d.supplierPayments ?? []) {
     if (sp.amount) credit(-sp.amount, inferPayMode(sp.payMode, sp.note));
+  }
+  for (const tr of d.transfers ?? []) {
+    if (tr.type !== "cash_bank" || !tr.amount) continue;
+    if (tr.cashDirection === "cash_to_bank") {
+      cashBalance -= tr.amount;
+      bankBalance += tr.amount;
+    } else if (tr.cashDirection === "bank_to_cash") {
+      bankBalance -= tr.amount;
+      cashBalance += tr.amount;
+    }
   }
 
   return {
@@ -606,4 +645,59 @@ export function monthlyComparisonRows(d: FarmData, selectedYm: string, count = 6
       feedUsedKg: Math.round(mSum.feedUsedKg * 100) / 100,
     };
   });
+}
+
+export function ordersSummary(d: FarmData, today: string) {
+  const orders = d.orders ?? [];
+  const pending = orders.filter((o) => o.status === "pending");
+  const todayDelivery = today ? pending.filter((o) => o.deliveryDate === today).length : 0;
+  const advanceTotal = sum(pending.map((o) => o.advancePaid));
+  const deliveredCount = orders.length - pending.length;
+  return {
+    pendingCount: pending.length,
+    todayDelivery,
+    advanceTotal,
+    deliveredCount,
+  };
+}
+
+export type PurchaseCategoryFilter = "खाद्य" | "पिल्ले" | "औषध" | "इतर";
+
+export function classifyPurchaseCategory(category: string): PurchaseCategoryFilter {
+  const c = category.trim();
+  if (c === "खाद्य") return "खाद्य";
+  if (c.includes("पिल्ले") || c.includes("पक्षी")) return "पिल्ले";
+  if (
+    c === "औषध" ||
+    c === "लस" ||
+    c === "औषध / लस" ||
+    c === "हर्बल / आयुर्वेदिक"
+  ) {
+    return "औषध";
+  }
+  return "इतर";
+}
+
+export function purchaseMonthSummary(d: FarmData, ym: string) {
+  const inYm = (date: string) => (ym ? monthKey(date) === ym : true);
+  const feed = d.feedPurchases.filter((p) => inYm(p.date));
+  const exp = (d.expenses ?? []).filter((e) => inYm(e.date));
+
+  const feedExpenseRows = exp.filter((e) => classifyPurchaseCategory(e.category) === "खाद्य");
+  const chicksMedRows = exp.filter((e) => {
+    const k = classifyPurchaseCategory(e.category);
+    return k === "पिल्ले" || k === "औषध";
+  });
+
+  const feedKg = sum(feed.map((p) => p.qtyKg));
+  const feedTotal = sum(feed.map((p) => p.total)) + sum(feedExpenseRows.map((e) => e.amount));
+  const chicksMedTotal = sum(chicksMedRows.map((e) => e.amount));
+  const totalMonth = sum(feed.map((p) => p.total)) + sum(exp.map((e) => e.amount));
+
+  return {
+    totalMonth,
+    feedKg,
+    feedTotal,
+    chicksMedTotal,
+  };
 }

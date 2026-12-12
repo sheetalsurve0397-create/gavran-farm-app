@@ -65,11 +65,13 @@ function shiftMonth(ym: string, delta: number) {
 
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className="flex w-full items-center justify-between gap-2 py-2 text-sm">
-      <span className="min-w-0 flex-1 leading-snug text-muted-foreground">{label}</span>
+    <div className="flex w-full min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 py-2 text-sm">
+      <span className="min-w-0 flex-1 basis-[130px] leading-snug text-muted-foreground">
+        {label}
+      </span>
       <span
         className={cn(
-          "shrink-0 whitespace-nowrap tabular-nums",
+          "shrink-0 whitespace-nowrap text-right tabular-nums",
           strong ? "font-display text-base font-bold text-primary" : "font-semibold",
         )}
       >
@@ -164,9 +166,11 @@ function Reports() {
       ex.category === "हर्बल / आयुर्वेदिक",
   );
 
+  const farmDisplayName = d.settings.farmName?.trim() || "माझा पोल्ट्री फार्म";
+
   return (
     <div className="grid w-full min-w-0 gap-5">
-      <PageTitle title="आढावा" sub="उत्पादन, विक्री, खर्च आणि मासिक तुलना" />
+      <PageTitle title="आढावा" sub={`${farmDisplayName} · उत्पादन, विक्री, खर्च आणि मासिक तुलना`} />
 
       {/* 1. विक्री आणि खर्च विश्लेषण (7 / 30 days) */}
       <Panel>
@@ -224,7 +228,7 @@ function Reports() {
       </Panel>
 
       {/* 2. स्मार्ट 7-दिवसांचा फार्म पल्स dark green card */}
-      <section className="w-full min-w-0 overflow-hidden rounded-3xl border border-primary-deep bg-pine p-4 text-pine-foreground shadow-card sm:p-5">
+      <section className="w-full min-w-0 overflow-hidden rounded-3xl border border-primary-deep bg-pine p-3.5 text-pine-foreground shadow-card sm:p-5">
         <div className="flex items-start gap-2.5">
           <Sparkles className="mt-0.5 size-5 shrink-0 text-gold" />
           <div className="min-w-0">
@@ -235,10 +239,10 @@ function Reports() {
           </div>
         </div>
 
-        <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3.5 grid grid-cols-1 gap-2.5 @sm:grid-cols-2 @xl:grid-cols-3">
           <div className="min-w-0 rounded-2xl border border-white/15 bg-white/10 p-3">
             <div className="text-xs font-semibold text-pine-foreground/80">उत्पादित अंडी</div>
-            <div className="mt-1 font-display text-2xl font-extrabold text-gold tabular-nums">
+            <div className="mt-1 break-words font-display text-xl font-extrabold text-gold tabular-nums @sm:text-2xl">
               {fmtNum(pulse?.eggs.current ?? 0)}
             </div>
             <div className="mt-0.5 text-[11px] text-pine-foreground/75">
@@ -249,7 +253,7 @@ function Reports() {
 
           <div className="min-w-0 rounded-2xl border border-white/15 bg-white/10 p-3">
             <div className="text-xs font-semibold text-pine-foreground/80">विक्री बिल</div>
-            <div className="mt-1 font-display text-2xl font-extrabold text-pine-foreground tabular-nums">
+            <div className="mt-1 break-words font-display text-xl font-extrabold text-pine-foreground tabular-nums @sm:text-2xl">
               {fmtRupee(pulse?.salesBilled.current ?? 0)}
             </div>
             <div className="mt-0.5 text-[11px] text-pine-foreground/75">
@@ -260,9 +264,9 @@ function Reports() {
             ) : null}
           </div>
 
-          <div className="min-w-0 rounded-2xl border border-white/15 bg-white/10 p-3 sm:col-span-2 lg:col-span-1">
+          <div className="min-w-0 rounded-2xl border border-white/15 bg-white/10 p-3 @sm:col-span-2 @xl:col-span-1">
             <div className="text-xs font-semibold text-pine-foreground/80">मिळालेले पैसे</div>
-            <div className="mt-1 font-display text-2xl font-extrabold text-gold tabular-nums">
+            <div className="mt-1 break-words font-display text-xl font-extrabold text-gold tabular-nums @sm:text-2xl">
               {fmtRupee(pulse?.cashCollected.current ?? 0)}
             </div>
             <div className="mt-0.5 text-[11px] text-pine-foreground/75">
@@ -278,14 +282,14 @@ function Reports() {
       {/* 3. पुढील सोपी पायरी */}
       <Panel>
         <SectionHeader title="पुढील सोपी पायरी" sub="ताज्या नोंदी भरा किंवा पूर्ण 30 दिवसांचा अहवाल पहा" />
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2.5 @sm:grid-cols-2">
           <Button
             asChild
             size="lg"
-            className="h-auto min-h-11 w-full justify-between rounded-2xl py-2.5 text-left whitespace-normal"
+            className="h-auto min-h-11 w-full min-w-0 justify-between gap-2 rounded-2xl py-2.5 text-left whitespace-normal"
           >
             <Link to="/entry">
-              <span>नोंद भरा</span>
+              <span className="min-w-0 break-words">नोंद भरा</span>
               <ArrowUpRight className="size-4 shrink-0" />
             </Link>
           </Button>
@@ -293,10 +297,10 @@ function Reports() {
             asChild
             size="lg"
             variant="gold"
-            className="h-auto min-h-11 w-full justify-between rounded-2xl py-2.5 text-left whitespace-normal"
+            className="h-auto min-h-11 w-full min-w-0 justify-between gap-2 rounded-2xl py-2.5 text-left whitespace-normal"
           >
             <Link to="/monthly">
-              <span>संपूर्ण 30 दिवसांचा अहवाल</span>
+              <span className="min-w-0 break-words">संपूर्ण 30 दिवसांचा अहवाल</span>
               <ArrowUpRight className="size-4 shrink-0" />
             </Link>
           </Button>

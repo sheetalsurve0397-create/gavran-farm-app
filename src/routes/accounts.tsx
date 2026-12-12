@@ -75,16 +75,21 @@ function Accounts() {
   const suppliers = supplierLedgers(d).filter((s) => s.due > 0);
   const balances = cashBankBalances(d);
 
+  const farmDisplayName = d.settings.farmName?.trim() || "माझा पोल्ट्री फार्म";
+
   return (
     <div className="grid w-full min-w-0 gap-5">
-      <PageTitle title="पैसा व हिशोब" sub="रोख/बँक शिल्लक, ग्राहक उधारी, पुरवठादार देणी व मासिक अहवाल" />
+      <PageTitle
+        title="पैसा व हिशोब"
+        sub={`${farmDisplayName} · रोख/बँक शिल्लक, ग्राहक उधारी, पुरवठादार देणी व मासिक अहवाल`}
+      />
       <ProRouteGuard feature="हिशोब">
-        <section className="relative overflow-hidden rounded-3xl bg-primary p-4 text-primary-foreground shadow-card sm:p-5">
+        <section className="relative overflow-hidden rounded-3xl bg-primary p-3.5 text-primary-foreground shadow-card sm:p-5">
           <div className="corner-blob bg-primary-foreground/10" />
-          <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          <div className="relative grid grid-cols-1 gap-3 @sm:grid-cols-2 sm:gap-4">
             <div className="min-w-0">
               <p className="text-xs text-primary-foreground/80 sm:text-sm">ग्राहक उधारी (येणे बाकी)</p>
-              <p className="mt-1 font-display text-2xl font-bold tabular-nums sm:text-3xl">
+              <p className="mt-1 break-words font-display text-2xl font-bold tabular-nums sm:text-3xl">
                 {fmtRupee(pendingCredit(d))}
               </p>
               <Link
@@ -98,7 +103,7 @@ function Accounts() {
               <p className="text-xs text-primary-foreground/80 sm:text-sm">
                 पुरवठादार देणी (देणे बाकी)
               </p>
-              <p className="mt-1 font-display text-2xl font-bold tabular-nums sm:text-3xl">
+              <p className="mt-1 break-words font-display text-2xl font-bold tabular-nums sm:text-3xl">
                 {fmtRupee(payable)}
               </p>
               <Link
@@ -109,51 +114,51 @@ function Accounts() {
               </Link>
             </div>
           </div>
-          <div className="relative mt-3 grid grid-cols-1 gap-2 rounded-2xl bg-primary-foreground/10 p-2.5 text-xs sm:grid-cols-2">
+          <div className="relative mt-3 grid grid-cols-1 gap-2 rounded-2xl bg-primary-foreground/10 p-2.5 text-xs @sm:grid-cols-2">
             <div className="min-w-0">
               <div className="text-primary-foreground/75">रोख शिल्लक</div>
-              <div className="font-display text-sm font-bold text-gold tabular-nums sm:text-base">
+              <div className="break-words font-display text-sm font-bold text-gold tabular-nums sm:text-base">
                 {fmtRupee(balances.cashBalance)}
               </div>
             </div>
             <div className="min-w-0">
               <div className="text-primary-foreground/75">बँक / UPI शिल्लक</div>
-              <div className="font-display text-sm font-bold text-gold tabular-nums sm:text-base">
+              <div className="break-words font-display text-sm font-bold text-gold tabular-nums sm:text-base">
                 {fmtRupee(balances.bankBalance)}
               </div>
             </div>
           </div>
-          <div className="relative mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="relative mt-4 grid grid-cols-2 gap-2 @lg:grid-cols-4">
             <button
               type="button"
               onClick={() => open("sale")}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-2 py-2.5 text-xs font-semibold"
+              className="flex min-w-0 flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-2 py-2.5 text-xs font-semibold"
             >
-              <ShoppingCart className="size-5" />
+              <ShoppingCart className="size-5 shrink-0" />
               विक्री
             </button>
             <button
               type="button"
               onClick={() => open("payment")}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-2 py-2.5 text-xs font-semibold"
+              className="flex min-w-0 flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-2 py-2.5 text-xs font-semibold"
             >
-              <HandCoins className="size-5" />
+              <HandCoins className="size-5 shrink-0" />
               जमा
             </button>
             <button
               type="button"
               onClick={() => open("expense")}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-2 py-2.5 text-xs font-semibold"
+              className="flex min-w-0 flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-2 py-2.5 text-xs font-semibold"
             >
-              <Receipt className="size-5" />
+              <Receipt className="size-5 shrink-0" />
               खर्च
             </button>
             <button
               type="button"
               onClick={() => open("customer")}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-2 py-2.5 text-xs font-semibold"
+              className="flex min-w-0 flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-2 py-2.5 text-xs font-semibold"
             >
-              <UserPlus className="size-5" />
+              <UserPlus className="size-5 shrink-0" />
               ग्राहक
             </button>
           </div>
@@ -184,16 +189,16 @@ function Accounts() {
               </div>
             }
           />
-          <div className="grid grid-cols-1 gap-2 text-center sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 text-center @sm:grid-cols-3">
             <div className="min-w-0 rounded-2xl bg-tint-green p-2 sm:p-2.5">
               <div className="text-[11px] text-muted-foreground sm:text-xs">एकूण विक्री</div>
-              <div className="font-display text-sm font-bold tabular-nums sm:text-base">
+              <div className="break-words font-display text-sm font-bold tabular-nums sm:text-base">
                 {fmtRupee(acc.revenue)}
               </div>
             </div>
             <div className="min-w-0 rounded-2xl bg-tint-rose p-2 sm:p-2.5">
               <div className="text-[11px] text-muted-foreground sm:text-xs">एकूण खर्च</div>
-              <div className="font-display text-sm font-bold tabular-nums sm:text-base">
+              <div className="break-words font-display text-sm font-bold tabular-nums sm:text-base">
                 {fmtRupee(acc.expenses)}
               </div>
             </div>
@@ -203,7 +208,7 @@ function Accounts() {
               </div>
               <div
                 className={cn(
-                  "font-display text-sm font-bold tabular-nums sm:text-base",
+                  "break-words font-display text-sm font-bold tabular-nums sm:text-base",
                   acc.profit < 0 && "text-destructive",
                 )}
               >
@@ -219,7 +224,7 @@ function Accounts() {
                 {fcr.fcr !== null ? fmtNum(fcr.fcr) : "—"}
               </span>
             </div>
-            <div className="mt-2 grid grid-cols-1 gap-2 text-center text-xs sm:grid-cols-3">
+            <div className="mt-2 grid grid-cols-1 gap-2 text-center text-xs @sm:grid-cols-3">
               <div className="min-w-0 rounded-xl bg-card p-1.5 sm:p-2">
                 <div className="text-muted-foreground">खाद्य वापर</div>
                 <div className="font-bold tabular-nums">{fmtKg(fcr.feedUsedKg, lang)}</div>

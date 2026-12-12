@@ -46,11 +46,13 @@ function shiftMonth(ym: string, delta: number) {
 
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className="flex w-full items-center justify-between gap-2 py-2 text-sm">
-      <span className="min-w-0 flex-1 leading-snug text-muted-foreground">{label}</span>
+    <div className="flex w-full min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 py-2 text-sm">
+      <span className="min-w-0 flex-1 basis-[130px] leading-snug text-muted-foreground">
+        {label}
+      </span>
       <span
         className={cn(
-          "shrink-0 whitespace-nowrap tabular-nums",
+          "shrink-0 whitespace-nowrap text-right tabular-nums",
           strong ? "font-display text-base font-bold text-primary" : "font-semibold",
         )}
       >
@@ -75,9 +77,14 @@ function MonthlyPage() {
   const fcr = monthlyFcr(d, ym || undefined);
   const comparisonRows = monthlyComparisonRows(d, ym, 6);
 
+  const farmDisplayName = d.settings.farmName?.trim() || "माझा पोल्ट्री फार्म";
+
   return (
     <div className="grid w-full min-w-0 gap-5">
-      <PageTitle title="मासिक अहवाल" sub="विक्री, प्रत्यक्ष वसुली, उधारी बाकी, खर्च व उरलेला स्टॉक" />
+      <PageTitle
+        title="मासिक अहवाल"
+        sub={`${farmDisplayName} · विक्री, प्रत्यक्ष वसुली, उधारी बाकी, खर्च व उरलेला स्टॉक`}
+      />
       <ProRouteGuard feature="मासिक अहवाल">
         <div className="flex items-center justify-between rounded-2xl border bg-card p-2 shadow-card">
           <button
@@ -108,32 +115,34 @@ function MonthlyPage() {
 
         <Panel>
           <SectionHeader title="आर्थिक विभागवार अहवाल" sub={ym} />
-          <div className="grid grid-cols-1 gap-2.5 text-center sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 text-center @xs:grid-cols-2 @xl:grid-cols-4">
             <div className="min-w-0 rounded-2xl bg-tint-green p-2.5">
               <div className="text-xs text-muted-foreground">एकूण विक्री</div>
-              <div className="font-display font-bold tabular-nums">{fmtRupee(br.salesTotal)}</div>
+              <div className="break-words font-display font-bold tabular-nums">
+                {fmtRupee(br.salesTotal)}
+              </div>
             </div>
             <div className="min-w-0 rounded-2xl bg-tint-sky p-2.5">
               <div className="text-xs text-muted-foreground">प्रत्यक्ष वसुली</div>
-              <div className="font-display font-bold text-tint-sky-ink tabular-nums">
+              <div className="break-words font-display font-bold text-tint-sky-ink tabular-nums">
                 {fmtRupee(br.actualRecovery)}
               </div>
             </div>
             <div className="min-w-0 rounded-2xl bg-tint-amber p-2.5">
               <div className="text-xs text-muted-foreground">उधारी बाकी</div>
-              <div className="font-display font-bold text-destructive tabular-nums">
+              <div className="break-words font-display font-bold text-destructive tabular-nums">
                 {fmtRupee(br.totalPendingCredit)}
               </div>
             </div>
             <div className="min-w-0 rounded-2xl bg-tint-rose p-2.5">
               <div className="text-xs text-muted-foreground">एकूण खर्च</div>
-              <div className="font-display font-bold tabular-nums">
+              <div className="break-words font-display font-bold tabular-nums">
                 {fmtRupee(br.totalExpenses)}
               </div>
             </div>
           </div>
 
-          <div className="mt-3 divide-y rounded-2xl border bg-muted/30 px-3 py-1">
+          <div className="mt-3 divide-y rounded-2xl border bg-muted/30 px-2.5 py-1 sm:px-3">
             <Row label="विक्रीवेळी मिळालेली रक्कम" value={fmtRupee(br.immediatePaid)} />
             <Row label="उधारी वसुलीतून मिळालेली रक्कम" value={fmtRupee(br.creditRecovery)} />
             <Row label="प्रत्यक्ष एकूण वसुली (रोख + बँक)" value={fmtRupee(br.actualRecovery)} strong />
@@ -149,7 +158,7 @@ function MonthlyPage() {
             />
           </div>
 
-          <div className="mt-3 grid grid-cols-1 gap-2 rounded-2xl border bg-muted/40 p-2.5 text-center text-xs sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-3 grid grid-cols-1 gap-2 rounded-2xl border bg-muted/40 p-2.5 text-center text-xs @xs:grid-cols-2 @lg:grid-cols-3">
             <div className="min-w-0">
               <div className="text-muted-foreground">FCR</div>
               <div className="font-display text-sm font-bold text-primary tabular-nums">
@@ -189,7 +198,7 @@ function MonthlyPage() {
 
         <Panel>
           <SectionHeader title="उरलेला स्टॉक (सध्याची स्थिती)" sub="विक्री व हॅचरी वजा जाता शिल्लक" />
-          <div className="grid grid-cols-1 gap-2.5 text-center sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 text-center @xs:grid-cols-2 @xl:grid-cols-4">
             <div className="min-w-0 rounded-2xl border bg-tint-amber/50 p-3">
               <div className="text-xs text-muted-foreground">उरलेली विक्रीयोग्य अंडी</div>
               <div className="mt-1 font-display text-xl font-bold text-primary tabular-nums">

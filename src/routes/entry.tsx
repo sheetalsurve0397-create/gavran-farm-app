@@ -270,7 +270,7 @@ function EntryPage() {
         {/* Section 1: फार्मची रोजची कामे (7 cards) */}
         <section className="grid w-full min-w-0 gap-2.5">
           <SectionHeader title="फार्मची रोजची कामे" sub="दैनिक उत्पादन, पक्षी, विक्री, खर्च व हॅचरी" />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2 @xl:grid-cols-3">
             {DAILY_WORK_TILES.map((t) => {
               const c = tintClasses(t.tint);
               return (
@@ -290,10 +290,12 @@ function EntryPage() {
                   >
                     <t.icon className="size-5" />
                   </span>
-                  <div className="relative mt-2.5 font-display text-sm font-extrabold leading-snug text-foreground sm:text-base">
+                  <div className="relative mt-2.5 break-words font-display text-sm font-extrabold leading-snug text-foreground sm:text-base">
                     {t.label}
                   </div>
-                  <div className="relative mt-0.5 text-xs text-muted-foreground">{t.sub}</div>
+                  <div className="relative mt-0.5 break-words text-xs text-muted-foreground">
+                    {t.sub}
+                  </div>
                 </button>
               );
             })}
@@ -303,7 +305,7 @@ function EntryPage() {
         {/* Section 2: पैशांचे बाकी व्यवहार (3 cards) */}
         <section className="grid w-full min-w-0 gap-2.5">
           <SectionHeader title="पैशांचे बाकी व्यवहार" sub="उधारी वसुली, पुरवठादार देणी व रोख-बँक" />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2 @xl:grid-cols-3">
             {MONEY_WORK_TILES.map((t) => {
               const c = tintClasses(t.tint);
               return (
@@ -323,10 +325,10 @@ function EntryPage() {
                     <t.icon className="size-5" />
                   </span>
                   <div className="min-w-0">
-                    <div className="font-display text-sm font-extrabold leading-snug text-foreground">
+                    <div className="break-words font-display text-sm font-extrabold leading-snug text-foreground">
                       {t.label}
                     </div>
-                    <div className="mt-0.5 text-xs text-muted-foreground">{t.sub}</div>
+                    <div className="mt-0.5 break-words text-xs text-muted-foreground">{t.sub}</div>
                   </div>
                 </button>
               );
@@ -340,34 +342,34 @@ function EntryPage() {
             type="button"
             aria-expanded={extrasOpen}
             onClick={() => setExtrasOpen((v) => !v)}
-            className="flex w-full items-center justify-between gap-2 text-left"
+            className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2 text-left"
           >
-            <span className="inline-flex items-center gap-1.5 font-display text-base font-extrabold text-primary">
+            <span className="inline-flex min-w-0 items-center gap-1.5 font-display text-base font-extrabold text-primary">
               {extrasOpen ? (
                 <ChevronDown className="size-4 shrink-0" />
               ) : (
                 <ChevronRight className="size-4 shrink-0" />
               )}
-              ▸ इतर सुविधा व दुरुस्ती
+              <span className="break-words">▸ इतर सुविधा व दुरुस्ती</span>
             </span>
-            <span className="text-xs font-semibold text-muted-foreground">
+            <span className="shrink-0 text-xs font-semibold text-muted-foreground">
               {extrasOpen ? "बंद करा" : "उघडा"}
             </span>
           </button>
 
           {extrasOpen ? (
-            <div className="mt-3 grid grid-cols-1 gap-2 border-t pt-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-3 grid grid-cols-1 gap-2 border-t pt-3 @sm:grid-cols-2 @xl:grid-cols-3">
               {EXTRA_TOOLS.map((tool) => (
                 <Button
                   key={tool.kind}
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="h-auto w-full min-w-0 justify-start gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-bold"
+                  className="h-auto min-h-10 w-full min-w-0 justify-start gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold whitespace-normal"
                   onClick={() => open(tool.kind)}
                 >
                   <tool.icon className="size-4 shrink-0 text-primary" />
-                  <span className="truncate">{tool.label}</span>
+                  <span className="min-w-0 break-words leading-snug">{tool.label}</span>
                 </Button>
               ))}
             </div>

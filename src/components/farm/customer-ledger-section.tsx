@@ -61,10 +61,10 @@ export function CustomerLedgerSection() {
               <li key={c.id} className="py-2">
                 <button
                   type="button"
-                  className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 py-1 text-left"
+                  className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 py-1 text-left @xs:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-3"
                   onClick={() => setExpanded(isOpen ? null : c.id)}
                 >
-                  <span className="grid size-10 place-items-center rounded-full bg-tint-lilac font-display font-bold text-tint-lilac-ink">
+                  <span className="hidden size-10 place-items-center rounded-full bg-tint-lilac font-display font-bold text-tint-lilac-ink @xs:grid">
                     {c.name.slice(0, 1)}
                   </span>
                   <span className="min-w-0">
@@ -74,7 +74,7 @@ export function CustomerLedgerSection() {
                       {fmtRupee(summary.totalSales)} · जमा: {fmtRupee(summary.paidTotal)}
                     </span>
                   </span>
-                  <span className="text-right">
+                  <span className="shrink-0 text-right">
                     <span className="block text-[10px] font-semibold text-muted-foreground">
                       एकूण उधारी
                     </span>
@@ -89,25 +89,25 @@ export function CustomerLedgerSection() {
                   </span>
                   <ChevronDown
                     className={cn(
-                      "size-4 text-muted-foreground transition-transform",
+                      "size-4 shrink-0 text-muted-foreground transition-transform",
                       isOpen && "rotate-180",
                     )}
                   />
                 </button>
                 {isOpen ? (
-                  <div className="mt-2 rounded-2xl bg-muted p-3">
-                    <div className="mb-2 grid grid-cols-3 gap-2 text-center text-xs">
-                      <div>
+                  <div className="mt-2 rounded-2xl bg-muted p-2.5 sm:p-3">
+                    <div className="mb-2 grid grid-cols-1 gap-2 text-center text-xs @2xs:grid-cols-3">
+                      <div className="min-w-0">
                         <div className="text-muted-foreground">एकूण बिल</div>
                         <div className="font-bold tabular-nums">{fmtRupee(summary.totalSales)}</div>
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="text-muted-foreground">जमा / वसुली</div>
                         <div className="font-bold tabular-nums text-success">
                           {fmtRupee(summary.paidTotal)}
                         </div>
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="text-muted-foreground">एकूण उधारी बाकी</div>
                         <div className="font-bold tabular-nums text-destructive">
                           {fmtRupee(bal)}

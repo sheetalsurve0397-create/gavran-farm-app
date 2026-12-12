@@ -24,6 +24,7 @@ import { useEffectiveAdmin, useHasFreeEbook } from "@/components/farm/pro-activa
 import { PageTitle, Panel, SectionHeader } from "@/components/farm/ui-bits";
 import { UserGuide } from "@/components/site/user-guide";
 import { Button } from "@/components/ui/button";
+import { syncFarmNameToUserProfile } from "@/lib/farm/cloud-sync";
 import { farm, useFarm, useFarms } from "@/lib/farm/store";
 import { PURCHASES } from "@/lib/plans";
 
@@ -143,8 +144,8 @@ function PlansAndSupport() {
     <div className="grid gap-5">
       <Panel>
         <SectionHeader title="PRO प्लॅन्स आणि ई-बुक" sub="मासिक व वार्षिक सशुल्क प्लॅन्स" />
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl border border-card-line bg-card p-4">
+        <div className="grid gap-3 @sm:grid-cols-2">
+          <div className="min-w-0 rounded-2xl border border-card-line bg-card p-4">
             <div className="text-sm font-bold text-primary">मासिक PRO</div>
             <div className="mt-1 font-display text-2xl font-extrabold">
               ₹{PURCHASES.monthly.price}/महिना
@@ -159,7 +160,7 @@ function PlansAndSupport() {
               </a>
             </Button>
           </div>
-          <div className="rounded-2xl border border-gold bg-pine p-4 text-pine-foreground">
+          <div className="min-w-0 rounded-2xl border border-gold bg-pine p-4 text-pine-foreground">
             <div className="text-sm font-bold text-gold">वार्षिक PRO · सर्वोत्तम मूल्य</div>
             <div className="mt-1 font-display text-2xl font-extrabold">
               ₹{PURCHASES.yearly.price}/वर्ष
@@ -168,12 +169,24 @@ function PlansAndSupport() {
               <Check className="size-3.5 shrink-0" />
               <span>सर्व PRO सुविधा + ₹99 चे 15-धड्यांचे मराठी ई-बुक पूर्णपणे मोफत</span>
             </div>
-            <Button asChild size="sm" variant="gold" className="mt-3 w-full">
-              <a href={PURCHASES.yearly.url} target="_blank" rel="noopener noreferrer">
-                <ExternalLink />
-                वार्षिक PRO घ्या
+            <div className="mt-3 grid gap-2">
+              <Button asChild size="sm" variant="gold" className="w-full">
+                <a href={PURCHASES.yearly.url} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink />
+                  वार्षिक PRO घ्या
+                </a>
+              </Button>
+              <a
+                href={PURCHASES.ebook.previewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1 text-xs font-bold text-gold hover:underline"
+              >
+                <BookOpen className="size-3.5 shrink-0" />
+                <span data-no-translate>ebook.gavranfarm.in</span>
+                <ExternalLink className="size-3 shrink-0" />
               </a>
-            </Button>
+            </div>
           </div>
         </div>
 
@@ -190,16 +203,18 @@ function PlansAndSupport() {
             >
               <a href={PURCHASES.ebook.previewUrl} target="_blank" rel="noopener noreferrer">
                 <BookOpen />
-                मोफत ई-बुक वाचा
+                <span>मोफत ई-बुक वाचा (</span>
+                <span data-no-translate>ebook.gavranfarm.in</span>
+                <span>)</span>
               </a>
             </Button>
           </div>
         ) : (
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2 @sm:grid-cols-2">
             <Button asChild variant="soft">
               <a href={PURCHASES.ebook.previewUrl} target="_blank" rel="noopener noreferrer">
                 <BookOpen />
-                ebook.gavranfarm.in
+                <span data-no-translate>ebook.gavranfarm.in</span>
               </a>
             </Button>
             <Button asChild variant="outline">
@@ -246,11 +261,13 @@ function SettingsForm() {
         className="grid gap-3"
         onSubmit={(e) => {
           e.preventDefault();
+          const savedName = farmName.trim() || "माझा पोल्ट्री फार्म";
           farm.updateSettings({
-            farmName: farmName.trim() || "माझा पोल्ट्री फार्म",
+            farmName: savedName,
             village: village.trim(),
             ownerName: ownerName.trim(),
           });
+          void syncFarmNameToUserProfile(savedName);
           toast.success("माहिती जतन झाली");
         }}
       >
@@ -284,7 +301,7 @@ function More() {
   const { openAdminPanel } = useForms();
 
   return (
-    <div className="grid gap-5">
+    <div className="grid w-full min-w-0 gap-5">
       <PageTitle title="अधिक" sub="फार्म बदला, PRO प्लॅन्स, मदत आणि सेटिंग्ज" />
       <FarmSwitcher />
       <PlansAndSupport />
@@ -303,7 +320,7 @@ function More() {
           </Button>
         </div>
       ) : null}
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2 @2xs:grid-cols-2">
         <Button asChild variant="soft">
           <Link to="/showcase">
             <Images />
@@ -328,7 +345,7 @@ function More() {
             सराव डेमो
           </Link>
         </Button>
-        <UserGuide className="col-span-2 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-secondary px-3 text-sm font-semibold text-primary" />
+        <UserGuide className="col-span-1 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-secondary px-3 text-sm font-semibold text-primary @2xs:col-span-2" />
       </div>
       <Batches />
       <SettingsForm />

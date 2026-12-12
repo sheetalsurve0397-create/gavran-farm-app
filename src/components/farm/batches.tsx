@@ -125,17 +125,17 @@ function BatchCard({
 
   return (
     <article
-      className="min-w-0 rounded-2xl border border-card-line bg-card p-4 shadow-card"
+      className="min-w-0 max-w-full rounded-2xl border border-card-line bg-card p-3 shadow-card sm:p-4"
       data-no-translate
     >
       {/* Top Row: Batch name & breed + start date & age on left, yellow Current Birds box on right */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 flex-1 items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tint-green text-primary">
-            {meat ? <Bird className="size-5" /> : <Egg className="size-5" />}
+      <div className="flex flex-wrap items-start justify-between gap-2.5">
+        <div className="flex min-w-0 flex-1 basis-[160px] items-start gap-2.5">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-tint-green text-primary sm:size-10">
+            {meat ? <Bird className="size-4 sm:size-5" /> : <Egg className="size-4 sm:size-5" />}
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className="break-words font-display text-lg font-extrabold leading-snug text-foreground">
+            <h3 className="break-words font-display text-base font-extrabold leading-snug text-foreground sm:text-lg">
               {b.name}
               {b.breed ? (
                 <span className="font-semibold text-muted-foreground"> · {b.breed}</span>
@@ -151,16 +151,16 @@ function BatchCard({
           </div>
         </div>
 
-        <div className="shrink-0 rounded-2xl border border-gold/65 bg-tint-amber px-3 py-2 text-right">
+        <div className="shrink-0 rounded-2xl border border-gold/65 bg-tint-amber px-3 py-1.5 text-right sm:py-2">
           <div className="text-[11px] font-bold text-tint-amber-ink">{t("सध्याचे पक्षी")}</div>
-          <div className="font-display text-2xl font-extrabold leading-none text-primary tabular-nums">
+          <div className="font-display text-xl font-extrabold leading-none text-primary tabular-nums sm:text-2xl">
             {fmtNum(currentBirds)}
           </div>
         </div>
       </div>
 
       {/* Middle 3 Metrics: Avg weight (g), Mortality %, Feed used (kg) */}
-      <div className="my-3.5 grid grid-cols-3 gap-1.5 rounded-2xl bg-muted/50 p-2 text-center sm:gap-2 sm:p-3">
+      <div className="my-3.5 grid grid-cols-1 gap-2 rounded-2xl bg-muted/50 p-2.5 text-center @2xs:grid-cols-3 sm:p-3">
         <div className="min-w-0">
           <div className="text-[10.5px] font-semibold text-muted-foreground sm:text-[11px]">
             {t("सरासरी वजन")}
@@ -169,7 +169,7 @@ function BatchCard({
             {weight !== undefined ? `${fmtNum(weight)} g` : "—"}
           </div>
         </div>
-        <div className="min-w-0 border-x border-border/70 px-1">
+        <div className="min-w-0 border-y border-border/70 py-1.5 @2xs:border-x @2xs:border-y-0 @2xs:px-1 @2xs:py-0">
           <div className="text-[10.5px] font-semibold text-muted-foreground sm:text-[11px]">
             {t("मरतूक %")}
           </div>
@@ -230,7 +230,7 @@ function BatchCard({
       </div>
 
       {/* Bottom 3 Action Buttons: + नोंद भरा (dark green), वजन, लसीकरण */}
-      <div className="mt-3.5 grid grid-cols-3 gap-1.5 sm:gap-2">
+      <div className="mt-3.5 grid grid-cols-1 gap-1.5 @xs:grid-cols-3 sm:gap-2">
         <Button
           size="sm"
           className="bg-pine px-2 text-xs text-pine-foreground hover:bg-primary-deep sm:px-3"
@@ -261,7 +261,7 @@ function BatchCard({
       </div>
 
       {/* Edit & Delete Buttons directly accessible on every batch card */}
-      <div className="mt-2 grid grid-cols-2 gap-2">
+      <div className="mt-2 grid grid-cols-1 gap-2 @2xs:grid-cols-2">
         <Button
           type="button"
           size="sm"
@@ -419,7 +419,7 @@ export function Batches() {
       />
 
       {/* 4 Summary Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" data-no-translate>
+      <div className="grid grid-cols-1 gap-3 @2xs:grid-cols-2 @xl:grid-cols-4" data-no-translate>
         <StatCard label={t("एकूण बॅचेस")} value={fmtNum(counts.total)} icon={Layers} tint="sky" />
         <StatCard
           label={t("सुरू असलेल्या बॅचेस")}
@@ -433,7 +433,7 @@ export function Batches() {
           icon={CheckCheck}
           tint="amber"
         />
-        <div>
+        <div className="min-w-0">
           <StatCard
             label={t("सध्याचे एकूण पक्षी")}
             value={fmtNum(liveBirds)}
@@ -478,11 +478,11 @@ export function Batches() {
       </div>
 
       {/* Batch Cards */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 @3xl:grid-cols-2">
         {batches.length ? (
           batches.map((b) => <BatchCard key={b.id} batch={b} onRequestDelete={setDeleteTarget} />)
         ) : (
-          <div className="lg:col-span-2">
+          <div className="@3xl:col-span-2">
             <EmptyNote>{t("या यादीत बॅच नाही.")}</EmptyNote>
           </div>
         )}

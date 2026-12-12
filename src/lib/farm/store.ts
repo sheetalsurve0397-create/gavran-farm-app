@@ -8,6 +8,7 @@ import type {
   Customer,
   EditHistoryEntry,
   Expense,
+  FarmOrder,
   FarmTask,
   Hatch,
   DailyEntry,
@@ -16,6 +17,7 @@ import type {
   Sale,
   Settings,
   SupplierPayment,
+  TransferRecord,
   VaccineDose,
 } from "./types";
 
@@ -123,6 +125,8 @@ function normalize(raw: unknown): FarmData {
     payments: Array.isArray(r.payments) ? r.payments : [],
     vaccines: Array.isArray(r.vaccines) ? r.vaccines : [],
     hatches: Array.isArray(r.hatches) ? r.hatches : [],
+    transfers: Array.isArray(r.transfers) ? r.transfers : [],
+    orders: Array.isArray(r.orders) ? r.orders : [],
   };
 }
 
@@ -333,6 +337,31 @@ export const farm = {
     changeListeners.forEach((l) => l(false));
     return id;
   },
+  saveFarmName(name: string): string {
+    const clean = name.trim() || DEFAULT_SETTINGS.farmName;
+    const persisted = load();
+    const nextPersisted: FarmData = {
+      ...persisted,
+      settings: { ...persisted.settings, farmName: clean },
+    };
+    cache = nextPersisted;
+    try {
+      window.localStorage.setItem(activeStorageKey(), JSON.stringify(nextPersisted));
+      const meta = readFarmsMeta();
+      writeFarmsMeta({
+        ...meta,
+        farms: meta.farms.map((f) => (f.id === meta.activeId ? { ...f, name: clean } : f)),
+      });
+    } catch {
+      // storage full or blocked: keep the in-memory copy
+    }
+    if (demo !== null) {
+      demo = { ...demo, settings: { ...demo.settings, farmName: clean } };
+    }
+    listeners.forEach((l) => l());
+    changeListeners.forEach((l) => l(false));
+    return clean;
+  },
   updateSettings(s: Partial<Settings>) {
     const d = read();
     commit({ ...d, settings: { ...d.settings, ...s } });
@@ -392,12 +421,21 @@ export const farm = {
       })
       .filter((entry): entry is DailyEntry => entry !== null);
 
+    const nextTransfers = (d.transfers ?? [])
+      .filter((t) => t.batchId !== id)
+      .map((t) => {
+        if (t.toBatchId !== id) return t;
+        const { toBatchId: _, ...rest } = t;
+        return rest;
+      });
+
     commit({
       ...d,
       batches: d.batches.filter((b) => b.id !== id),
       vaccines: d.vaccines.filter((v) => v.batchId !== id),
       expenses: nextExpenses,
       daily: nextDaily,
+      transfers: nextTransfers,
     });
     if (prev) appendEditHistory("हटवले", "बॅच", prev.name);
   },
@@ -727,6 +765,181 @@ export const farm = {
       hatches: d.hatches.filter((x) => x.id !== id),
     });
     if (existing) appendEditHistory("हटवले", "हॅचरी", `${existing.eggsSet} अंडी`);
+  },
+  addTransfer(t: Without<TransferRecord>): string {
+    const d = read();
+    const id = uid();
+    commit({
+      ...d,
+      transfers: [...(d.transfers ?? []), { ...t, id }],
+    });
+    return id;
+  },
+  deleteTransfer(id: string) {
+    const d = read();
+    const prev = (d.transfers ?? []).find((x) => x.id === id);
+    commit({
+      ...d,
+      transfers: (d.transfers ?? []).filter((x) => x.id !== id),
+    });
+    if (prev) {
+      appendEditHistory(
+        "हटवले",
+        "ट्रान्स्फर",
+        `${prev.destination} · ${prev.type === "cash_bank" ? `₹${prev.amount ?? 0}` : `${prev.qty}`}`,
+      );
+    }
+  },
+  addOrder(o: Without<FarmOrder>): string {
+    const d = read();
+    const id = uid();
+    commit({
+      ...d,
+      orders: [...(d.orders ?? []), { ...o, id }],
+    });
+    return id;
+  },
+  updateOrder(id: string, p: Patch<FarmOrder>) {
+    const d = read();
+    const prev = (d.orders ?? []).find((x) => x.id === id);
+    commit({
+      ...d,
+      orders: patchList(d.orders ?? [], id, p),
+    });
+    if (prev) {
+      appendEditHistory(
+        "दुरुस्ती",
+        "ऑर्डर",
+        `${p.customerName ?? prev.customerName} · ₹${p.total ?? prev.total}`,
+      );
+    }
+  },
+  completeOrder(id: string, deliveredDate: string): { ok: boolean; saleId?: string } {
+    const d = read();
+    const order = (d.orders ?? []).find((x) => x.id === id);
+    if (!order || order.status === "delivered") {
+      return { ok: false };
+    }
+
+    // Match existing customer or create one so ledger stays consistent
+    let finalCustomerId = order.customerId;
+    const cleanName = order.customerName.trim();
+    const cleanPhone = order.customerPhone.trim();
+    if (!finalCustomerId && cleanName) {
+      const match = d.customers.find(
+        (c) =>
+          c.name.trim().toLowerCase() === cleanName.toLowerCase() &&
+          (!cleanPhone || c.phone.trim() === cleanPhone),
+      );
+      if (match) {
+        finalCustomerId = match.id;
+      }
+    }
+
+    let nextCustomers = d.customers;
+    if (!finalCustomerId && cleanName) {
+      finalCustomerId = uid();
+      nextCustomers = [
+        ...d.customers,
+        { id: finalCustomerId, name: cleanName, phone: cleanPhone, village: "" },
+      ];
+    }
+
+    const saleItem: Sale["item"] =
+      order.itemKind === "eggs" ? "eggs" : order.itemKind === "manure" ? "manure" : "birds";
+
+    const stockQty =
+      order.itemKind === "eggs"
+        ? Math.round(order.unit === "tray" ? order.qty * 30 : order.qty)
+        : order.itemKind === "live_birds" && order.unit === "kg"
+          ? Math.max(1, Math.round(order.birdHeadCount || order.qty))
+          : Math.round(order.qty);
+
+    const perStockRate =
+      stockQty > 0 ? Math.round((order.total / stockQty) * 100) / 100 : order.rate;
+
+    const unitLabel =
+      order.unit === "tray"
+        ? "ट्रे"
+        : order.unit === "kg"
+          ? "किलो"
+          : order.unit === "bag"
+            ? "गोणी"
+            : order.itemKind === "chicks"
+              ? "पिल्ले"
+              : order.itemKind === "live_birds"
+                ? "पक्षी"
+                : "नग";
+
+    const itemLabel =
+      order.itemKind === "eggs"
+        ? "अंडी"
+        : order.itemKind === "live_birds"
+          ? "जिवंत पक्षी"
+          : order.itemKind === "chicks"
+            ? "पिल्ले (Chicks)"
+            : "कोंबडी खत";
+
+    const saleId = uid();
+    const remaining = Math.max(0, Math.round((order.total - order.advancePaid) * 100) / 100);
+    const payLabel = order.payMode === "bank" ? "ऑनलाईन-UPI" : "रोख";
+    const noteParts = [
+      payLabel,
+      `ऑर्डर डिलिव्हरी`,
+      `${itemLabel}: ${order.qty} ${unitLabel}`,
+      order.advancePaid > 0
+        ? `अ‍ॅडव्हान्स ₹${order.advancePaid} + बाकी ₹${remaining}`
+        : "",
+      order.note.trim(),
+    ].filter(Boolean);
+
+    const sale: Sale = {
+      id: saleId,
+      date: deliveredDate,
+      customerId: finalCustomerId,
+      item: saleItem,
+      batchId: saleItem === "birds" ? (order.batchId ?? "") : "",
+      qty: stockQty,
+      rate: perStockRate,
+      total: order.total,
+      paid: order.total,
+      payMode: order.payMode ?? "cash",
+      note: noteParts.join(" · "),
+      itemLabel,
+      unitQty: order.qty,
+      unitRate: order.rate,
+      unitLabel,
+    };
+
+    commit({
+      ...d,
+      customers: nextCustomers,
+      sales: [...d.sales, sale],
+      orders: (d.orders ?? []).map((x) =>
+        x.id === id
+          ? {
+              ...x,
+              customerId: finalCustomerId,
+              status: "delivered" as const,
+              deliveredDate,
+              saleId,
+            }
+          : x,
+      ),
+    });
+    appendEditHistory("पूर्ण", "ऑर्डर डिलिव्हरी", `${order.customerName} · ₹${order.total}`);
+    return { ok: true, saleId };
+  },
+  deleteOrder(id: string) {
+    const d = read();
+    const prev = (d.orders ?? []).find((x) => x.id === id);
+    commit({
+      ...d,
+      orders: (d.orders ?? []).filter((x) => x.id !== id),
+    });
+    if (prev) {
+      appendEditHistory("हटवले", "ऑर्डर", `${prev.customerName} · ₹${prev.total}`);
+    }
   },
   /** Current data, for the account sync. */
   snapshot(): FarmData {

@@ -806,7 +806,8 @@ function SaleForm() {
       </div>
 
       <div className="rounded-xl border border-primary/20 bg-tint-green px-3.5 py-2.5 text-xs font-bold text-tint-green-ink sm:text-sm">
-        विक्री बिल: {fmtRupee(total)} · मिळालेले पैसे: {fmtRupee(paidVal)} · उधारी बाकी:{" "}
+        <span data-no-translate>{d.settings.farmName?.trim() || "माझा पोल्ट्री फार्म"}</span> · विक्री
+        बिल: {fmtRupee(total)} · मिळालेले पैसे: {fmtRupee(paidVal)} · उधारी बाकी:{" "}
         <span className={due > 0 ? "text-destructive" : ""}>{fmtRupee(due)}</span>
       </div>
 

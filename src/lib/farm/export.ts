@@ -226,6 +226,40 @@ export function exportFarmCsv(d: FarmData): string {
     );
   }
 
+  for (const t of d.transfers ?? []) {
+    const typeLabel =
+      t.type === "dispatch"
+        ? "पक्षी / अंडी रवानगी"
+        : t.type === "shed"
+          ? "शेड / बॅच बदल"
+          : "रोख ↔ बँक ट्रान्स्फर";
+    const qtyCell =
+      t.type === "cash_bank"
+        ? `₹${t.amount ?? 0}`
+        : `${t.qty} ${t.unit === "trays" ? "ट्रे" : "पक्षी"}${
+            t.avgWeightKg ? ` (${t.avgWeightKg} कि./पक्षी)` : ""
+          }`;
+    lines.push(
+      row([
+        "ट्रान्स्फर",
+        t.date,
+        t.destination,
+        t.batchId ? `${typeLabel} (${batchName(t.batchId)})` : typeLabel,
+        qtyCell,
+        "",
+        t.amount ?? "",
+        "",
+        "",
+        t.cashDirection === "cash_to_bank"
+          ? "रोख → बँक"
+          : t.cashDirection === "bank_to_cash"
+            ? "बँक → रोख"
+            : "",
+        t.note,
+      ]),
+    );
+  }
+
   return "\uFEFF" + lines.join("\n");
 }
 

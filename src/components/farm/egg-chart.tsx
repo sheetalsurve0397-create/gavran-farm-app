@@ -1,8 +1,13 @@
+import { useHydrated } from "@tanstack/react-router";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { tr, useLang } from "@/lib/i18n";
 
 export function EggChart({ data }: { data: { label: string; eggs: number }[] }) {
   const lang = useLang();
+  const hydrated = useHydrated();
+  if (!hydrated) {
+    return <div className="h-44 w-full" />;
+  }
   return (
     <div className="h-44 w-full">
       <ResponsiveContainer width="100%" height="100%">

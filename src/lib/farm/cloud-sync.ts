@@ -46,6 +46,21 @@ async function push() {
   set({ status: "saved" });
 }
 
+let profileFarmName: string | null = null;
+
+export async function syncFarmNameToUserProfile(farmName: string): Promise<void> {
+  if (!userId) return;
+  const auth = supabase.auth as unknown as {
+    updateUser?: (attrs: { data: Record<string, unknown> }) => Promise<unknown>;
+  };
+  if (typeof auth.updateUser !== "function") return;
+  try {
+    await auth.updateUser({ data: { farm_name: farmName } });
+  } catch {
+    // ignore profile sync errors; farm_data row still mirrors settings.farmName
+  }
+}
+
 async function pull(uid: string) {
   set({ status: "syncing" });
   const { data, error } = await supabase
@@ -56,7 +71,10 @@ async function pull(uid: string) {
   if (error) return set({ status: navigator.onLine ? "error" : "offline" });
   if (data && !isDirty()) farm.replaceFromCloud(data.data);
   else if (data && isEmpty()) farm.replaceFromCloud(data.data);
-  else return push();
+  else await push();
+  if (profileFarmName && farm.snapshot().settings.farmName === emptyFarmData().settings.farmName) {
+    farm.saveFarmName(profileFarmName);
+  }
   set({ status: "saved" });
 }
 
@@ -73,6 +91,8 @@ export function startCloudSync() {
   const { data } = supabase.auth.onAuthStateChange((_event, session) => {
     const next = session?.user.id ?? null;
     const nextEmail = session?.user.email ?? null;
+    const metaFarm = session?.user.user_metadata?.["farm_name"];
+    profileFarmName = typeof metaFarm === "string" && metaFarm.trim() ? metaFarm.trim() : null;
     if (next && !isAdminEmail(nextEmail)) {
       clearAdminOwner();
     }
@@ -92,6 +112,8 @@ export function startCloudSync() {
   };
 }
 
+const SERVER_SYNC_STATE: SyncState = { status: "signed-out", email: null };
+
 export function getSyncState(): SyncState {
   return state;
 }
@@ -100,6 +122,6 @@ export function useSyncState(): SyncState {
   return useSyncExternalStore(
     (cb) => (subs.add(cb), () => void subs.delete(cb)),
     () => state,
-    () => state,
+    () => SERVER_SYNC_STATE,
   );
 }

@@ -34,19 +34,26 @@ export function SiteFooter() {
             <Mail className="size-3.5" />
             support@gavranfarm.in
           </a>
-          <Link
-            to="/site"
-            className="inline-flex items-center justify-center gap-1 font-semibold text-primary"
+          <a
+            href="https://gavranfarm.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1 font-semibold text-primary hover:underline"
           >
             <Globe className="size-3.5" />
-            gavranfarm.in
-          </Link>
+            <span data-no-translate>gavranfarm.in</span>
+          </a>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t pt-3 text-xs">
-          <Link to="/site" className="inline-flex items-center gap-1 font-semibold text-primary">
+          <a
+            href="https://gavranfarm.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+          >
             <Globe className="size-3.5" />
             GavRan वेबसाइट
-          </Link>
+          </a>
           <Link to="/about" className="inline-flex items-center gap-1 font-semibold text-primary">
             <Info className="size-3.5" />
             आमच्याबद्दल
@@ -89,7 +96,7 @@ export function WhatsAppButton() {
     <a
       href="https://wa.me/919185266472?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%A6%E0%A4%A4%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87"
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       aria-label="WhatsApp मदत +91 9185266472"
       className="fixed bottom-24 right-4 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-pine-foreground shadow-float md:bottom-6 md:right-6"
     >

@@ -1,3 +1,4 @@
+import { useHydrated } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { fmtRupee } from "@/lib/farm/format";
 import { tr, useLang } from "@/lib/i18n";
@@ -11,6 +12,10 @@ export type SalesExpensePoint = {
 
 export function SalesExpenseChart({ data }: { data: SalesExpensePoint[] }) {
   const lang = useLang();
+  const hydrated = useHydrated();
+  if (!hydrated) {
+    return <div className="h-52 w-full" />;
+  }
   const hasAny = data.some((d) => d.sales > 0 || d.expenses > 0);
 
   if (!hasAny) {

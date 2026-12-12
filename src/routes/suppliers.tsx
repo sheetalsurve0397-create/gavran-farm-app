@@ -38,39 +38,39 @@ function SuppliersPage() {
     <div className="grid w-full min-w-0 gap-5">
       <PageTitle title="पुरवठादार देणी" sub="खाद्य, औषध व इतर खर्चाचे देणे बाकी" />
       <ProRouteGuard feature="पुरवठादार / देणी">
-        <section className="relative overflow-hidden rounded-3xl bg-primary p-4 text-primary-foreground shadow-card sm:p-5">
+        <section className="relative overflow-hidden rounded-3xl bg-primary p-3.5 text-primary-foreground shadow-card sm:p-5">
           <div className="corner-blob bg-primary-foreground/10" />
           <p className="relative text-sm text-primary-foreground/80">एकूण देणे बाकी</p>
-          <p className="relative mt-1 font-display text-3xl font-bold tabular-nums sm:text-4xl">
+          <p className="relative mt-1 break-words font-display text-2xl font-bold tabular-nums @sm:text-3xl sm:text-4xl">
             {fmtRupee(payable)}
           </p>
           <p className="relative mt-1 text-xs text-primary-foreground/70">
             {suppliers.length} पुरवठादार
           </p>
-          <div className="relative mt-4 grid grid-cols-3 gap-1.5 sm:gap-2">
+          <div className="relative mt-4 grid grid-cols-1 gap-1.5 @2xs:grid-cols-3 sm:gap-2">
             <button
               type="button"
               onClick={() => open("supplierPayment")}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-1.5 py-2.5 text-center text-[11px] font-semibold leading-tight sm:text-xs"
+              className="flex min-w-0 flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-1.5 py-2.5 text-center text-[11px] font-semibold leading-tight sm:text-xs"
             >
-              <HandCoins className="size-5" />
-              देणे जमा
+              <HandCoins className="size-5 shrink-0" />
+              <span className="break-words">देणे जमा</span>
             </button>
             <button
               type="button"
               onClick={() => open("expense")}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-1.5 py-2.5 text-center text-[11px] font-semibold leading-tight sm:text-xs"
+              className="flex min-w-0 flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-1.5 py-2.5 text-center text-[11px] font-semibold leading-tight sm:text-xs"
             >
-              <Receipt className="size-5" />
-              खर्च
+              <Receipt className="size-5 shrink-0" />
+              <span className="break-words">खर्च</span>
             </button>
             <button
               type="button"
               onClick={() => open("feed")}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-1.5 py-2.5 text-center text-[11px] font-semibold leading-tight sm:text-xs"
+              className="flex min-w-0 flex-col items-center gap-1 rounded-2xl bg-primary-foreground/10 px-1.5 py-2.5 text-center text-[11px] font-semibold leading-tight sm:text-xs"
             >
-              <Wheat className="size-5" />
-              अंडी / साठा
+              <Wheat className="size-5 shrink-0" />
+              <span className="break-words">अंडी / साठा</span>
             </button>
           </div>
         </section>

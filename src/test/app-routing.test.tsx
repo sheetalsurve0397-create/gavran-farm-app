@@ -25,6 +25,8 @@ describe("App routing", () => {
       "/entry",
       "/tasks",
       "/batches",
+      "/transfer",
+      "/pos",
       "/feed-health",
       "/accounts",
       "/credits",

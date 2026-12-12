@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, CheckCircle2, Egg, FlaskConical, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { useForms } from "@/components/farm/forms-context";
 import { useHasFreeEbook } from "@/components/farm/pro-activation";
@@ -12,6 +12,7 @@ import { eggStock, incubatingEggs } from "@/lib/farm/calc";
 import { formatDate, todayStr } from "@/lib/farm/dates";
 import { fmtNum } from "@/lib/farm/format";
 import { farm, useFarm } from "@/lib/farm/store";
+import { useToday } from "@/lib/farm/use-today";
 import { PURCHASES } from "@/lib/plans";
 
 const DESC =
@@ -35,9 +36,13 @@ const input = "h-11 w-full rounded-xl border bg-background px-3 text-sm";
 
 function HatchLog() {
   const d = useFarm();
+  const today = useToday();
   const { open } = useForms();
-  const blank = { setDate: todayStr(), eggsSet: "", note: "" };
-  const [f, setF] = useState(blank);
+  const [f, setF] = useState({ setDate: "", eggsSet: "", note: "" });
+
+  useEffect(() => {
+    if (today && !f.setDate) setF((prev) => ({ ...prev, setDate: today }));
+  }, [today, f.setDate]);
 
   const eggsAvailable = eggStock(d);
   const enteredEggs = Math.max(0, Math.round(Number(f.eggsSet) || 0));
@@ -54,15 +59,16 @@ function HatchLog() {
       toast.error(`विक्रीयोग्य अंडी साठा फक्त ${fmtNum(eggsAvailable)} आहे`);
       return;
     }
+    const effectiveDate = f.setDate || today || todayStr();
     farm.addHatch({
-      setDate: f.setDate,
+      setDate: effectiveDate,
       eggsSet: enteredEggs,
       hatched: 0,
       status: "incubating",
       note: f.note.trim(),
     });
     toast.success(`${fmtNum(enteredEggs)} अंडी हॅचरीत सेट केली (साठ्यातून वजा)`);
-    setF(blank);
+    setF({ setDate: today || todayStr(), eggsSet: "", note: "" });
   };
 
   const list = [...d.hatches].sort((a, b) => b.setDate.localeCompare(a.setDate));
@@ -73,17 +79,17 @@ function HatchLog() {
         title="इनक्युबेटर नोंदी"
         sub="अंडी सेट करताच साठ्यातून वजा होतात; पिल्ले निघाल्यावर 'Hatch Complete' करा"
       />
-      <div className="mb-3 grid grid-cols-2 gap-2 text-xs">
-        <div className="rounded-xl bg-tint-amber px-3 py-2 font-bold text-tint-amber-ink">
+      <div className="mb-3 grid grid-cols-1 gap-2 text-xs @2xs:grid-cols-2">
+        <div className="min-w-0 rounded-xl bg-tint-amber px-3 py-2 font-bold text-tint-amber-ink">
           विक्रीयोग्य अंडी साठा: <span className="tabular-nums">{fmtNum(eggsAvailable)}</span>
         </div>
-        <div className="rounded-xl bg-tint-sky px-3 py-2 font-bold text-tint-sky-ink">
+        <div className="min-w-0 rounded-xl bg-tint-sky px-3 py-2 font-bold text-tint-sky-ink">
           सध्या इनक्युबेटरमध्ये: <span className="tabular-nums">{fmtNum(activeIncubating)}</span>
         </div>
       </div>
 
       <form onSubmit={submit} className="grid gap-2.5">
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 gap-2 @sm:grid-cols-2">
           <label className="grid gap-1">
             <span className="text-sm font-semibold">अंडी ठेवल्याची तारीख</span>
             <input
@@ -222,11 +228,11 @@ function Plans() {
   return (
     <Panel>
       <SectionHeader title="ॲप प्लॅन" sub="लवकर नोंदणी करा" />
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2 @2xs:grid-cols-2">
         {plan("monthly", `₹${PURCHASES.monthly.price}`, "मासिक PRO")}
         {plan("yearly", `₹${PURCHASES.yearly.price}`, "वार्षिक PRO", "मोफत ई-बुक")}
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-3 grid grid-cols-1 gap-2 @sm:grid-cols-2">
         <Button asChild>
           <a href={PURCHASES.monthly.url} target="_blank" rel="noopener noreferrer">
             मासिक PRO घ्या
@@ -289,13 +295,13 @@ function Lab() {
           आज 23 दिवसांची निरोगी पिल्ले आहेत. अनुभवातून तापमान व आर्द्रता सुधारली आणि नवीन बॅचमध्ये 10 पैकी 10
           पिल्ले निघाली!
         </p>
-        <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-          <div className="rounded-2xl bg-secondary p-3">
+        <div className="mt-3 grid grid-cols-1 gap-2 text-center @2xs:grid-cols-2">
+          <div className="min-w-0 rounded-2xl bg-secondary p-3">
             <div className="text-xs text-muted-foreground">पहिली बॅच</div>
             <div className="text-xl font-extrabold text-primary">3 पिल्ले</div>
             <div className="text-xs">आता 23 दिवसांची</div>
           </div>
-          <div className="rounded-2xl bg-pine p-3 text-pine-foreground">
+          <div className="min-w-0 rounded-2xl bg-pine p-3 text-pine-foreground">
             <div className="text-xs opacity-80">नवीन बॅच</div>
             <div className="text-xl font-extrabold">10/10</div>
             <div className="text-xs">100% उबवणी दर</div>

@@ -205,4 +205,58 @@ describe("batch lifecycle preserves records", () => {
     expect(totalBirds(after)).toBe(beforeBirds - 75);
     expect(accountingSummary(after).expenses).toBe(beforeExpenses - 2500);
   });
+
+  it("saveFarmName persists custom farm name to localStorage even if demo mode is active", async () => {
+    const { readFarmsMeta, setDemoMode } = await import("./store");
+    setDemoMode(true);
+    const saved = farm.saveFarmName("  सह्याद्री पोल्ट्री फार्म  ");
+    expect(saved).toBe("सह्याद्री पोल्ट्री फार्म");
+    expect(farm.snapshot().settings.farmName).toBe("सह्याद्री पोल्ट्री फार्म");
+    setDemoMode(false);
+    expect(farm.snapshot().settings.farmName).toBe("सह्याद्री पोल्ट्री फार्म");
+    const meta = readFarmsMeta();
+    const activeKey =
+      meta.farms.find((f) => f.id === meta.activeId)?.storageKey ?? "gavranfarm:data:v1";
+    const persisted = JSON.parse(window.localStorage.getItem(activeKey) ?? "null") as FarmData;
+    expect(persisted.settings.farmName).toBe("सह्याद्री पोल्ट्री फार्म");
+
+    const fallback = farm.saveFarmName("   ");
+    expect(fallback).toBe("माझा पोल्ट्री फार्म");
+    expect(farm.snapshot().settings.farmName).toBe("माझा पोल्ट्री फार्म");
+  });
+
+  it("addTransfer and deleteTransfer update batchBirds, totalBirds, and looseBirds accurately", async () => {
+    const { batchBirds, totalBirds } = await import("./calc");
+    const beforeTotal = totalBirds(farm.snapshot());
+    const beforeBatch = batchBirds(farm.snapshot(), "b");
+
+    const dispatchId = farm.addTransfer({
+      date: "2026-12-03",
+      type: "dispatch",
+      batchId: "b",
+      qty: 20,
+      unit: "birds",
+      destination: "व्यापारी",
+      note: "",
+    });
+    expect(batchBirds(farm.snapshot(), "b")).toBe(beforeBatch - 20);
+    expect(totalBirds(farm.snapshot())).toBe(beforeTotal - 20);
+
+    const shedId = farm.addTransfer({
+      date: "2026-12-03",
+      type: "shed",
+      batchId: "b",
+      qty: 10,
+      unit: "birds",
+      destination: "शेड 2",
+      note: "",
+    });
+    expect(batchBirds(farm.snapshot(), "b")).toBe(beforeBatch - 30);
+    expect(totalBirds(farm.snapshot())).toBe(beforeTotal - 20);
+
+    farm.deleteTransfer(shedId);
+    farm.deleteTransfer(dispatchId);
+    expect(batchBirds(farm.snapshot(), "b")).toBe(beforeBatch);
+    expect(totalBirds(farm.snapshot())).toBe(beforeTotal);
+  });
 });

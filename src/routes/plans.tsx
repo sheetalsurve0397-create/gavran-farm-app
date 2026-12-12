@@ -30,7 +30,7 @@ function Plans() {
   const hasFreeEbook = useHasFreeEbook();
 
   return (
-    <div className="grid gap-5">
+    <div className="grid w-full min-w-0 gap-5">
       <PageTitle title="माझे खाते व प्लॅन" sub="फार्म स्मार्ट ट्रॅकर PRO प्लॅन्स, खाते व डेटा बॅकअप" />
 
       <PlansComparison />
@@ -66,7 +66,10 @@ function Plans() {
             >
               <a href={PURCHASES.ebook.previewUrl} target="_blank" rel="noopener noreferrer">
                 <BookOpen />
-                मोफत ई-बुक वाचा (अनलॉक)
+                <span>मोफत ई-बुक वाचा (</span>
+                <span data-no-translate>ebook.gavranfarm.in</span>
+                <span>)</span>
+                <ExternalLink className="size-4" />
               </a>
             </Button>
           </div>
@@ -75,7 +78,7 @@ function Plans() {
             <p className="mt-2 text-3xl font-extrabold text-primary tabular-nums">
               ₹{PURCHASES.ebook.price}
             </p>
-            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            <div className="mt-4 grid gap-2 @sm:grid-cols-2">
               <Button asChild variant="gold">
                 <a href={PURCHASES.ebook.url} target="_blank" rel="noopener noreferrer">
                   <ExternalLink />
@@ -85,7 +88,7 @@ function Plans() {
               <Button asChild variant="outline">
                 <a href={PURCHASES.ebook.previewUrl} target="_blank" rel="noopener noreferrer">
                   <BookOpen />
-                  ई-बुक झलक पहा
+                  <span data-no-translate>ebook.gavranfarm.in</span>
                 </a>
               </Button>
             </div>

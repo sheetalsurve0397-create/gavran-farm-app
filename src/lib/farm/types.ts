@@ -105,6 +105,57 @@ export type Sale = {
   paid: number;
   payMode?: PayMode;
   note: string;
+  /** Optional POS display metadata (preserves exact tray/kg/chicks labels) */
+  billNo?: string;
+  itemLabel?: string;
+  unitQty?: number;
+  unitRate?: number;
+  unitLabel?: string;
+};
+
+export type TransferType = "dispatch" | "shed" | "cash_bank";
+export type TransferUnit = "birds" | "trays";
+
+export type TransferRecord = {
+  id: string;
+  date: string;
+  type: TransferType;
+  batchId: string;
+  toBatchId?: string;
+  qty: number;
+  unit?: TransferUnit;
+  avgWeightKg?: number;
+  totalWeightKg?: number;
+  destination: string;
+  cashDirection?: "cash_to_bank" | "bank_to_cash";
+  amount?: number;
+  note: string;
+};
+
+export type OrderItemKind = "eggs" | "live_birds" | "chicks" | "manure";
+export type OrderUnit = "tray" | "piece" | "kg" | "bag";
+export type OrderStatus = "pending" | "delivered";
+
+export type FarmOrder = {
+  id: string;
+  orderDate: string;
+  deliveryDate: string;
+  customerId: string;
+  customerName: string;
+  customerPhone: string;
+  itemKind: OrderItemKind;
+  unit: OrderUnit;
+  qty: number;
+  birdHeadCount?: number;
+  batchId?: string;
+  rate: number;
+  total: number;
+  advancePaid: number;
+  payMode?: PayMode;
+  status: OrderStatus;
+  deliveredDate?: string;
+  saleId?: string;
+  note: string;
 };
 
 export type Payment = {
@@ -180,6 +231,8 @@ export type FarmData = {
   payments: Payment[];
   vaccines: VaccineDose[];
   hatches: Hatch[];
+  transfers?: TransferRecord[];
+  orders?: FarmOrder[];
 };
 
 export type HatchStatus = "incubating" | "completed";
@@ -220,6 +273,8 @@ export function emptyFarmData(): FarmData {
     payments: [],
     vaccines: [],
     hatches: [],
+    transfers: [],
+    orders: [],
   };
 }
 

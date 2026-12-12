@@ -211,7 +211,7 @@ export function PlansComparison() {
                   </div>
 
                   {/* 4 Dashboard KPIs */}
-                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <div className="mt-3 grid grid-cols-1 gap-2 @xs:grid-cols-2 @xl:grid-cols-4">
                     <div className="rounded-xl border border-white/10 bg-white/10 p-2.5">
                       <div className="text-[11px] text-white/75">आजची अंडी</div>
                       <div className="mt-0.5 font-display text-xl font-extrabold text-[#F2C45A] tabular-nums">
@@ -240,8 +240,8 @@ export function PlansComparison() {
                 </div>
 
                 {/* Desktop Lower Row: 7-day Egg Chart + Finance Snapshot */}
-                <div className="grid gap-3 sm:grid-cols-5">
-                  <div className="rounded-2xl border border-card-line bg-white p-3 sm:col-span-3">
+                <div className="grid gap-3 @lg:grid-cols-5">
+                  <div className="rounded-2xl border border-card-line bg-white p-3 @lg:col-span-3">
                     <div className="flex items-center justify-between text-xs font-extrabold text-foreground">
                       <span>मागील 7 दिवस: अंडी</span>
                       <span className="text-primary tabular-nums">1,842 अंडी</span>
@@ -261,7 +261,7 @@ export function PlansComparison() {
                     </div>
                   </div>
 
-                  <div className="grid gap-2 sm:col-span-2">
+                  <div className="grid gap-2 @lg:col-span-2">
                     <div className="rounded-2xl border border-card-line bg-white p-3">
                       <div className="text-[11px] font-semibold text-muted-foreground">
                         या महिन्याचा नफा
@@ -353,7 +353,7 @@ export function PlansComparison() {
           <span className="text-xs font-semibold text-white/75">सर्व नोंदी व हिशोब एकाच ॲपमध्ये</span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+        <div className="grid grid-cols-1 gap-2.5 @xs:grid-cols-2 @xl:grid-cols-3 sm:gap-3">
           {TRACKER_FEATURES.map((feat) => {
             const c = tintClasses(feat.tint);
             return (
@@ -387,7 +387,7 @@ export function PlansComparison() {
           sub="तुमच्या बॅचेस, लसीकरण आठवणी आणि मोबाईल डॅशबोर्ड कसा दिसतो ते पहा"
         />
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 @2xl:grid-cols-2">
           {/* Live Preview 1: माझ्या बॅचेस */}
           <article className="flex flex-col justify-between rounded-3xl border border-card-line bg-card p-4 shadow-card sm:p-5">
             <div>
@@ -543,7 +543,7 @@ export function PlansComparison() {
           sub="तुमच्या फार्मच्या गरजेनुसार मासिक किंवा वार्षिक सशुल्क PRO प्लॅन निवडा"
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 @xl:grid-cols-2">
           {/* Card 1: मासिक PRO — ₹99 / महिना */}
           <article className="flex flex-col justify-between rounded-3xl border border-card-line bg-card p-5 shadow-card">
             <div>
@@ -598,13 +598,26 @@ export function PlansComparison() {
               </ul>
             </div>
 
-            <Button asChild variant="gold" size="lg" className="mt-5 w-full font-extrabold">
-              <a href={PURCHASES.yearly.url} target="_blank" rel="noopener noreferrer">
-                <Crown className="size-4" />
-                वार्षिक PRO घ्या (₹{PURCHASES.yearly.price})
-                <ExternalLink className="size-3.5" />
+            <div className="mt-5 grid gap-2">
+              <Button asChild variant="gold" size="lg" className="w-full font-extrabold">
+                <a href={PURCHASES.yearly.url} target="_blank" rel="noopener noreferrer">
+                  <Crown className="size-4" />
+                  वार्षिक PRO घ्या (₹{PURCHASES.yearly.price})
+                  <ExternalLink className="size-3.5" />
+                </a>
+              </Button>
+              <a
+                href={PURCHASES.ebook.previewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-gold/35 bg-primary-deep px-3 py-2 text-xs font-bold text-gold transition-colors hover:bg-primary-deep/80 hover:underline"
+              >
+                <BookOpen className="size-3.5 shrink-0" />
+                <span data-no-translate>ebook.gavranfarm.in</span>
+                <span>· ई-बुक पहा</span>
+                <ExternalLink className="size-3 shrink-0" />
               </a>
-            </Button>
+            </div>
           </article>
         </div>
       </section>

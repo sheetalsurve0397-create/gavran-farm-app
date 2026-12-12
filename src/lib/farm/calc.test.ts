@@ -484,3 +484,67 @@ describe("expenses, supplier payables and tasks", () => {
     });
   });
 });
+
+describe("bird, egg tray & cash-bank transfers", () => {
+  it("deducts dispatched birds from batch and farm totals, moves shed transfers between batches, and balances cash-bank transfers", async () => {
+    const { batchBirds, cashBankBalances } = await import("./calc");
+    const d = sample();
+    // sample(): b1 has 500 - 3 mortality = 497, b2 has 300 - 10 sold = 290, total = 787
+    // eggStock = 140; cash = 200 + 4000 + 150 - 15000 = -10650, bank = 0
+    d.transfers = [
+      {
+        id: "t1",
+        date: "2026-11-22",
+        type: "dispatch",
+        batchId: "b1",
+        qty: 50,
+        unit: "birds",
+        avgWeightKg: 1.4,
+        totalWeightKg: 70,
+        destination: "सह्याद्री ट्रेडर्स",
+        note: "गाडी MH-11",
+      },
+      {
+        id: "t2",
+        date: "2026-11-22",
+        type: "shed",
+        batchId: "b1",
+        toBatchId: "b2",
+        qty: 40,
+        unit: "birds",
+        destination: "B",
+        note: "",
+      },
+      {
+        id: "t3",
+        date: "2026-11-22",
+        type: "dispatch",
+        batchId: "b1",
+        qty: 2,
+        unit: "trays",
+        destination: "पाटण बाजार",
+        note: "",
+      },
+      {
+        id: "t4",
+        date: "2026-11-22",
+        type: "cash_bank",
+        batchId: "",
+        qty: 0,
+        destination: "SBI",
+        cashDirection: "cash_to_bank",
+        amount: 1000,
+        note: "",
+      },
+    ];
+
+    expect(batchBirds(d, "b1")).toBe(497 - 50 - 40);
+    expect(batchBirds(d, "b2")).toBe(290 + 40);
+    expect(totalBirds(d)).toBe(787 - 50);
+    expect(eggStock(d)).toBe(140 - 60);
+    expect(cashBankBalances(d)).toMatchObject({
+      cashBalance: 200 + 4000 + 150 - 15000 - 1000,
+      bankBalance: 1000,
+    });
+  });
+});

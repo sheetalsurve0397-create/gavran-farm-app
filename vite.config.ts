@@ -31,7 +31,7 @@ const pwaPlugins = (
     devOptions: { enabled: false },
     integration: {
       configureOptions(config, options) {
-        const clientOutDir = config.environments?.client?.build?.outDir;
+        const clientOutDir = config.environments?.["client"]?.build?.outDir;
         if (clientOutDir) {
           options.outDir = clientOutDir;
         }

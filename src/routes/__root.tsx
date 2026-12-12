@@ -204,10 +204,10 @@ function RootComponent() {
             <AppHeader />
             <AdminOwnerBanner />
             <DemoModeBanner />
-            <div className="mx-auto flex w-full max-w-7xl overflow-x-hidden">
+            <div className="mx-auto flex w-full max-w-7xl items-stretch overflow-x-hidden">
               <DesktopSidebar />
-              <div className="flex min-w-0 w-full flex-1 flex-col">
-                <main className="mx-auto w-full max-w-full flex-1 overflow-x-hidden px-3.5 pb-24 pt-4 sm:px-5 md:pb-10 lg:max-w-5xl lg:px-8 lg:py-6">
+              <div className="flex min-w-0 max-w-full flex-1 flex-col overflow-x-hidden">
+                <main className="@container mx-auto w-full min-w-0 max-w-full flex-1 overflow-x-hidden px-2.5 pb-24 pt-3 sm:px-5 md:pb-10 lg:max-w-5xl lg:px-8 lg:py-6">
                   {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
                   <Outlet />
                 </main>

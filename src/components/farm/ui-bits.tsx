@@ -43,14 +43,14 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-2xl border p-4 shadow-card",
+        "relative min-w-0 max-w-full overflow-hidden rounded-2xl border p-3 shadow-card sm:p-4",
         featured ? "border-pine bg-pine text-pine-foreground" : "border-card-line bg-card",
       )}
     >
       <div className="relative flex items-start justify-between gap-2">
         <span
           className={cn(
-            "text-sm font-medium",
+            "min-w-0 break-words text-xs font-medium sm:text-sm",
             featured ? "text-pine-foreground/80" : "text-muted-foreground",
           )}
         >
@@ -58,20 +58,20 @@ export function StatCard({
         </span>
         <span
           className={cn(
-            "grid size-9 shrink-0 place-items-center rounded-xl",
+            "grid size-8 shrink-0 place-items-center rounded-xl sm:size-9",
             featured ? "bg-gold text-gold-foreground" : `${colors.bg} ${colors.ink}`,
           )}
         >
-          <Icon className="size-[18px]" />
+          <Icon className="size-4 sm:size-[18px]" />
         </span>
       </div>
       <div
         className={cn(
-          "relative mt-4 font-display font-bold leading-none tabular-nums",
+          "relative mt-3 break-words font-display font-bold leading-tight tabular-nums sm:mt-4",
           featured ? "text-pine-foreground" : "text-foreground",
           typeof value === "string" && value.length > 9
-            ? "text-xl leading-tight"
-            : "truncate text-[1.75rem]",
+            ? "text-lg @sm:text-xl"
+            : "text-2xl @sm:text-[1.75rem]",
         )}
       >
         {value}
@@ -79,7 +79,7 @@ export function StatCard({
       {sub ? (
         <div
           className={cn(
-            "relative mt-1.5 truncate text-xs",
+            "relative mt-1.5 break-words text-xs",
             featured ? "text-pine-foreground/75" : "text-muted-foreground",
           )}
         >
@@ -102,18 +102,29 @@ export function SectionHeader({
   useTranslationReady();
   return (
     <div className="mb-3 flex w-full min-w-0 flex-wrap items-end justify-between gap-2">
-      <div className="min-w-0 flex-1">
-        <h2 className="font-display text-lg font-bold leading-snug text-foreground">{title}</h2>
-        {sub ? <p className="text-xs text-muted-foreground">{sub}</p> : null}
+      <div className="min-w-0 flex-1 basis-[140px]">
+        <h2 className="break-words font-display text-base font-bold leading-snug text-foreground sm:text-lg">
+          {title}
+        </h2>
+        {sub ? <p className="break-words text-xs text-muted-foreground">{sub}</p> : null}
       </div>
-      {right ? <div className="shrink-0 text-sm text-muted-foreground">{right}</div> : null}
+      {right ? (
+        <div className="flex max-w-full flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+          {right}
+        </div>
+      ) : null}
     </div>
   );
 }
 
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <section className={cn("w-full min-w-0 rounded-3xl border bg-card p-4 shadow-card", className)}>
+    <section
+      className={cn(
+        "w-full min-w-0 max-w-full rounded-3xl border bg-card p-3 shadow-card sm:p-4",
+        className,
+      )}
+    >
       {children}
     </section>
   );
