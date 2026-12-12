@@ -324,7 +324,7 @@ function More() {
         <Button asChild variant="soft">
           <Link to="/showcase">
             <Images />
-            फार्म झलक
+            ऑर्डर्स व डिलिव्हरी
           </Link>
         </Button>
         <Button asChild variant="soft">

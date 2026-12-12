@@ -259,4 +259,63 @@ describe("batch lifecycle preserves records", () => {
     expect(batchBirds(farm.snapshot(), "b")).toBe(beforeBatch);
     expect(totalBirds(farm.snapshot())).toBe(beforeTotal);
   });
+
+  it("manages advance orders, tracks pending advance, and completes delivery into ledger and stock", async () => {
+    const { cashBankBalances, eggStock, ordersSummary, sortedOrders } = await import("./calc");
+    // Seed daily eggs so eggStock is positive
+    farm.addDaily({
+      date: "2026-12-01",
+      batchId: "b",
+      eggs: 120,
+      brokenEggs: 0,
+      feedUsedKg: 0,
+      mortality: 0,
+      note: "",
+    });
+    const eggsBefore = eggStock(farm.snapshot());
+    const cashBefore = cashBankBalances(farm.snapshot()).cashBalance;
+
+    const orderId = farm.addOrder({
+      orderDate: "2026-12-10",
+      deliveryDate: "2026-12-12",
+      customerId: "",
+      customerName: "सुनील जाधव",
+      customerPhone: "9876543210",
+      itemKind: "eggs",
+      unit: "tray",
+      qty: 2,
+      rate: 240,
+      total: 480,
+      advancePaid: 200,
+      payMode: "cash",
+      status: "pending",
+      note: "सकाळी",
+    });
+
+    const pendingSnap = farm.snapshot();
+    expect(ordersSummary(pendingSnap, "2026-12-12")).toEqual({
+      pendingCount: 1,
+      todayDelivery: 1,
+      advanceTotal: 200,
+      deliveredCount: 0,
+    });
+    expect(cashBankBalances(pendingSnap).cashBalance).toBe(cashBefore + 200);
+    expect(eggStock(pendingSnap)).toBe(eggsBefore);
+
+    const completed = farm.completeOrder(orderId, "2026-12-12");
+    expect(completed.ok).toBe(true);
+
+    const afterSnap = farm.snapshot();
+    expect(ordersSummary(afterSnap, "2026-12-12")).toEqual({
+      pendingCount: 0,
+      todayDelivery: 0,
+      advanceTotal: 0,
+      deliveredCount: 1,
+    });
+    expect(sortedOrders(afterSnap)[0]?.status).toBe("delivered");
+    // 2 trays = 60 eggs deducted from eggStock
+    expect(eggStock(afterSnap)).toBe(eggsBefore - 60);
+    // Remaining 280 + advance 200 = full 480 recorded in cash balance
+    expect(cashBankBalances(afterSnap).cashBalance).toBe(cashBefore + 480);
+  });
 });

@@ -30,6 +30,7 @@ describe("App routing", () => {
       "/feed-health",
       "/accounts",
       "/credits",
+      "/purchases",
       "/suppliers",
       "/monthly",
       "/more",

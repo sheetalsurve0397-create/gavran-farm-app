@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { HandCoins, Plus, Receipt, Wheat } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { HandCoins, Plus, Receipt, ShoppingBag, Wheat } from "lucide-react";
 import { useForms } from "@/components/farm/forms-context";
 import { ProRouteGuard } from "@/components/farm/pro-activation";
 import { RowActions } from "@/components/farm/row-actions";
@@ -127,12 +127,20 @@ function SuppliersPage() {
 
         <Panel>
           <SectionHeader
-            title="खर्च नोंदी"
+            title="खर्च व खरेदी नोंदी"
             right={
-              <Button size="sm" variant="soft" onClick={() => open("expense")}>
-                <Plus />
-                खर्च
-              </Button>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Button size="sm" variant="outline" asChild>
+                  <Link to="/purchases">
+                    <ShoppingBag />
+                    सर्व खरेदी पहा
+                  </Link>
+                </Button>
+                <Button size="sm" variant="soft" onClick={() => open("expense")}>
+                  <Plus />
+                  खर्च
+                </Button>
+              </div>
             }
           />
           {expenses.length === 0 ? (

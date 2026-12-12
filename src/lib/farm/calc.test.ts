@@ -548,3 +548,162 @@ describe("bird, egg tray & cash-bank transfers", () => {
     });
   });
 });
+
+describe("purchases summary and history", () => {
+  it("computes monthly purchase totals and unifies feed and expense purchase rows", async () => {
+    const { classifyPurchaseCategory, purchaseMonthSummary, purchaseHistoryRows } =
+      await import("./calc");
+
+    expect(classifyPurchaseCategory("खाद्य")).toBe("खाद्य");
+    expect(classifyPurchaseCategory("पिल्ले / पक्षी खरेदी")).toBe("पिल्ले");
+    expect(classifyPurchaseCategory("औषध / लस")).toBe("औषध");
+    expect(classifyPurchaseCategory("फार्म साहित्य / उपकरणे")).toBe("इतर");
+
+    const d = sample();
+    d.feedPurchases = [
+      {
+        id: "fp1",
+        date: "2026-11-20",
+        feedType: "लेयर खाद्य",
+        qtyKg: 100,
+        ratePerKg: 30,
+        total: 3000,
+        paid: 1000,
+        payMode: "cash",
+        supplier: "सह्याद्री फीड्स",
+      },
+      {
+        id: "fp-prev",
+        date: "2026-10-15",
+        feedType: "मका",
+        qtyKg: 50,
+        ratePerKg: 25,
+        total: 1250,
+        payMode: "bank",
+        supplier: "पाटण फीड्स",
+      },
+    ];
+    d.expenses = [
+      {
+        id: "ex1",
+        date: "2026-11-22",
+        category: "पिल्ले / पक्षी खरेदी",
+        title: "सोनाली · 100 पक्षी",
+        amount: 4500,
+        paid: 4500,
+        payMode: "bank",
+        supplier: "कोल्हापूर हॅचरी",
+        note: "ऑनलाईन",
+      },
+      {
+        id: "ex2",
+        date: "2026-11-21",
+        category: "औषध / लस",
+        title: "लासोटा लस (2 नग)",
+        amount: 350,
+        paid: 0,
+        payMode: "cash",
+        supplier: "पाटण अ‍ॅग्रो",
+        note: "उधारी",
+      },
+      {
+        id: "ex3",
+        date: "2026-11-18",
+        category: "फार्म साहित्य / उपकरणे",
+        title: "फिडर व ड्रिंकर",
+        amount: 1200,
+        paid: 1200,
+        payMode: "cash",
+        supplier: "कृषी केंद्र",
+        note: "रोख",
+      },
+    ];
+
+    expect(purchaseMonthSummary(d, "2026-11")).toEqual({
+      totalMonth: 3000 + 4500 + 350 + 1200,
+      feedKg: 100,
+      feedTotal: 3000,
+      chicksMedTotal: 4500 + 350,
+    });
+
+    const rows = purchaseHistoryRows(d);
+    expect(rows.map((r) => r.id)).toEqual(["ex1", "ex2", "fp1", "ex3", "fp-prev"]);
+    expect(rows[0]).toMatchObject({
+      source: "expense",
+      category: "पिल्ले",
+      payMode: "ऑनलाईन",
+      payModeLabel: "ऑनलाईन",
+      due: 0,
+    });
+    expect(rows[1]).toMatchObject({
+      source: "expense",
+      category: "औषध",
+      payMode: "उधारी",
+      payModeLabel: "उधारी",
+      due: 350,
+    });
+    expect(rows[2]).toMatchObject({
+      source: "feed",
+      category: "खाद्य",
+      payMode: "उधारी",
+      payModeLabel: "रोख + उधारी",
+      due: 2000,
+    });
+    expect(rows[3]).toMatchObject({
+      source: "expense",
+      category: "इतर",
+      payMode: "रोख",
+      payModeLabel: "रोख",
+    });
+  });
+
+  it("builds customer transaction history and Marathi WhatsApp reminder URL", async () => {
+    const { customerTransactions, customerWhatsappReminderUrl } = await import("./calc");
+    const d = sample();
+    d.payments[0] = {
+      id: "p1",
+      date: "2026-11-22",
+      customerId: "c1",
+      amount: 150,
+      payMode: "bank",
+      note: "ऑनलाईन",
+    };
+
+    const txs = customerTransactions(d, "c1");
+    expect(txs).toHaveLength(2);
+    expect(txs[0]).toMatchObject({
+      kind: "payment",
+      id: "p1",
+      balanceDelta: -150,
+      payModeLabel: "ऑनलाईन / बँक",
+    });
+    expect(txs[1]).toMatchObject({
+      kind: "sale",
+      id: "s1",
+      total: 700,
+      paid: 200,
+      balanceDelta: 500,
+    });
+
+    const url = customerWhatsappReminderUrl({
+      customerName: "रामू",
+      phone: "9876543210",
+      pendingAmount: 350,
+      farmName: "गावरान फार्म",
+      upiId: "farm@upi",
+    });
+    expect(url.startsWith("https://wa.me/919876543210?text=")).toBe(true);
+    const decoded = decodeURIComponent(url.split("text=")[1] ?? "");
+    expect(decoded).toContain("रामू");
+    expect(decoded).toContain("गावरान फार्म");
+    expect(decoded).toContain("₹350");
+    expect(decoded).toContain("farm@upi");
+
+    const fallbackUrl = customerWhatsappReminderUrl({
+      customerName: "सीता",
+      phone: "",
+      pendingAmount: 500,
+    });
+    expect(fallbackUrl.startsWith("https://wa.me/?text=")).toBe(true);
+  });
+});

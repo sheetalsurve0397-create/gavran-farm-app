@@ -1,5 +1,15 @@
 import { addDays, daysBetween, monthKey } from "./dates";
-import type { FarmData, PayMode, VaccineDose } from "./types";
+import { fmtKg, fmtNum, fmtRupee } from "./format";
+import {
+  SALE_ITEM_LABELS,
+  SALE_ITEM_UNITS,
+  type FarmData,
+  type FarmOrder,
+  type OrderItemKind,
+  type OrderUnit,
+  type PayMode,
+  type VaccineDose,
+} from "./types";
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
@@ -259,6 +269,96 @@ export function customerCreditSummary(d: FarmData, customerId: string) {
   return { totalSales, creditTaken, paidAtSale, recovered, paidTotal, due };
 }
 
+export type CustomerTransactionRow = {
+  key: string;
+  kind: "sale" | "payment";
+  id: string;
+  date: string;
+  title: string;
+  total: number;
+  paid: number;
+  balanceDelta: number;
+  payModeLabel: string;
+  note: string;
+};
+
+export function customerTransactions(d: FarmData, customerId: string): CustomerTransactionRow[] {
+  const salesRows: CustomerTransactionRow[] = d.sales
+    .filter((s) => s.customerId === customerId)
+    .map((s) => {
+      const mode = inferPayMode(s.payMode, s.note);
+      const itemLabel = s.itemLabel?.trim() || SALE_ITEM_LABELS[s.item];
+      const qtyStr =
+        s.unitQty && s.unitLabel
+          ? `${fmtNum(s.unitQty)} ${s.unitLabel} × ₹${fmtNum(s.unitRate ?? s.rate)}`
+          : `${fmtNum(s.qty)} ${SALE_ITEM_UNITS[s.item]} × ₹${fmtNum(s.rate)}`;
+      return {
+        key: `sale-${s.id}`,
+        kind: "sale",
+        id: s.id,
+        date: s.date,
+        title: `${itemLabel} · ${qtyStr}`,
+        total: s.total,
+        paid: s.paid,
+        balanceDelta: s.total - s.paid,
+        payModeLabel: mode === "bank" ? "ऑनलाईन / बँक" : "रोख",
+        note: s.note.trim(),
+      };
+    });
+
+  const paymentRows: CustomerTransactionRow[] = d.payments
+    .filter((p) => p.customerId === customerId)
+    .map((p) => {
+      const mode = inferPayMode(p.payMode, p.note);
+      return {
+        key: `pay-${p.id}`,
+        kind: "payment",
+        id: p.id,
+        date: p.date,
+        title: "उधारी वसुली (जमा)",
+        total: 0,
+        paid: p.amount,
+        balanceDelta: -p.amount,
+        payModeLabel: mode === "bank" ? "ऑनलाईन / बँक" : "रोख",
+        note: p.note.trim(),
+      };
+    });
+
+  return [...salesRows, ...paymentRows].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function normalizeWaPhoneNumber(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length === 10) return `91${digits}`;
+  if (digits.length === 11 && digits.startsWith("0")) return `91${digits.slice(1)}`;
+  if (digits.length === 12 && digits.startsWith("91")) return digits;
+  return "";
+}
+
+export function customerWhatsappReminderUrl(opts: {
+  customerName: string;
+  phone: string;
+  pendingAmount: number;
+  farmName?: string;
+  upiId?: string;
+}): string {
+  const farmLabel = opts.farmName?.trim() || "माझा पोल्ट्री फार्म";
+  const upi = opts.upiId?.trim() || "";
+  const message = [
+    `नमस्कार ${opts.customerName} जी,`,
+    `${farmLabel} तर्फे सस्नेह आठवण.`,
+    `आपली एकूण ${fmtRupee(opts.pendingAmount)} इतकी उधारी रक्कम येणे बाकी आहे.`,
+    upi ? `पेमेंटसाठी UPI ID: ${upi}` : "",
+    `कृपया रक्कम जमा करावी ही विनंती. धन्यवाद!`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const waPhone = normalizeWaPhoneNumber(opts.phone);
+  const encoded = encodeURIComponent(message);
+  return waPhone ? `https://wa.me/${waPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+}
+
 export function inferPayMode(payMode?: PayMode, note?: string, category?: string): PayMode {
   if (payMode === "bank" || payMode === "cash") return payMode;
   const text = `${category ?? ""} ${note ?? ""}`.toLowerCase();
@@ -301,6 +401,11 @@ export function cashBankBalances(d: FarmData) {
   }
   for (const sp of d.supplierPayments ?? []) {
     if (sp.amount) credit(-sp.amount, inferPayMode(sp.payMode, sp.note));
+  }
+  for (const o of d.orders ?? []) {
+    if (o.status === "pending" && o.advancePaid > 0) {
+      credit(o.advancePaid, inferPayMode(o.payMode, o.note));
+    }
   }
   for (const tr of d.transfers ?? []) {
     if (tr.type !== "cash_bank" || !tr.amount) continue;
@@ -661,6 +766,37 @@ export function ordersSummary(d: FarmData, today: string) {
   };
 }
 
+export const ORDER_ITEM_LABELS: Record<OrderItemKind, string> = {
+  eggs: "अंडी (ट्रे / नग)",
+  live_birds: "जिवंत पक्षी (नग / किलो)",
+  chicks: "पिल्ले (Chicks)",
+  manure: "कोंबडी खत (गोणी)",
+};
+
+export function orderUnitLabel(itemKind: OrderItemKind, unit: OrderUnit): string {
+  if (unit === "tray") return "ट्रे";
+  if (unit === "kg") return "किलो";
+  if (unit === "bag") return "गोणी";
+  if (itemKind === "chicks") return "पिल्ले";
+  if (itemKind === "live_birds") return "पक्षी";
+  return "नग";
+}
+
+export function sortedOrders(d: FarmData): FarmOrder[] {
+  const orders = [...(d.orders ?? [])];
+  return orders.sort((a, b) => {
+    if (a.status !== b.status) {
+      return a.status === "pending" ? -1 : 1;
+    }
+    if (a.status === "pending") {
+      return a.deliveryDate.localeCompare(b.deliveryDate);
+    }
+    const aDate = a.deliveredDate || a.deliveryDate;
+    const bDate = b.deliveredDate || b.deliveryDate;
+    return bDate.localeCompare(aDate);
+  });
+}
+
 export type PurchaseCategoryFilter = "खाद्य" | "पिल्ले" | "औषध" | "इतर";
 
 export function classifyPurchaseCategory(category: string): PurchaseCategoryFilter {
@@ -700,4 +836,100 @@ export function purchaseMonthSummary(d: FarmData, ym: string) {
     feedTotal,
     chicksMedTotal,
   };
+}
+
+export type PurchasePaymentMode = "रोख" | "ऑनलाईन" | "उधारी";
+
+export type PurchaseHistoryRow = {
+  key: string;
+  source: "feed" | "expense";
+  id: string;
+  date: string;
+  category: PurchaseCategoryFilter;
+  rawCategory: string;
+  details: string;
+  supplier: string;
+  amount: number;
+  paid: number;
+  due: number;
+  payMode: PurchasePaymentMode;
+  payModeLabel: string;
+  note: string;
+};
+
+function resolvePurchasePayMode(
+  total: number,
+  paid: number,
+  mode: PayMode,
+): { payMode: PurchasePaymentMode; payModeLabel: string; due: number } {
+  const safePaid = Math.max(0, Math.min(total, paid));
+  const due = Math.max(0, total - safePaid);
+  const base: "रोख" | "ऑनलाईन" = mode === "bank" ? "ऑनलाईन" : "रोख";
+  if (due > 0) {
+    return {
+      payMode: "उधारी",
+      payModeLabel: safePaid > 0 ? `${base} + उधारी` : "उधारी",
+      due,
+    };
+  }
+  return { payMode: base, payModeLabel: base, due: 0 };
+}
+
+export function purchaseHistoryRows(d: FarmData): PurchaseHistoryRow[] {
+  const feedRows: PurchaseHistoryRow[] = d.feedPurchases.map((fp) => {
+    const paid = fp.paid ?? fp.total;
+    const mode = inferPayMode(fp.payMode);
+    const { payMode, payModeLabel, due } = resolvePurchasePayMode(fp.total, paid, mode);
+    const rateInfo = fp.ratePerKg > 0 ? ` (₹${fmtNum(fp.ratePerKg)}/किलो)` : "";
+    return {
+      key: `feed-${fp.id}`,
+      source: "feed",
+      id: fp.id,
+      date: fp.date,
+      category: "खाद्य",
+      rawCategory: "खाद्य",
+      details: `${fp.feedType} · ${fmtKg(fp.qtyKg)}${rateInfo}`,
+      supplier: fp.supplier.trim(),
+      amount: fp.total,
+      paid: Math.max(0, Math.min(fp.total, paid)),
+      due,
+      payMode,
+      payModeLabel,
+      note: "",
+    };
+  });
+
+  const expenseRows: PurchaseHistoryRow[] = (d.expenses ?? []).map((ex) => {
+    const category = classifyPurchaseCategory(ex.category);
+    const mode = inferPayMode(ex.payMode, ex.note, ex.category);
+    const { payMode, payModeLabel, due } = resolvePurchasePayMode(ex.amount, ex.paid, mode);
+    const cleanTitle = ex.title.trim();
+    const showRawCat =
+      ex.category.trim() !== category &&
+      ex.category.trim() !== cleanTitle &&
+      !cleanTitle.includes(ex.category.trim());
+    const details = cleanTitle
+      ? showRawCat
+        ? `${cleanTitle} (${ex.category})`
+        : cleanTitle
+      : ex.category;
+    return {
+      key: `exp-${ex.id}`,
+      source: "expense",
+      id: ex.id,
+      date: ex.date,
+      category,
+      rawCategory: ex.category,
+      details,
+      supplier: ex.supplier.trim(),
+      amount: ex.amount,
+      paid: Math.max(0, Math.min(ex.amount, ex.paid)),
+      due,
+      payMode,
+      payModeLabel,
+      note: ex.note.trim(),
+    };
+  });
+
+  return [...feedRows, ...expenseRows].sort((a, b) => b.date.localeCompare(a.date));
 }

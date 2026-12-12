@@ -65,7 +65,7 @@ const str = (x: number | undefined) => (x ? String(x) : "");
 
 function stripModePrefix(note: string | undefined): string {
   if (!note) return "";
-  return note.replace(/^(रोख|ऑनलाइन-UPI|बँक \/ UPI|बँक)\s*·\s*/u, "").trim();
+  return note.replace(/^(रोख|ऑनलाईन-UPI|ऑनलाईन|बँक \/ UPI|बँक|उधारी)(\s*·\s*|\s*$)/u, "").trim();
 }
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
@@ -911,7 +911,7 @@ function FeedForm() {
             {(
               [
                 { id: "cash", label: "रोख" },
-                { id: "bank", label: "बँक" },
+                { id: "bank", label: "ऑनलाईन / बँक" },
               ] as const
             ).map((src) => (
               <button
@@ -941,10 +941,12 @@ function FeedForm() {
 /** 4. "खर्च / खरेदी" form */
 const EXPENSE_TYPES = [
   "खाद्य",
+  "पिल्ले / पक्षी खरेदी",
   "औषध",
   "लस",
   "औषध / लस",
   "हर्बल / आयुर्वेदिक",
+  "फार्म साहित्य / उपकरणे",
   "मजुरी",
   "वीज",
   "इतर",
@@ -971,13 +973,18 @@ function ExpenseForm() {
   const [paid, setPaid] = useState(ex ? String(ex.paid) : "");
   const [feedQtyKg, setFeedQtyKg] = useState("");
   const [unitQty, setUnitQty] = useState("");
-  const [paySource, setPaySource] = useState<"रोख" | "बँक">(
-    ex ? (inferPayMode(ex.payMode, ex.note, ex.category) === "bank" ? "बँक" : "रोख") : "रोख",
+  const [paySource, setPaySource] = useState<"रोख" | "ऑनलाईन" | "उधारी">(() => {
+    if (!ex) return "रोख";
+    if (ex.paid < ex.amount) return "उधारी";
+    return inferPayMode(ex.payMode, ex.note, ex.category) === "bank" ? "ऑनलाईन" : "रोख";
+  });
+  const [lastPayMode, setLastPayMode] = useState<PayMode>(() =>
+    ex ? inferPayMode(ex.payMode, ex.note, ex.category) : "cash",
   );
   const [note, setNote] = useState(stripModePrefix(ex?.note));
 
   const totalAmt = n(amount);
-  const paidVal = paid === "" ? totalAmt : Math.min(totalAmt, n(paid));
+  const paidVal = paid === "" ? totalAmt : Math.min(totalAmt, Math.max(0, n(paid)));
   const due = Math.max(0, totalAmt - paidVal);
   const finalSupplier =
     supplierChoice === "__new__" ? supplierName.trim() : supplierChoice || supplierName.trim();
@@ -986,23 +993,25 @@ function ExpenseForm() {
   );
 
   const isFeedExpense = category === "खाद्य";
+  const isChicksExpense = category === "पिल्ले / पक्षी खरेदी" || category === "पिल्ले";
   const isHealthExpense =
     category === "औषध" ||
     category === "लस" ||
     category === "औषध / लस" ||
     category === "हर्बल / आयुर्वेदिक";
-  const isOtherExpense = !isFeedExpense && !isHealthExpense;
+  const isEquipmentExpense = category === "फार्म साहित्य / उपकरणे";
+  const isOtherExpense = !isFeedExpense && !isHealthExpense && !isChicksExpense;
 
   const boughtKg = isFeedExpense ? Math.max(0, n(feedQtyKg)) : 0;
-  const boughtUnits = isHealthExpense ? Math.max(0, n(unitQty)) : 0;
+  const boughtUnits = !isFeedExpense ? Math.max(0, n(unitQty)) : 0;
   const feedRatePerKg = isFeedExpense && totalAmt > 0 && boughtKg > 0 ? totalAmt / boughtKg : null;
   const unitRatePerPiece =
-    isHealthExpense && totalAmt > 0 && boughtUnits > 0 ? totalAmt / boughtUnits : null;
+    !isFeedExpense && totalAmt > 0 && boughtUnits > 0 ? totalAmt / boughtUnits : null;
 
   return (
     <Shell
-      title={ex ? "खर्च संपादित करा" : "खर्च / खरेदी"}
-      desc="खाद्य खरेदी, औषध, लस, मजुरी किंवा इतर खर्च नोंदवा."
+      title={ex ? "खरेदी / खर्च संपादित करा" : "खरेदी / खर्च नोंदवा"}
+      desc="खाद्य, पिल्ले, औषधे, फार्म साहित्य किंवा इतर खर्च नोंदवा."
       {...(ex ? { submitLabel: UPDATE_LABEL } : {})}
       onSubmit={() => {
         if (isFeedExpense && totalAmt <= 0 && boughtKg <= 0) {
@@ -1018,7 +1027,8 @@ function ExpenseForm() {
           return false;
         }
 
-        const storedPayMode: PayMode = paySource === "बँक" ? "bank" : "cash";
+        const storedPayMode: PayMode =
+          paySource === "ऑनलाईन" ? "bank" : paySource === "रोख" ? "cash" : lastPayMode;
 
         if (isFeedExpense && !ex && boughtKg > 0) {
           farm.addFeedPurchase({
@@ -1031,24 +1041,34 @@ function ExpenseForm() {
             payMode: storedPayMode,
             supplier: finalSupplier,
           });
-          toast.success(`${fmtKg(boughtKg)} खाद्य साठ्यात व खर्चात जोडले`);
+          toast.success(`${fmtKg(boughtKg)} खाद्य साठ्यात व खरेदीत जोडले`);
           return true;
         }
 
-        const healthTitle = itemName.trim()
-          ? boughtUnits > 0
-            ? `${itemName.trim()} (${fmtNum(boughtUnits)} नग)`
-            : itemName.trim()
-          : note.trim() || ex?.title || category;
+        const itemWithQty = (base: string, unitText: string) =>
+          base.trim()
+            ? boughtUnits > 0
+              ? `${base.trim()} (${fmtNum(boughtUnits)} ${unitText})`
+              : base.trim()
+            : note.trim() || ex?.title || category;
 
         const computedTitle = isHealthExpense
-          ? healthTitle
-          : isOtherExpense
-            ? expenseDetail.trim() || note.trim() || ex?.title || category
-            : note.trim() || ex?.title || feedType || category;
+          ? itemWithQty(itemName, "नग")
+          : isChicksExpense
+            ? itemWithQty(itemName, "पक्षी")
+            : isOtherExpense
+              ? itemWithQty(expenseDetail, "नग")
+              : note.trim() || ex?.title || feedType || category;
 
         const rateHint =
-          unitRatePerPiece !== null ? `प्रति नग ₹ ${unitRatePerPiece.toFixed(2)}` : "";
+          unitRatePerPiece !== null
+            ? isChicksExpense
+              ? `प्रति पिल्लू ₹ ${unitRatePerPiece.toFixed(2)}`
+              : `प्रति नग ₹ ${unitRatePerPiece.toFixed(2)}`
+            : "";
+
+        const modeLabel =
+          due > 0 && paidVal === 0 ? "उधारी" : storedPayMode === "bank" ? "ऑनलाईन" : "रोख";
 
         const rec = {
           date,
@@ -1058,18 +1078,18 @@ function ExpenseForm() {
           paid: paidVal,
           payMode: storedPayMode,
           supplier: finalSupplier,
-          note: [paySource, rateHint, note.trim()].filter(Boolean).join(" · "),
+          note: [modeLabel, rateHint, note.trim()].filter(Boolean).join(" · "),
         };
         if (ex) farm.updateExpense(ex.id, rec);
         else farm.addExpense(rec);
-        toast.success(ex ? "खर्च अपडेट झाला" : "खर्च नोंदवला");
+        toast.success(ex ? "खरेदी / खर्च अपडेट झाला" : "खरेदी / खर्च नोंदवला");
         return true;
       }}
     >
       <QuickDateField value={date} onChange={setDate} />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Field label="खर्च प्रकार">
+        <Field label="खरेदी / खर्च प्रकार">
           <select className="field" value={category} onChange={(e) => setCategory(e.target.value)}>
             {categoryOptions.map((c) => (
               <option key={c} value={c}>
@@ -1095,6 +1115,26 @@ function ExpenseForm() {
           </Field>
         ) : null}
 
+        {isChicksExpense ? (
+          <Field label="पिल्ले / पक्षांची जात">
+            <input
+              className="field"
+              list="chicks-expense-suggestions"
+              value={itemName}
+              onChange={(e) => setItemName(e.target.value)}
+              placeholder="उदा. सोनाली पिल्ले / अस्सल गावरान"
+            />
+            <datalist id="chicks-expense-suggestions">
+              <option value="सोनाली पिल्ले" />
+              <option value="अस्सल गावरान पिल्ले" />
+              <option value="कावेरी पिल्ले" />
+              <option value="आर.आय.आर (RIR) पिल्ले" />
+              <option value="कडकनाथ पिल्ले" />
+              <option value="बॉयलर पिल्ले" />
+            </datalist>
+          </Field>
+        ) : null}
+
         {isHealthExpense ? (
           <Field label="औषध / लसीचे नाव">
             <input
@@ -1116,13 +1156,26 @@ function ExpenseForm() {
         ) : null}
 
         {isOtherExpense ? (
-          <Field label="खर्चाचा तपशील">
+          <Field label={isEquipmentExpense ? "साहित्य / उपकरणाचे नाव" : "खरेदी / खर्चाचा तपशील"}>
             <input
               className="field"
+              list={isEquipmentExpense ? "equipment-expense-suggestions" : undefined}
               value={expenseDetail}
               onChange={(e) => setExpenseDetail(e.target.value)}
-              placeholder="उदा. मजुरी / वीज बिल / दुरुस्ती"
+              placeholder={
+                isEquipmentExpense
+                  ? "उदा. फिडर, ड्रिंकर, ब्रूडर, जाळी"
+                  : "उदा. साहित्य / मजुरी / वीज बिल / दुरुस्ती"
+              }
             />
+            <datalist id="equipment-expense-suggestions">
+              <option value="फिडर (खाद्य भांडे)" />
+              <option value="ड्रिंकर (पाणी भांडे)" />
+              <option value="ब्रूडर / हीटर" />
+              <option value="अंडी ट्रे" />
+              <option value="शेड जाळी / पडदे" />
+              <option value="तुषार / कूलिंग साहित्य" />
+            </datalist>
           </Field>
         ) : null}
       </div>
@@ -1161,82 +1214,58 @@ function ExpenseForm() {
       ) : null}
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label="एकूण खर्च (₹)">
+        <Field label="एकूण रक्कम (₹)">
           <NumInput value={amount} onChange={setAmount} autoFocus />
         </Field>
         <Field
           label="आता दिलेली रक्कम (₹)"
-          hint={due > 0 ? `देणे बाकी: ${fmtRupee(due)}` : "रिकामे = पूर्ण दिले"}
+          hint={due > 0 ? `उधारी बाकी: ${fmtRupee(due)}` : "रिकामे = पूर्ण दिले"}
         >
-          <NumInput value={paid} onChange={setPaid} placeholder={String(totalAmt)} />
+          <NumInput
+            value={paid}
+            onChange={(v) => {
+              setPaid(v);
+              if (v !== "" && totalAmt > 0 && n(v) < totalAmt) {
+                setPaySource("उधारी");
+              } else if (paySource === "उधारी" && (v === "" || n(v) >= totalAmt)) {
+                setPaySource(lastPayMode === "bank" ? "ऑनलाईन" : "रोख");
+              }
+            }}
+            placeholder={String(totalAmt)}
+          />
         </Field>
       </div>
 
-      {isFeedExpense ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
+        {isFeedExpense ? (
           <Field label="खरेदी केलेले खाद्य (किलो)">
             <NumInput value={feedQtyKg} onChange={setFeedQtyKg} placeholder="0" />
           </Field>
-          <div className="grid gap-1.5">
-            <span className="text-sm font-semibold text-foreground">पैसे कुठून दिले?</span>
-            <div className="grid grid-cols-2 gap-1.5">
-              {(["रोख", "बँक"] as const).map((src) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setPaySource(src)}
-                  className={cn(
-                    "h-11 rounded-xl border text-xs font-bold transition-colors",
-                    paySource === src
-                      ? "border-pine bg-pine text-pine-foreground"
-                      : "bg-background text-muted-foreground",
-                  )}
-                >
-                  {src}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {isHealthExpense ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
-          <Field label="प्रमाण / नग">
+        ) : (
+          <Field label={isChicksExpense ? "संख्या (पिल्ले / पक्षी)" : "प्रमाण / नग (ऐच्छिक)"}>
             <NumInput value={unitQty} onChange={setUnitQty} placeholder="0" />
           </Field>
-          <div className="grid gap-1.5">
-            <span className="text-sm font-semibold text-foreground">पैसे कुठून दिले?</span>
-            <div className="grid grid-cols-2 gap-1.5">
-              {(["रोख", "बँक"] as const).map((src) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setPaySource(src)}
-                  className={cn(
-                    "h-11 rounded-xl border text-xs font-bold transition-colors",
-                    paySource === src
-                      ? "border-pine bg-pine text-pine-foreground"
-                      : "bg-background text-muted-foreground",
-                  )}
-                >
-                  {src}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : null}
+        )}
 
-      {isOtherExpense ? (
         <div className="grid gap-1.5">
-          <span className="text-sm font-semibold text-foreground">पैसे कुठून दिले?</span>
-          <div className="grid grid-cols-2 gap-2">
-            {(["रोख", "बँक"] as const).map((src) => (
+          <span className="text-sm font-semibold text-foreground">देयक प्रकार (पैसे कसे दिले?)</span>
+          <div className="grid grid-cols-3 gap-1.5">
+            {(["रोख", "ऑनलाईन", "उधारी"] as const).map((src) => (
               <button
                 key={src}
                 type="button"
-                onClick={() => setPaySource(src)}
+                onClick={() => {
+                  setPaySource(src);
+                  if (src === "रोख") {
+                    setLastPayMode("cash");
+                    if (paid === "0" || (totalAmt > 0 && n(paid) < totalAmt)) setPaid("");
+                  } else if (src === "ऑनलाईन") {
+                    setLastPayMode("bank");
+                    if (paid === "0" || (totalAmt > 0 && n(paid) < totalAmt)) setPaid("");
+                  } else {
+                    if (paid === "" || n(paid) >= totalAmt) setPaid("0");
+                  }
+                }}
                 className={cn(
                   "h-11 rounded-xl border text-xs font-bold transition-colors",
                   paySource === src
@@ -1249,7 +1278,7 @@ function ExpenseForm() {
             ))}
           </div>
         </div>
-      ) : null}
+      </div>
 
       {feedRatePerKg !== null ? (
         <div className="rounded-xl border border-primary/20 bg-tint-green px-3.5 py-2 text-xs font-extrabold text-tint-green-ink tabular-nums sm:text-sm">
@@ -1259,7 +1288,7 @@ function ExpenseForm() {
 
       {unitRatePerPiece !== null ? (
         <div className="rounded-xl border border-primary/20 bg-tint-green px-3.5 py-2 text-xs font-extrabold text-tint-green-ink tabular-nums sm:text-sm">
-          प्रति नग दर: ₹ {unitRatePerPiece.toFixed(2)}
+          {isChicksExpense ? "प्रति पिल्लू दर" : "प्रति नग दर"}: ₹ {unitRatePerPiece.toFixed(2)}
         </div>
       ) : null}
 
