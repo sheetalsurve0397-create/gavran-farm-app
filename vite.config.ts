@@ -13,38 +13,58 @@ import { VitePWA } from "vite-plugin-pwa";
 
 // Offline support: Workbox service worker generated into the client output only.
 // Registration happens solely in src/lib/pwa.ts (guarded against dev/preview).
-const pwaPlugins = (VitePWA({
-  outDir: "dist/client",
-  filename: "sw.js",
-  registerType: "autoUpdate",
-  injectRegister: null,
-  manifest: false,
-  includeAssets: ["favicon.png", "logo-mark.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"],
-  devOptions: { enabled: false },
-  workbox: {
-    navigateFallback: null,
-    cleanupOutdatedCaches: true,
-    globPatterns: ["**/*.{js,css,png,webp,svg,ico,webmanifest,woff2}"],
-    runtimeCaching: [
-      {
-        urlPattern: ({ request, url }) => request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
-        handler: "NetworkFirst",
-        options: { cacheName: "gavranfarm-pages", networkTimeoutSeconds: 4 },
-      },
-      {
-        // Banner and other CDN-hosted media (immutable URLs)
-        urlPattern: ({ url }) => url.pathname.startsWith("/__l5e/assets-v1/"),
-        handler: "CacheFirst",
-        options: { cacheName: "gavranfarm-media" },
-      },
-      {
-        urlPattern: ({ url }) => url.origin === "https://fonts.googleapis.com" || url.origin === "https://fonts.gstatic.com",
-        handler: "StaleWhileRevalidate",
-        options: { cacheName: "gavranfarm-fonts" },
-      },
+const pwaPlugins = (
+  VitePWA({
+    outDir: "dist/client",
+    filename: "sw.js",
+    registerType: "autoUpdate",
+    injectRegister: null,
+    manifest: false,
+    includeAssets: [
+      "favicon.png",
+      "logo-mark.png",
+      "apple-touch-icon.png",
+      "icon-192.png",
+      "icon-512.png",
+      "manifest.webmanifest",
     ],
-  },
-}) as Plugin[]).map((p) => ({
+    devOptions: { enabled: false },
+    integration: {
+      configureOptions(config, options) {
+        const clientOutDir = config.environments?.client?.build?.outDir;
+        if (clientOutDir) {
+          options.outDir = clientOutDir;
+        }
+      },
+    },
+    workbox: {
+      navigateFallback: null,
+      cleanupOutdatedCaches: true,
+      globPatterns: ["**/*.{js,css,png,webp,svg,ico,webmanifest,woff2}"],
+      runtimeCaching: [
+        {
+          urlPattern: ({ request, url }) =>
+            request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
+          handler: "NetworkFirst",
+          options: { cacheName: "gavranfarm-pages", networkTimeoutSeconds: 4 },
+        },
+        {
+          // Banner and other CDN-hosted media (immutable URLs)
+          urlPattern: ({ url }) => url.pathname.startsWith("/__l5e/assets-v1/"),
+          handler: "CacheFirst",
+          options: { cacheName: "gavranfarm-media" },
+        },
+        {
+          urlPattern: ({ url }) =>
+            url.origin === "https://fonts.googleapis.com" ||
+            url.origin === "https://fonts.gstatic.com",
+          handler: "StaleWhileRevalidate",
+          options: { cacheName: "gavranfarm-fonts" },
+        },
+      ],
+    },
+  }) as Plugin[]
+).map((p) => ({
   ...p,
   // Generate the worker once, from the browser build only
   applyToEnvironment: (env: { name: string }) => env.name === "client",
@@ -57,7 +77,7 @@ export default defineConfig({
     server: { entry: "server" },
   },
   nitro: {
-    preset: "node-server",
+    preset: "vercel",
   },
   vite: {
     server: {
