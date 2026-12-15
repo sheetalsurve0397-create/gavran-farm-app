@@ -1,12 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, CheckCircle2, ExternalLink, FileText, ShieldCheck } from "lucide-react";
+import {
+  BookOpen,
+  CheckCircle2,
+  ExternalLink,
+  Eye,
+  FileText,
+  KeyRound,
+  Lock,
+  ShieldCheck,
+} from "lucide-react";
+import { toast } from "sonner";
 import { AccountSync } from "@/components/farm/account-sync";
 import { DataBackupCard } from "@/components/farm/data-backup";
+import { useForms } from "@/components/farm/forms-context";
 import { PlansComparison } from "@/components/farm/plans-comparison";
-import { ActivateProBox, useHasFreeEbook } from "@/components/farm/pro-activation";
+import {
+  ActivateProBox,
+  useEffectiveAdmin,
+  useHasFreeEbook,
+} from "@/components/farm/pro-activation";
 import { PageTitle } from "@/components/farm/ui-bits";
 import { UserGuide } from "@/components/site/user-guide";
 import { Button } from "@/components/ui/button";
+import { useSyncState } from "@/lib/farm/cloud-sync";
+import { toggleAdminLockPreview } from "@/lib/farm/pro";
 import { PURCHASES } from "@/lib/plans";
 
 const DESCRIPTION =
@@ -28,10 +45,72 @@ export const Route = createFileRoute("/plans")({
 
 function Plans() {
   const hasFreeEbook = useHasFreeEbook();
+  const admin = useEffectiveAdmin();
+  const sync = useSyncState();
+  const { openAdminPanel } = useForms();
 
   return (
     <div className="grid w-full min-w-0 gap-5">
       <PageTitle title="माझे खाते व प्लॅन" sub="फार्म स्मार्ट ट्रॅकर PRO प्लॅन्स, खाते व डेटा बॅकअप" />
+
+      {admin.isAdmin ? (
+        <section
+          aria-label="Admin मालक साधने"
+          className="rounded-2xl border-2 border-gold/60 bg-pine p-4 text-pine-foreground shadow-card sm:p-5"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gold">
+                <ShieldCheck className="size-4 shrink-0" />
+                <span>मालक प्रवेश - कायमस्वरूपी PRO व मोफत ई-बुक सक्रिय</span>
+              </div>
+              {admin.email ? (
+                <p data-no-translate className="mt-1 truncate text-xs text-pine-foreground/80">
+                  {admin.email}
+                </p>
+              ) : null}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                variant="gold"
+                size="sm"
+                onClick={openAdminPanel}
+                className="font-extrabold"
+              >
+                <KeyRound className="size-4" />
+                <span>Admin Panel (कोड जनरेटर)</span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                aria-pressed={admin.previewCustomerLock}
+                onClick={() => {
+                  const next = toggleAdminLockPreview(sync.email);
+                  toast.success(
+                    next.previewCustomerLock
+                      ? "ग्राहक लॉक तपासा (Lock Preview) चालू आहे"
+                      : "Admin: PRO पुन्हा खुला झाला",
+                  );
+                }}
+                className="border-gold/50 bg-primary-deep font-bold text-gold hover:bg-primary-deep/80 hover:text-gold"
+              >
+                {admin.previewCustomerLock ? (
+                  <Eye className="size-4" />
+                ) : (
+                  <Lock className="size-4" />
+                )}
+                <span>
+                  {admin.previewCustomerLock
+                    ? "PRO पुन्हा उघडा (Lock Preview बंद)"
+                    : "ग्राहक लॉक तपासा (Lock Preview)"}
+                </span>
+              </Button>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <PlansComparison />
 

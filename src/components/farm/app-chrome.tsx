@@ -233,6 +233,7 @@ const WHATSAPP_HELP_URL =
 function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
   const locked = useIsProLocked();
   const admin = useEffectiveAdmin();
+  const sync = useSyncState();
   const { openProLock, openAdminPanel } = useForms();
 
   return (
@@ -301,26 +302,57 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
             );
           })}
           {group.title === "सेटअप" ? (
-            <PWAInstallMenuItem {...(onNavigate ? { onNavigate } : {})} />
+            <>
+              <PWAInstallMenuItem {...(onNavigate ? { onNavigate } : {})} />
+              {admin.isAdmin ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigate?.();
+                      openAdminPanel();
+                    }}
+                    className="flex min-h-[42px] w-full items-center gap-2 rounded-xl border border-gold/30 bg-primary-deep px-2 py-1.5 text-left text-[11.5px] font-bold leading-snug text-gold transition-colors hover:bg-primary-deep/80 sm:gap-2.5 sm:px-2.5 sm:text-[12.5px] lg:min-h-0"
+                  >
+                    <KeyRound className="size-4 shrink-0" />
+                    <span className="min-w-0 flex-1 break-words">Admin Panel (कोड जनरेटर)</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={admin.previewCustomerLock}
+                    onClick={() => {
+                      const next = toggleAdminLockPreview(sync.email);
+                      toast.success(
+                        next.previewCustomerLock
+                          ? "ग्राहक लॉक तपासा (Lock Preview) चालू आहे"
+                          : "Admin: PRO पुन्हा खुला झाला",
+                      );
+                      onNavigate?.();
+                    }}
+                    className={cn(
+                      "flex min-h-[42px] w-full items-center gap-2 rounded-xl border px-2 py-1.5 text-left text-[11.5px] font-bold leading-snug transition-colors sm:gap-2.5 sm:px-2.5 sm:text-[12.5px] lg:min-h-0",
+                      admin.previewCustomerLock
+                        ? "border-gold bg-gold text-gold-foreground"
+                        : "border-white/15 bg-primary-deep/75 text-pine-foreground/95 hover:bg-primary-deep",
+                    )}
+                  >
+                    {admin.previewCustomerLock ? (
+                      <Eye className="size-4 shrink-0" />
+                    ) : (
+                      <Lock className="size-4 shrink-0 text-gold" />
+                    )}
+                    <span className="min-w-0 flex-1 break-words">
+                      {admin.previewCustomerLock
+                        ? "PRO पुन्हा उघडा (Lock Preview बंद)"
+                        : "ग्राहक लॉक तपासा (Lock Preview)"}
+                    </span>
+                  </button>
+                </>
+              ) : null}
+            </>
           ) : null}
         </div>
       ))}
-
-      {admin.isAdmin ? (
-        <div className="px-0.5">
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate?.();
-              openAdminPanel();
-            }}
-            className="flex w-full items-center gap-2 rounded-xl border border-gold/30 bg-primary-deep px-2 py-1.5 text-left text-[11px] font-bold leading-snug text-gold transition-colors hover:bg-primary-deep/80 sm:px-2.5 sm:text-xs"
-          >
-            <KeyRound className="size-3.5 shrink-0 sm:size-4" />
-            <span className="min-w-0 flex-1 break-words">Admin Panel (कोड जनरेटर)</span>
-          </button>
-        </div>
-      ) : null}
 
       <div className="grid gap-1.5 border-t border-white/10 pt-2">
         <a
@@ -470,35 +502,7 @@ export function AppHeader() {
           </span>
           <LangPicker />
 
-          {admin.isAdmin ? (
-            <button
-              type="button"
-              onClick={() => {
-                const next = toggleAdminLockPreview(sync.email);
-                toast.success(
-                  next.previewCustomerLock
-                    ? "ग्राहक लॉक तपासा (Lock Preview) चालू आहे"
-                    : "Admin: PRO पुन्हा खुला झाला",
-                );
-              }}
-              title="ग्राहक लॉक तपासा (Lock Preview) चालू किंवा बंद करा"
-              className={cn(
-                "inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 text-[10.5px] font-extrabold shadow-sm transition-colors sm:h-8 sm:px-2.5 sm:text-xs",
-                admin.previewCustomerLock
-                  ? "border border-gold bg-tint-amber text-tint-amber-ink"
-                  : "bg-gold text-gold-foreground hover:brightness-95",
-              )}
-            >
-              {admin.previewCustomerLock ? (
-                <Eye className="size-3.5 shrink-0" />
-              ) : (
-                <ShieldCheck className="size-3.5 shrink-0" />
-              )}
-              <span className="hidden sm:inline">
-                {admin.previewCustomerLock ? "Lock Preview" : "Admin: PRO खुला"}
-              </span>
-            </button>
-          ) : (
+          {!admin.isAdmin || admin.previewCustomerLock ? (
             <button
               type="button"
               onClick={() => openPro({ locked: false })}
@@ -507,7 +511,7 @@ export function AppHeader() {
               <Crown className="hidden size-3.5 sm:block" />
               <span>PRO घ्या</span>
             </button>
-          )}
+          ) : null}
 
           <button
             type="button"
@@ -832,11 +836,11 @@ export function AdminOwnerBanner() {
           <span className={isPreview ? "text-tint-amber-ink" : "text-pine-foreground/85"}>
             {isPreview
               ? "पेमेंट न केलेल्या सामान्य ग्राहकांना कुलूप कसे दिसते ते सध्या तपासत आहात."
-              : "मालक प्रवेश · कायमस्वरूपी PRO व मोफत ई-बुक सक्रिय"}
+              : "मालक प्रवेश - कायमस्वरूपी PRO व मोफत ई-बुक सक्रिय"}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="hidden flex-wrap items-center gap-2 sm:flex">
           <button
             type="button"
             onClick={openAdminPanel}

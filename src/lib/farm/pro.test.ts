@@ -113,13 +113,23 @@ describe("Strict email-based Admin / Owner access", () => {
   });
 
   it("auto-unlocks admin for signed-in admin emails and blocks any other signed-in email", () => {
-    // Signed in directly as sheetalsurve0397@gmail.com -> automatic admin access without code
-    const adminResolved = resolveEffectiveAdmin(
+    // Signed in directly as either owner email -> automatic admin access without code
+    const admin1Resolved = resolveEffectiveAdmin(
       "sheetalsurve0397@gmail.com",
       true,
       getAdminState(),
     );
-    expect(adminResolved.isAdmin).toBe(true);
+    expect(admin1Resolved.isAdmin).toBe(true);
+    expect(admin1Resolved.previewCustomerLock).toBe(false);
+
+    const admin2Resolved = resolveEffectiveAdmin(
+      "  DATTATRAYSURVE.PUNE@Gmail.com ",
+      true,
+      getAdminState(),
+    );
+    expect(admin2Resolved.isAdmin).toBe(true);
+    expect(admin2Resolved.email).toBe("dattatraysurve.pune@gmail.com");
+    expect(admin2Resolved.previewCustomerLock).toBe(false);
 
     // Even if localStorage somehow had admin active, a non-admin logged-in user is strictly blocked
     loginAdminOwner("sheetalsurve0397@gmail.com", "ADMIN9185");

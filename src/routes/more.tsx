@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Crown,
   ExternalLink,
-  FlaskConical,
   Images,
   KeyRound,
   MessageCircle,
@@ -359,12 +358,6 @@ function More() {
           </Link>
         </Button>
         <Button asChild variant="soft">
-          <Link to="/lab">
-            <FlaskConical />
-            फार्म लॅब
-          </Link>
-        </Button>
-        <Button asChild variant="soft">
           <Link to="/plans">
             <Tag />
             प्लॅन्स आणि ई-बुक
@@ -376,7 +369,7 @@ function More() {
             सराव डेमो
           </Link>
         </Button>
-        <UserGuide className="col-span-1 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-secondary px-3 text-sm font-semibold text-primary @2xs:col-span-2" />
+        <UserGuide className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-secondary px-3 text-sm font-semibold text-primary" />
       </div>
       <Batches />
       <SettingsForm />

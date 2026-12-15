@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate } from "@/lib/farm/dates";
 import { fmtNum } from "@/lib/farm/format";
+import { isAdminEmail } from "@/lib/farm/pro";
 import { useT } from "@/lib/i18n";
 import { approveReview, deleteReview, fetchAllReviews, pendingCount, reviewKeys, type Review } from "@/lib/site/reviews";
 import { useVisitorCount } from "@/lib/site/visitors";
@@ -39,10 +40,11 @@ export const Route = createFileRoute("/_authenticated/owner")({
   component: OwnerDashboard,
 });
 
-function useIsOwner(userId: string) {
+function useIsOwner(userId: string, email?: string | null) {
   return useQuery({
-    queryKey: ["is-owner", userId],
+    queryKey: ["is-owner", userId, email ?? ""],
     queryFn: async () => {
+      if (isAdminEmail(email)) return true;
       const { data, error } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
       if (error) throw error;
       return data === true;
@@ -54,7 +56,7 @@ function OwnerDashboard() {
   const t = useT();
   const { user } = Route.useRouteContext();
   const navigate = useNavigate();
-  const owner = useIsOwner(user.id);
+  const owner = useIsOwner(user.id, user.email);
 
   const signOut = async () => {
     await supabase.auth.signOut();

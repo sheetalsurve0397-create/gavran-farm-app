@@ -411,10 +411,14 @@ export function resolveEffectiveAdmin(
 ): { isAdmin: boolean; email: string | null; previewCustomerLock: boolean } {
   if (sessionSignedIn) {
     if (isAdminEmail(sessionEmail)) {
+      const normalized = sessionEmail!.trim().toLowerCase();
       return {
         isAdmin: true,
-        email: sessionEmail!.trim().toLowerCase(),
-        previewCustomerLock: adminState.active ? adminState.previewCustomerLock : false,
+        email: normalized,
+        previewCustomerLock:
+          adminState.active && adminState.email === normalized
+            ? adminState.previewCustomerLock
+            : false,
       };
     }
     // Any other logged-in email NEVER gets Admin access
