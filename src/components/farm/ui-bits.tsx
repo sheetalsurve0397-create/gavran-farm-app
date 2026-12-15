@@ -44,14 +44,14 @@ export function StatCard({
     <div
       className={cn(
         "relative min-w-0 max-w-full overflow-hidden rounded-2xl border p-3 shadow-card sm:p-4",
-        featured ? "border-pine bg-pine text-pine-foreground" : "border-card-line bg-card",
+        featured ? "border-primary-deep bg-pine text-pine-foreground" : "border-card-line bg-card",
       )}
     >
       <div className="relative flex items-start justify-between gap-2">
         <span
           className={cn(
-            "min-w-0 break-words text-xs font-medium sm:text-sm",
-            featured ? "text-pine-foreground/80" : "text-muted-foreground",
+            "min-w-0 break-words text-xs font-bold sm:text-sm",
+            featured ? "text-pine-foreground/95" : "text-muted-foreground",
           )}
         >
           {label}
@@ -67,11 +67,11 @@ export function StatCard({
       </div>
       <div
         className={cn(
-          "relative mt-3 break-words font-display font-bold leading-tight tabular-nums sm:mt-4",
+          "relative mt-3 break-words font-display font-extrabold leading-tight tabular-nums sm:mt-4",
           featured ? "text-pine-foreground" : "text-foreground",
           typeof value === "string" && value.length > 9
             ? "text-lg @sm:text-xl"
-            : "text-2xl @sm:text-[1.75rem]",
+            : "text-2xl @sm:text-[1.85rem]",
         )}
       >
         {value}
@@ -79,8 +79,8 @@ export function StatCard({
       {sub ? (
         <div
           className={cn(
-            "relative mt-1.5 break-words text-xs",
-            featured ? "text-pine-foreground/75" : "text-muted-foreground",
+            "relative mt-1.5 break-words text-xs font-semibold",
+            featured ? "text-pine-foreground/90" : "text-muted-foreground",
           )}
         >
           {sub}
@@ -103,10 +103,12 @@ export function SectionHeader({
   return (
     <div className="mb-3 flex w-full min-w-0 flex-wrap items-end justify-between gap-2">
       <div className="min-w-0 flex-1 basis-[140px]">
-        <h2 className="break-words font-display text-base font-bold leading-snug text-foreground sm:text-lg">
+        <h2 className="break-words font-display text-base font-extrabold leading-snug text-foreground sm:text-lg">
           {title}
         </h2>
-        {sub ? <p className="break-words text-xs text-muted-foreground">{sub}</p> : null}
+        {sub ? (
+          <p className="break-words text-xs font-medium text-muted-foreground">{sub}</p>
+        ) : null}
       </div>
       {right ? (
         <div className="flex max-w-full flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -121,7 +123,7 @@ export function Panel({ children, className }: { children: ReactNode; className?
   return (
     <section
       className={cn(
-        "w-full min-w-0 max-w-full rounded-3xl border bg-card p-3 shadow-card sm:p-4",
+        "w-full min-w-0 max-w-full rounded-3xl border border-card-line bg-card p-3 shadow-card sm:p-4",
         className,
       )}
     >

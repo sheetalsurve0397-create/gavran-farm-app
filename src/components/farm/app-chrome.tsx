@@ -18,6 +18,7 @@ import {
   KeyRound,
   Layers,
   Lock,
+  Menu,
   MessageCircle,
   PackageCheck,
   Plus,
@@ -44,6 +45,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { feedStock, pendingTasks } from "@/lib/farm/calc";
 import { useSyncState } from "@/lib/farm/cloud-sync";
 import { addDays, formatDate } from "@/lib/farm/dates";
@@ -116,7 +124,7 @@ const NAV_GROUPS: NavGroup[] = [
       { to: "/", label: "मुख्य", icon: Home, exact: true },
       { to: "/reports", label: "आढावा", icon: BarChart3 },
       { to: "/entry", label: "नोंद भरा", icon: Plus, exact: true, proLock: true },
-      { to: "/tasks", label: "आठवणी", icon: Bell },
+      { to: "/tasks", label: "स्मरणपत्रे", icon: Bell },
     ],
   },
   {
@@ -166,7 +174,7 @@ const SEARCH_PAGES: readonly SearchPageEntry[] = [
   { to: "/", label: "मुख्य", proLock: false },
   { to: "/reports", label: "आढावा", proLock: false },
   { to: "/entry", label: "नोंद भरा", proLock: true },
-  { to: "/tasks", label: "आठवणी", proLock: false },
+  { to: "/tasks", label: "स्मरणपत्रे", proLock: false },
   { to: "/batches", label: "बॅचेस", proLock: true },
   { to: "/transfer", label: "ट्रान्स्फर", proLock: true },
   { to: "/pos", label: "बिलिंग (POS)", proLock: true },
@@ -198,11 +206,6 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex flex-col gap-3 sm:gap-3.5">
-      <div className="flex flex-col gap-1 rounded-xl border border-white/10 bg-primary-deep p-1.5 sm:hidden">
-        <span className="px-1 text-[10px] font-bold text-pine-foreground/80">भाषा</span>
-        <LangPicker />
-      </div>
-
       {NAV_GROUPS.map((group) => (
         <div key={group.title} className="grid gap-0.5 sm:gap-1">
           <div className="flex items-center justify-between gap-1 px-2 pb-0.5 text-[10.5px] font-bold text-pine-foreground/65 sm:text-[11px]">
@@ -228,7 +231,7 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
                     onNavigate?.();
                     openProLock(label);
                   }}
-                  className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-[11.5px] font-semibold leading-snug text-pine-foreground/85 transition-colors hover:bg-primary-deep hover:text-pine-foreground sm:gap-2.5 sm:px-2.5 sm:text-[12.5px]"
+                  className="flex min-h-[42px] w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-[11.5px] font-semibold leading-snug text-pine-foreground/85 transition-colors hover:bg-primary-deep hover:text-pine-foreground sm:gap-2.5 sm:px-2.5 sm:text-[12.5px] lg:min-h-0"
                 >
                   <Icon className="size-4 shrink-0 text-gold" strokeWidth={2} />
                   <span className="min-w-0 flex-1 break-words">{label}</span>
@@ -244,7 +247,7 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onNavigate}
-                  className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-[11.5px] font-semibold leading-snug text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-pine-foreground sm:gap-2.5 sm:px-2.5 sm:text-[12.5px]"
+                  className="flex min-h-[42px] w-full items-center gap-2 rounded-xl px-2 py-1.5 text-[11.5px] font-semibold leading-snug text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-pine-foreground sm:gap-2.5 sm:px-2.5 sm:text-[12.5px] lg:min-h-0"
                 >
                   <Icon className="size-4 shrink-0" strokeWidth={2} />
                   <span className="min-w-0 flex-1 break-words">{label}</span>
@@ -259,7 +262,7 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
                 {...(item.hash ? { hash: item.hash } : {})}
                 activeOptions={{ exact: !!item.exact || !!item.hash, includeHash: true }}
                 onClick={onNavigate}
-                className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-[11.5px] font-semibold leading-snug text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-pine-foreground data-[status=active]:bg-gold data-[status=active]:font-extrabold data-[status=active]:text-gold-foreground sm:gap-2.5 sm:px-2.5 sm:text-[12.5px]"
+                className="flex min-h-[42px] w-full items-center gap-2 rounded-xl px-2 py-1.5 text-[11.5px] font-semibold leading-snug text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-pine-foreground data-[status=active]:bg-gold data-[status=active]:font-extrabold data-[status=active]:text-gold-foreground sm:gap-2.5 sm:px-2.5 sm:text-[12.5px] lg:min-h-0"
               >
                 <Icon className="size-4 shrink-0" strokeWidth={2} />
                 <span className="min-w-0 flex-1 break-words">{label}</span>
@@ -305,24 +308,6 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
             +91 9185266472
           </span>
         </a>
-
-        <div className="rounded-2xl border border-gold/30 bg-primary-deep p-2 text-[11px] sm:p-2.5">
-          <div className="font-bold text-gold">GavRan Farm PRO</div>
-          <div className="mt-0.5 text-[10.5px] leading-snug text-pine-foreground/85">
-            ₹99/महिना व ₹799/वर्ष + मोफत ई-बुक
-          </div>
-          <a
-            href={PURCHASES.ebook.previewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1.5 inline-flex max-w-full items-center gap-1 font-bold text-gold hover:underline"
-          >
-            <BookOpen className="size-3 shrink-0" />
-            <span data-no-translate className="min-w-0 break-all text-[10px] sm:text-[11px]">
-              ebook.gavranfarm.in
-            </span>
-          </a>
-        </div>
       </div>
     </div>
   );
@@ -341,6 +326,7 @@ export function AppHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [bellOpen, setBellOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const tasks = useMemo(() => (today ? pendingTasks(d, today, 7) : []), [d, today]);
   const feed = feedStock(d);
@@ -406,11 +392,19 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-primary-deep bg-pine text-pine-foreground shadow-card">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-1.5 px-3 py-2 sm:gap-2 sm:px-4 lg:px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-1.5 px-2.5 py-2 sm:gap-2 sm:px-4 lg:px-6">
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+          <button
+            type="button"
+            aria-label="मेनू उघडा"
+            onClick={() => setMobileMenuOpen(true)}
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold lg:hidden"
+          >
+            <Menu className="size-5" />
+          </button>
           <Link
             to="/"
-            className="flex min-w-0 items-center gap-2"
+            className="flex min-w-0 items-center gap-1.5 sm:gap-2"
             aria-label="GavRan Farm · Smart Tracker मुख्य पान"
           >
             <img
@@ -418,18 +412,14 @@ export function AppHeader() {
               alt="GavRan Farm लोगो"
               width={36}
               height={36}
-              className="size-8 shrink-0 rounded-full bg-card sm:size-9"
+              className="size-7 shrink-0 rounded-full bg-card sm:size-9"
             />
             <div className="min-w-0 leading-tight">
               <div
                 data-no-translate
-                className="truncate font-brand text-sm font-extrabold sm:text-base md:text-lg"
+                className="truncate whitespace-nowrap font-brand text-[13px] font-extrabold sm:text-base md:text-lg"
               >
                 <span>GavRan</span> <span className="text-gold">Farm</span>
-                <span className="hidden font-semibold text-pine-foreground/90 lg:inline">
-                  {" "}
-                  · Smart Tracker
-                </span>
               </div>
               <div
                 data-no-translate
@@ -441,8 +431,10 @@ export function AppHeader() {
           </Link>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           <PWAInstallButton variant="header" />
+          <LangPicker />
+
           {admin.isAdmin ? (
             <button
               type="button"
@@ -467,7 +459,9 @@ export function AppHeader() {
               ) : (
                 <ShieldCheck className="size-3.5 shrink-0" />
               )}
-              <span>{admin.previewCustomerLock ? "Lock Preview" : "Admin: PRO खुला"}</span>
+              <span className="hidden sm:inline">
+                {admin.previewCustomerLock ? "Lock Preview" : "Admin: PRO खुला"}
+              </span>
             </button>
           ) : (
             <button
@@ -492,19 +486,15 @@ export function AppHeader() {
             <Search className="size-[18px]" />
           </button>
 
-          <div className="hidden sm:inline-flex">
-            <LangPicker />
-          </div>
-
           <button
             type="button"
-            aria-label="सूचना आणि आठवणी"
+            aria-label="सूचना आणि स्मरणपत्रे"
             onClick={() => setBellOpen(true)}
             className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold sm:size-9"
           >
             <Bell className="size-[18px]" />
             {alertCount > 0 ? (
-              <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-extrabold text-gold-foreground">
+              <span className="absolute right-0.5 top-0.5 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-extrabold text-gold-foreground">
                 {alertCount > 9 ? "9+" : alertCount}
               </span>
             ) : null}
@@ -513,24 +503,46 @@ export function AppHeader() {
           {locked ? (
             <button
               type="button"
-              aria-label="नोंदी भरा (PRO लॉक)"
-              onClick={() => openProLock("नोंदी भरा")}
-              className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-gold text-gold-foreground shadow-sm transition-transform hover:brightness-95 active:scale-95 sm:size-9"
+              aria-label="नोंद करा (PRO लॉक)"
+              onClick={() => openProLock("नोंद भरा")}
+              className="relative hidden h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-gold px-2.5 text-xs font-extrabold text-gold-foreground shadow-sm transition-transform hover:brightness-95 active:scale-95 lg:inline-flex"
             >
               <Plus className="size-4 stroke-[2.5]" />
-              <Lock className="absolute -right-1 -top-1 size-3.5 rounded-full bg-pine p-0.5 text-gold" />
+              <span>नोंद करा</span>
+              <Lock className="size-3 text-pine" />
             </button>
           ) : (
             <Link
               to="/entry"
-              aria-label="नोंदी भरा"
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-gold text-gold-foreground shadow-sm transition-transform hover:brightness-95 active:scale-95 sm:size-9"
+              aria-label="नोंद करा"
+              className="hidden h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-gold px-2.5 text-xs font-extrabold text-gold-foreground shadow-sm transition-transform hover:brightness-95 active:scale-95 lg:inline-flex"
             >
               <Plus className="size-4 stroke-[2.5]" />
+              <span>नोंद करा</span>
             </Link>
           )}
         </div>
       </div>
+
+      {/* Mobile Drawer Navigation */}
+      <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+        <SheetContent
+          side="left"
+          className="w-[270px] overflow-y-auto border-primary-deep bg-pine p-4 text-pine-foreground"
+        >
+          <SheetHeader className="mb-3 text-left">
+            <SheetTitle className="tracking-normal text-pine-foreground">
+              <span data-no-translate className="font-brand text-base font-extrabold">
+                GavRan <span className="text-gold">Farm</span>
+              </span>
+            </SheetTitle>
+            <SheetDescription className="text-xs text-pine-foreground/75">
+              फार्म विभाग आणि खाते मेनू
+            </SheetDescription>
+          </SheetHeader>
+          <SidebarNavContent onNavigate={() => setMobileMenuOpen(false)} />
+        </SheetContent>
+      </Sheet>
 
       {/* Search Dialog */}
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
@@ -614,7 +626,7 @@ export function AppHeader() {
       <Dialog open={bellOpen} onOpenChange={setBellOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>सूचना व आठवणी</DialogTitle>
+            <DialogTitle className="tracking-normal">सूचना व स्मरणपत्रे</DialogTitle>
             <DialogDescription>आजची कामे, लसीकरण आणि खाद्य साठा स्थिती.</DialogDescription>
           </DialogHeader>
           <div className="grid max-h-80 gap-2.5 overflow-y-auto">
@@ -699,7 +711,7 @@ export function AppHeader() {
                 navigate({ to: "/tasks" });
               }}
             >
-              सर्व आठवणी पहा
+              सर्व स्मरणपत्रे पहा
             </Button>
           </div>
         </DialogContent>
@@ -712,27 +724,9 @@ export function DesktopSidebar() {
   return (
     <aside
       aria-label="फार्म नेव्हिगेशन"
-      className="flex w-[142px] shrink-0 flex-col border-r border-primary-deep bg-pine text-pine-foreground sm:w-44 md:w-[180px]"
+      className="hidden shrink-0 flex-col border-r border-primary-deep bg-pine text-pine-foreground lg:flex lg:w-[224px]"
     >
-      <div className="sticky top-[53px] flex max-h-[calc(100dvh-53px)] flex-col overflow-y-auto p-1.5 pb-20 sm:p-2.5 md:pb-3">
-        <Link
-          to="/"
-          className="mb-2.5 flex items-center gap-2 rounded-2xl border border-white/10 bg-primary-deep p-2"
-        >
-          <img
-            src="/logo-mark.png"
-            alt="GavRan Farm लोगो"
-            className="size-7 shrink-0 rounded-full bg-card sm:size-8"
-          />
-          <div data-no-translate className="min-w-0 leading-tight">
-            <div className="break-words font-brand text-xs font-extrabold text-pine-foreground sm:text-sm">
-              GavRan <span className="text-gold">Farm</span>
-            </div>
-            <div className="text-[9.5px] leading-tight text-pine-foreground/75 sm:text-[10px]">
-              मातीचा सुगंध, तंत्रज्ञानाची साथ
-            </div>
-          </div>
-        </Link>
+      <div className="sticky top-[57px] flex max-h-[calc(100dvh-57px)] flex-col overflow-y-auto p-2.5 pb-4">
         <nav aria-label="डावा मेनू">
           <SidebarNavContent />
         </nav>
@@ -867,13 +861,13 @@ export function DemoModeBanner() {
           <Sparkles className="size-3.5 shrink-0 text-gold-deep" />
           <span>Demo Mode (फक्त सरावासाठी) · खऱ्या नोंदींसाठी PRO घ्या</span>
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => openPro({ locked: false })}
             className="rounded-lg bg-pine px-2.5 py-1 text-[11px] font-extrabold text-gold hover:bg-primary-deep"
           >
-            PRO घ्या
+            ₹99/महिना व ₹799/वर्ष + मोफत ई-बुक · PRO घ्या
           </button>
           <button
             type="button"
@@ -894,15 +888,15 @@ export function BottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-pine text-pine-foreground shadow-float safe-bottom md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 overflow-visible border-t border-white/15 bg-pine text-pine-foreground shadow-float safe-bottom lg:hidden"
       aria-label="मुख्य मेनू"
     >
-      <ul className="mx-auto grid h-16 max-w-md grid-cols-5 items-center px-1">
+      <ul className="mx-auto grid h-16 max-w-xl grid-cols-5 items-end px-1 pb-1.5">
         <li>
           <Link
             to="/"
             activeOptions={{ exact: true }}
-            className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/75 transition-colors data-[status=active]:text-gold"
+            className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/80 transition-colors data-[status=active]:text-gold"
           >
             <Home className="size-5" strokeWidth={2} />
             <span>मुख्य</span>
@@ -911,7 +905,7 @@ export function BottomNav() {
         <li>
           <Link
             to="/reports"
-            className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/75 transition-colors data-[status=active]:text-gold"
+            className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/80 transition-colors data-[status=active]:text-gold"
           >
             <BarChart3 className="size-5" strokeWidth={2} />
             <span>आढावा</span>
@@ -921,22 +915,32 @@ export function BottomNav() {
           {locked ? (
             <button
               type="button"
-              aria-label="नोंदी भरा (PRO लॉक)"
-              onClick={() => openProLock("नोंदी भरा")}
-              className="relative -top-3.5 flex size-14 items-center justify-center rounded-full border-4 border-background bg-gold text-gold-foreground shadow-lg transition-transform active:scale-95"
+              aria-label="नोंद करा (PRO लॉक)"
+              onClick={() => openProLock("नोंद भरा")}
+              className="relative -mt-5 flex flex-col items-center justify-center focus-visible:outline-none"
             >
-              <Plus className="size-7 stroke-[2.6]" />
-              <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full border-2 border-pine bg-pine text-gold">
-                <Lock className="size-2.5" />
+              <span className="relative flex size-12 items-center justify-center rounded-full border-4 border-background bg-gold text-gold-foreground shadow-lg transition-transform active:scale-95">
+                <Plus className="size-6 stroke-[2.75]" />
+                <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full border border-pine bg-pine text-gold">
+                  <Lock className="size-2.5" />
+                </span>
+              </span>
+              <span className="mt-0.5 whitespace-nowrap text-[11px] font-extrabold leading-none text-gold">
+                नोंद करा
               </span>
             </button>
           ) : (
             <Link
               to="/entry"
-              aria-label="नोंदी भरा"
-              className="relative -top-3.5 flex size-14 items-center justify-center rounded-full border-4 border-background bg-gold text-gold-foreground shadow-lg transition-transform active:scale-95"
+              aria-label="नोंद करा"
+              className="relative -mt-5 flex flex-col items-center justify-center focus-visible:outline-none"
             >
-              <Plus className="size-7 stroke-[2.6]" />
+              <span className="flex size-12 items-center justify-center rounded-full border-4 border-background bg-gold text-gold-foreground shadow-lg transition-transform active:scale-95">
+                <Plus className="size-6 stroke-[2.75]" />
+              </span>
+              <span className="mt-0.5 whitespace-nowrap text-[11px] font-extrabold leading-none text-gold">
+                नोंद करा
+              </span>
             </Link>
           )}
         </li>
@@ -945,7 +949,7 @@ export function BottomNav() {
             <button
               type="button"
               onClick={() => openProLock("हिशोब")}
-              className="flex w-full flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/75 transition-colors hover:text-gold"
+              className="flex min-h-[44px] w-full flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/80 transition-colors hover:text-gold"
             >
               <span className="relative">
                 <Wallet className="size-5" strokeWidth={2} />
@@ -956,7 +960,7 @@ export function BottomNav() {
           ) : (
             <Link
               to="/accounts"
-              className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/75 transition-colors data-[status=active]:text-gold"
+              className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/80 transition-colors data-[status=active]:text-gold"
             >
               <Wallet className="size-5" strokeWidth={2} />
               <span>हिशोब</span>
@@ -966,7 +970,7 @@ export function BottomNav() {
         <li>
           <Link
             to="/more"
-            className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/75 transition-colors data-[status=active]:text-gold"
+            className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-pine-foreground/80 transition-colors data-[status=active]:text-gold"
           >
             <PackageCheck className="size-5" strokeWidth={2} />
             <span>अधिक</span>

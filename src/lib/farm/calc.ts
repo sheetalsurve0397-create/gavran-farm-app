@@ -629,6 +629,7 @@ export function periodStats(d: FarmData, today: string, span: PeriodSpan) {
 
   const eggs = sum(daily.map((e) => e.eggs));
   const brokenEggs = sum(daily.map((e) => e.brokenEggs));
+  const mortality = sum(daily.map((e) => e.mortality));
   const birds = Math.max(0, totalBirds(d));
   const layRate = birds > 0 ? Math.round((eggs / daysCount / birds) * 100) : 0;
 
@@ -642,6 +643,7 @@ export function periodStats(d: FarmData, today: string, span: PeriodSpan) {
   return {
     eggs,
     brokenEggs,
+    mortality,
     layRate,
     birds,
     eggsSold,
@@ -803,12 +805,7 @@ export function classifyPurchaseCategory(category: string): PurchaseCategoryFilt
   const c = category.trim();
   if (c === "खाद्य") return "खाद्य";
   if (c.includes("पिल्ले") || c.includes("पक्षी")) return "पिल्ले";
-  if (
-    c === "औषध" ||
-    c === "लस" ||
-    c === "औषध / लस" ||
-    c === "हर्बल / आयुर्वेदिक"
-  ) {
+  if (c === "औषध" || c === "लस" || c === "औषध / लस" || c === "हर्बल / आयुर्वेदिक") {
     return "औषध";
   }
   return "इतर";
@@ -932,4 +929,94 @@ export function purchaseHistoryRows(d: FarmData): PurchaseHistoryRow[] {
   });
 
   return [...feedRows, ...expenseRows].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export type MonthlyDetailedReportRow = {
+  date: string;
+  batchLabel: string;
+  eggsCollected: number;
+  feedUsedKg: number;
+  salesTotal: number;
+  expensesTotal: number;
+  netProfit: number;
+  dayUdhaariAdded: number;
+};
+
+/** Date-by-date report rows for a given YYYY-MM month across daily logs, sales, and expenses. */
+export function monthlyDetailedReportRows(d: FarmData, ym: string): MonthlyDetailedReportRow[] {
+  if (!ym) return [];
+  const inYm = (date: string) => monthKey(date) === ym;
+  const dateSet = new Set<string>();
+
+  for (const e of d.daily) if (inYm(e.date)) dateSet.add(e.date);
+  for (const s of d.sales) if (inYm(s.date)) dateSet.add(s.date);
+  for (const p of d.feedPurchases) if (inYm(p.date)) dateSet.add(p.date);
+  for (const ex of d.expenses ?? []) if (inYm(ex.date)) dateSet.add(ex.date);
+  for (const b of d.batches) {
+    if (inYm(b.startDate) && (b.purchaseCost ?? 0) > 0) dateSet.add(b.startDate);
+  }
+
+  const batchNameById = new Map(d.batches.map((b) => [b.id, b.name]));
+  const dates = Array.from(dateSet).sort((a, b) => a.localeCompare(b));
+
+  return dates.map((date) => {
+    const dailyRows = d.daily.filter((e) => e.date === date);
+    const salesRows = d.sales.filter((s) => s.date === date);
+
+    const batchNames = new Set<string>();
+    for (const e of dailyRows) {
+      const name = batchNameById.get(e.batchId);
+      if (name) batchNames.add(name);
+    }
+    for (const s of salesRows) {
+      const name = batchNameById.get(s.batchId);
+      if (name) batchNames.add(name);
+    }
+    for (const b of d.batches) {
+      if (b.startDate === date && (b.purchaseCost ?? 0) > 0 && b.name) {
+        batchNames.add(b.name);
+      }
+    }
+
+    const eggsCollected = sum(dailyRows.map((e) => e.eggs));
+    const feedUsedKg = Math.round(sum(dailyRows.map((e) => e.feedUsedKg)) * 100) / 100;
+    const salesTotal = Math.round(sum(salesRows.map((s) => s.total)) * 100) / 100;
+    const expensesTotal = Math.round(expensesOn(d, date) * 100) / 100;
+    const netProfit = Math.round((salesTotal - expensesTotal) * 100) / 100;
+    const dayUdhaariAdded =
+      Math.round(sum(salesRows.map((s) => Math.max(0, s.total - s.paid))) * 100) / 100;
+
+    return {
+      date,
+      batchLabel: batchNames.size > 0 ? Array.from(batchNames).join(", ") : "सर्व / सामान्य",
+      eggsCollected,
+      feedUsedKg,
+      salesTotal,
+      expensesTotal,
+      netProfit,
+      dayUdhaariAdded,
+    };
+  });
+}
+
+export type CustomerPendingUdhaariRow = {
+  id: string;
+  name: string;
+  phone: string;
+  village: string;
+  pendingDue: number;
+};
+
+/** Customers with positive pending udhaari balance, sorted highest balance first. */
+export function customerPendingUdhaariRows(d: FarmData): CustomerPendingUdhaariRow[] {
+  return d.customers
+    .map((c) => ({
+      id: c.id,
+      name: c.name,
+      phone: c.phone,
+      village: c.village,
+      pendingDue: Math.round(customerBalance(d, c.id) * 100) / 100,
+    }))
+    .filter((row) => row.pendingDue > 0)
+    .sort((a, b) => b.pendingDue - a.pendingDue);
 }

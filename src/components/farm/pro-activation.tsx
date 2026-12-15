@@ -246,20 +246,24 @@ export function ProStatusBadge() {
 
   return (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-gold/50 bg-tint-amber px-3.5 py-2.5 text-xs font-bold text-tint-amber-ink">
-      <span className="inline-flex items-center gap-2">
-        <Lock className="size-4 shrink-0 text-gold-deep" />
-        <span>
-          {demo
-            ? "Demo Mode चालू · खऱ्या खात्यासाठी PRO सक्रिय नाही"
-            : "प्लॅन स्थिती: PRO सक्रिय नाही (अनलॉक करा)"}
-        </span>
-      </span>
       <button
         type="button"
         onClick={() => openPro({ locked: !demo })}
-        className="rounded-lg bg-pine px-2.5 py-1 text-[11px] font-extrabold text-gold hover:bg-primary-deep"
+        className="inline-flex min-w-0 items-center gap-2 text-left hover:underline"
       >
-        PRO सक्रिय करा
+        <Lock className="size-4 shrink-0 text-gold-deep" />
+        <span className="min-w-0 break-words">
+          {demo
+            ? "Demo Mode चालू · ₹99/महिना व ₹799/वर्ष + मोफत ई-बुक"
+            : "₹99/महिना व ₹799/वर्ष + मोफत ई-बुक · Free vs PRO पहा"}
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={() => openPro({ locked: !demo })}
+        className="shrink-0 rounded-lg bg-pine px-2.5 py-1 text-[11px] font-extrabold text-gold hover:bg-primary-deep"
+      >
+        PRO घ्या
       </button>
     </div>
   );

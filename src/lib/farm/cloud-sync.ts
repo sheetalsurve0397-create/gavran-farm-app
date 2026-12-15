@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from "react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { clearOfflineQueue, readOfflineQueue } from "./offline-queue";
 import { clearAdminOwner, isAdminEmail } from "./pro";
-import { emptyFarmData } from "./types";
 import { farm, onFarmChange } from "./store";
+import { emptyFarmData } from "./types";
 
 /*
  * The browser copy stays the working copy (offline first). When a farmer is
@@ -43,7 +45,15 @@ async function push() {
   });
   if (error) return set({ status: "error" });
   setDirty(false);
+  const syncedCount = clearOfflineQueue();
   set({ status: "saved" });
+  if (syncedCount > 0) {
+    toast.success(
+      syncedCount === 1
+        ? "ऑफलाईन नोंद सर्व्हरवर सिंक झाली!"
+        : `${syncedCount} ऑफलाईन नोंदी सर्व्हरवर सिंक झाल्या!`,
+    );
+  }
 }
 
 let profileFarmName: string | null = null;
@@ -69,9 +79,15 @@ async function pull(uid: string) {
     .eq("user_id", uid)
     .maybeSingle();
   if (error) return set({ status: navigator.onLine ? "error" : "offline" });
-  if (data && !isDirty()) farm.replaceFromCloud(data.data);
-  else if (data && isEmpty()) farm.replaceFromCloud(data.data);
-  else await push();
+  if (data && !isDirty()) {
+    farm.replaceFromCloud(data.data);
+    clearOfflineQueue();
+  } else if (data && isEmpty()) {
+    farm.replaceFromCloud(data.data);
+    clearOfflineQueue();
+  } else {
+    await push();
+  }
   if (profileFarmName && farm.snapshot().settings.farmName === emptyFarmData().settings.farmName) {
     farm.saveFarmName(profileFarmName);
   }
@@ -83,10 +99,20 @@ export function startCloudSync() {
     if (fromCloud) return;
     setDirty(true);
     if (!userId) return;
+    if (!navigator.onLine) {
+      set({ status: "offline" });
+      return;
+    }
     clearTimeout(timer);
     timer = setTimeout(push, 1500);
   });
-  const onOnline = () => userId && isDirty() && push();
+  const onOnline = () => {
+    if (!userId) return;
+    if (isDirty() || readOfflineQueue().length > 0) {
+      clearTimeout(timer);
+      void push();
+    }
+  };
   window.addEventListener("online", onOnline);
   const { data } = supabase.auth.onAuthStateChange((_event, session) => {
     const next = session?.user.id ?? null;

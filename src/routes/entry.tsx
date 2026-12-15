@@ -21,6 +21,7 @@ import {
 import { useState } from "react";
 import { useForms, type FormKind } from "@/components/farm/forms-context";
 import { ProRouteGuard } from "@/components/farm/pro-activation";
+import { OfflineQueuedBadge } from "@/components/farm/pwa-install";
 import { RowActions } from "@/components/farm/row-actions";
 import { EmptyNote, Panel, SectionHeader, tintClasses, type Tint } from "@/components/farm/ui-bits";
 import { Button } from "@/components/ui/button";
@@ -145,6 +146,7 @@ const EXTRA_TOOLS: { kind: FormKind; label: string; icon: typeof Egg }[] = [
 
 type RecentEntryRow = {
   id: string;
+  rawId: string;
   date: string;
   recordType: string;
   info: string;
@@ -165,6 +167,7 @@ function EntryPage() {
   const recentRows: RecentEntryRow[] = [
     ...d.daily.map((e) => ({
       id: `daily-${e.id}`,
+      rawId: e.id,
       date: e.date,
       recordType: "रोजची नोंद",
       info: [
@@ -181,6 +184,7 @@ function EntryPage() {
     })),
     ...d.sales.map((s) => ({
       id: `sale-${s.id}`,
+      rawId: s.id,
       date: s.date,
       recordType: "विक्री",
       info: `${SALE_ITEM_LABELS[s.item]} · ${customerName(s.customerId)}${
@@ -192,6 +196,7 @@ function EntryPage() {
     })),
     ...d.feedPurchases.map((p) => ({
       id: `feed-${p.id}`,
+      rawId: p.id,
       date: p.date,
       recordType: "खाद्य खरेदी",
       info: `${p.feedType} · ${fmtKg(p.qtyKg)}${p.supplier ? ` · ${p.supplier}` : ""}`,
@@ -201,6 +206,7 @@ function EntryPage() {
     })),
     ...(d.expenses ?? []).map((ex) => ({
       id: `exp-${ex.id}`,
+      rawId: ex.id,
       date: ex.date,
       recordType: "खर्च",
       info: `${ex.category} · ${ex.title}${ex.supplier ? ` (${ex.supplier})` : ""}`,
@@ -210,6 +216,7 @@ function EntryPage() {
     })),
     ...d.payments.map((p) => ({
       id: `pay-${p.id}`,
+      rawId: p.id,
       date: p.date,
       recordType: "उधारी वसुली",
       info: `${customerName(p.customerId)}${p.note ? ` · ${p.note}` : ""}`,
@@ -219,6 +226,7 @@ function EntryPage() {
     })),
     ...(d.supplierPayments ?? []).map((sp) => ({
       id: `spay-${sp.id}`,
+      rawId: sp.id,
       date: sp.date,
       recordType: "पुरवठादार देणे",
       info: `${sp.supplier}${sp.note ? ` · ${sp.note}` : ""}`,
@@ -228,6 +236,7 @@ function EntryPage() {
     })),
     ...d.hatches.map((h) => ({
       id: `hatch-${h.id}`,
+      rawId: h.id,
       date: h.setDate,
       recordType: "हॅचरी",
       info:
@@ -405,7 +414,10 @@ function EntryPage() {
                       <td className="whitespace-nowrap py-2.5 pr-3 font-bold text-foreground">
                         {row.recordType}
                       </td>
-                      <td className="max-w-[230px] py-2.5 pr-3 text-foreground">{row.info}</td>
+                      <td className="max-w-[230px] py-2.5 pr-3 text-foreground">
+                        <div>{row.info}</div>
+                        <OfflineQueuedBadge recordId={row.rawId} />
+                      </td>
                       <td className="whitespace-nowrap py-2.5 pr-3 text-right font-bold tabular-nums text-primary">
                         {row.amountLabel}
                       </td>

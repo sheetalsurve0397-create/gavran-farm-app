@@ -1,17 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  CalendarClock,
-  Check,
-  CheckCheck,
-  Clock,
-  Pencil,
-  Plus,
-  RotateCcw,
-  Syringe,
-  Trash2,
-} from "lucide-react";
+import { CalendarClock, Check, CheckCheck, Clock, Plus, RotateCcw, Syringe } from "lucide-react";
 import { toast } from "sonner";
 import { useForms } from "@/components/farm/forms-context";
+import { RowActions } from "@/components/farm/row-actions";
 import {
   EmptyNote,
   PageTitle,
@@ -28,9 +19,9 @@ import { useToday } from "@/lib/farm/use-today";
 export const Route = createFileRoute("/tasks")({
   head: () => ({
     meta: [
-      { title: "आजची कामे | GavRan Farm · Smart Tracker" },
+      { title: "स्मरणपत्रे व कामे | GavRan Farm · Smart Tracker" },
       { name: "description", content: "आजची फार्म कामे आणि लसीकरण वेळापत्रक पूर्ण करा किंवा पुढे ढकला." },
-      { property: "og:title", content: "आजची कामे | GavRan Farm · Smart Tracker" },
+      { property: "og:title", content: "स्मरणपत्रे व कामे | GavRan Farm · Smart Tracker" },
       {
         property: "og:description",
         content: "आजची फार्म कामे आणि लसीकरण वेळापत्रक पूर्ण करा किंवा पुढे ढकला.",
@@ -58,7 +49,7 @@ function TasksPage() {
 
   return (
     <div className="grid gap-5">
-      <PageTitle title="आजची कामे" sub="दैनिक कामे आणि लसीकरण वेळापत्रक" />
+      <PageTitle title="स्मरणपत्रे व कामे" sub="दैनिक कामे आणि लसीकरण वेळापत्रक" />
 
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => open("task")}>
@@ -134,29 +125,16 @@ function TasksPage() {
                       <Clock />
                       पुढे ढकला
                     </Button>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      aria-label="संपादित करा"
-                      onClick={() =>
+                    <RowActions
+                      onEdit={() =>
                         open(item.kind === "vaccine" ? "vaccine" : "task", { editId: item.id })
                       }
-                    >
-                      <Pencil className="size-4" />
-                    </Button>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      className="text-muted-foreground hover:text-destructive"
-                      aria-label="काढा"
-                      onClick={() => {
-                        if (!window.confirm("ही नोंद काढायची?")) return;
+                      onDelete={() => {
                         if (item.kind === "vaccine") farm.deleteVaccine(item.id);
                         else farm.deleteTask(item.id);
                       }}
-                    >
-                      <Trash2 className="size-4" />
-                    </Button>
+                      confirmText="ही नोंद काढायची?"
+                    />
                   </div>
                 </li>
               );
@@ -184,28 +162,16 @@ function TasksPage() {
                     पूर्ण तारीख: {formatDate(t.doneDate)}
                   </div>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <Button size="sm" variant="ghost" onClick={() => farm.setTaskDone(t.id, "")}>
                     <RotateCcw className="size-3.5" />
                     पुन्हा बाकी करा
                   </Button>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label="संपादित करा"
-                    onClick={() => open("task", { editId: t.id })}
-                  >
-                    <Pencil className="size-4" />
-                  </Button>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    className="text-muted-foreground hover:text-destructive"
-                    aria-label="काढा"
-                    onClick={() => window.confirm("हे काम काढायचे?") && farm.deleteTask(t.id)}
-                  >
-                    <Trash2 className="size-4" />
-                  </Button>
+                  <RowActions
+                    onEdit={() => open("task", { editId: t.id })}
+                    onDelete={() => farm.deleteTask(t.id)}
+                    confirmText="हे काम काढायचे?"
+                  />
                 </div>
               </li>
             ))}

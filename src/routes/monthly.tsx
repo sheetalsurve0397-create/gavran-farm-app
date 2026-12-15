@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, FileDown } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProRouteGuard } from "@/components/farm/pro-activation";
+import { ReportExportBar } from "@/components/farm/report-export-bar";
 import { PageTitle, Panel, SectionHeader } from "@/components/farm/ui-bits";
-import { Button } from "@/components/ui/button";
 import {
   monthReportBreakdown,
   monthSummary,
@@ -12,7 +12,6 @@ import {
 } from "@/lib/farm/calc";
 import { marathiMonth, monthKey, shortMarathiMonth } from "@/lib/farm/dates";
 import { fmtKg, fmtNum, fmtRupee } from "@/lib/farm/format";
-import { monthlyPdf } from "@/lib/farm/pdf";
 import { useFarm } from "@/lib/farm/store";
 import { useToday } from "@/lib/farm/use-today";
 import { useLang } from "@/lib/i18n";
@@ -185,15 +184,7 @@ function MonthlyPage() {
             </div>
           </div>
 
-          <Button
-            className="mt-3 w-full"
-            variant="soft"
-            disabled={!ym}
-            onClick={() => void monthlyPdf(d, ym)}
-          >
-            <FileDown />
-            मासिक हिशोब PDF
-          </Button>
+          <ReportExportBar ym={ym} />
         </Panel>
 
         <Panel>

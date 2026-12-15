@@ -14,6 +14,8 @@ import {
 import { useEffect, useState } from "react";
 import { EggChart } from "@/components/farm/egg-chart";
 import { useForms } from "@/components/farm/forms-context";
+import { OfflineQueuedBadge } from "@/components/farm/pwa-install";
+import { ReportExportBar } from "@/components/farm/report-export-bar";
 import { RowActions } from "@/components/farm/row-actions";
 import { SalesExpenseChart } from "@/components/farm/sales-expense-chart";
 import {
@@ -393,6 +395,7 @@ function Reports() {
             </tbody>
           </table>
         </div>
+        <ReportExportBar ym={ym} />
       </Panel>
 
       {/* Preserved 7-Day Egg Chart & Detailed Monthly Editable Records */}
@@ -467,6 +470,7 @@ function Reports() {
                       </span>
                     ) : null}
                   </div>
+                  <OfflineQueuedBadge recordId={e.id} />
                 </div>
                 <RowActions
                   onEdit={() => open("daily", { editId: e.id })}
@@ -497,6 +501,7 @@ function Reports() {
                     {formatDate(p.date)} · {fmtRupee(p.total)}
                     {p.supplier ? ` · ${p.supplier}` : ""}
                   </div>
+                  <OfflineQueuedBadge recordId={p.id} />
                 </div>
                 <RowActions
                   onEdit={() => open("feed", { editId: p.id })}
@@ -528,6 +533,7 @@ function Reports() {
                     {formatDate(ex.date)} · {ex.category}
                     {ex.supplier ? ` · ${ex.supplier}` : ""}
                   </div>
+                  <OfflineQueuedBadge recordId={ex.id} />
                 </div>
                 <RowActions
                   onEdit={() => open("expense", { editId: ex.id })}
@@ -561,6 +567,7 @@ function Reports() {
                       {formatDate(x.date)} · {customerName(x.customerId)} · जमा {fmtRupee(x.paid)}
                       {due > 0 ? ` · उधारी ${fmtRupee(due)}` : ""}
                     </div>
+                    <OfflineQueuedBadge recordId={x.id} />
                   </div>
                   <RowActions
                     onEdit={() => open("sale", { editId: x.id })}
@@ -592,6 +599,7 @@ function Reports() {
                     {formatDate(p.date)}
                     {p.note ? ` · ${p.note}` : ""}
                   </div>
+                  <OfflineQueuedBadge recordId={p.id} />
                 </div>
                 <RowActions
                   onEdit={() => open("payment", { editId: p.id })}

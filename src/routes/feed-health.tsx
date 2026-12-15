@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Leaf, Plus, Syringe, Wheat } from "lucide-react";
 import { useForms } from "@/components/farm/forms-context";
 import { ProRouteGuard } from "@/components/farm/pro-activation";
+import { OfflineQueuedBadge } from "@/components/farm/pwa-install";
 import { RowActions } from "@/components/farm/row-actions";
 import {
   EmptyNote,
@@ -169,6 +170,7 @@ function FeedHealthPage() {
                       {formatDate(ex.date)} · {ex.category}
                       {ex.note ? ` · ${ex.note}` : ""}
                     </div>
+                    <OfflineQueuedBadge recordId={ex.id} />
                   </div>
                   <RowActions
                     onEdit={() => open("expense", { editId: ex.id })}
@@ -200,6 +202,7 @@ function FeedHealthPage() {
                       {formatDate(p.date)} · {fmtRupee(p.total)}
                       {p.supplier ? ` · ${p.supplier}` : ""}
                     </div>
+                    <OfflineQueuedBadge recordId={p.id} />
                   </div>
                   <RowActions
                     onEdit={() => open("feed", { editId: p.id })}

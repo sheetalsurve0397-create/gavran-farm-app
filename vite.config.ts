@@ -42,7 +42,7 @@ const pwaPlugins = (
     workbox: {
       navigateFallback: null,
       cleanupOutdatedCaches: true,
-      globPatterns: ["**/*.{js,css,png,webp,svg,ico,webmanifest,woff2}"],
+      globPatterns: ["**/*.{js,css,html,json,png,webp,svg,ico,webmanifest,woff2}"],
       runtimeCaching: [
         {
           urlPattern: ({ request, url }) =>

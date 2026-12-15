@@ -481,6 +481,26 @@ export function Batches() {
       <div className="grid gap-4 @3xl:grid-cols-2">
         {batches.length ? (
           batches.map((b) => <BatchCard key={b.id} batch={b} onRequestDelete={setDeleteTarget} />)
+        ) : counts.total === 0 ? (
+          <div className="@3xl:col-span-2">
+            <div className="flex flex-col items-center rounded-2xl border border-dashed border-gold/55 bg-tint-amber/25 px-4 py-6 text-center">
+              <span className="grid size-12 place-items-center rounded-2xl bg-tint-amber text-tint-amber-ink">
+                <Layers className="size-6" />
+              </span>
+              <h3 className="mt-3 font-display text-base font-extrabold text-foreground">
+                {t("अजून कोणतीही बॅच जोडलेली नाही")}
+              </h3>
+              <p className="mt-1 max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                {t(
+                  "सुरुवात करण्यासाठी तुमची पहिली बॅच जोडा. पक्षी संख्या आणि लसीकरण आठवण आपोआप तयार होतील.",
+                )}
+              </p>
+              <Button type="button" size="lg" className="mt-4" onClick={() => open("batch")}>
+                <Plus />
+                <span>{t("+ पहिली बॅच जोडा")}</span>
+              </Button>
+            </div>
+          </div>
         ) : (
           <div className="@3xl:col-span-2">
             <EmptyNote>{t("या यादीत बॅच नाही.")}</EmptyNote>

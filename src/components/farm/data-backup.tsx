@@ -1,13 +1,24 @@
 import { Download, FileSpreadsheet, Lock, RotateCcw, Upload } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useForms } from "@/components/farm/forms-context";
 import { useIsProLocked } from "@/components/farm/pro-activation";
 import { Panel, SectionHeader } from "@/components/farm/ui-bits";
-import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { todayStr } from "@/lib/farm/dates";
 import { downloadTextFile, exportFarmCsv } from "@/lib/farm/export";
 import { farm, useFarm } from "@/lib/farm/store";
+import { cn } from "@/lib/utils";
 
 export function DataBackupCard({
   showRestore = false,
@@ -20,6 +31,8 @@ export function DataBackupCard({
   const locked = useIsProLocked();
   const { openProLock } = useForms();
   const fileRef = useRef<HTMLInputElement>(null);
+  const [pendingRestoreJson, setPendingRestoreJson] = useState<string | null>(null);
+  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
   const handleJsonDownload = () => {
     if (locked) {
@@ -89,10 +102,9 @@ export function DataBackupCard({
               const f = e.target.files?.[0];
               e.target.value = "";
               if (!f) return;
-              if (!window.confirm("सध्याच्या सर्व नोंदी बॅकअपने बदलायच्या?")) return;
               try {
-                farm.importJson(await f.text());
-                toast.success("बॅकअप भरला");
+                const text = await f.text();
+                setPendingRestoreJson(text);
               } catch {
                 toast.error("ही बॅकअप फाईल वाचता आली नाही");
               }
@@ -110,9 +122,7 @@ export function DataBackupCard({
               openProLock("डेटा बॅकअप");
               return;
             }
-            if (window.confirm("सर्व नोंदी कायमच्या पुसायच्या? हे परत आणता येणार नाही.")) {
-              farm.reset();
-            }
+            setResetConfirmOpen(true);
           }}
         >
           <RotateCcw />
@@ -120,6 +130,66 @@ export function DataBackupCard({
           {locked ? <Lock className="size-3.5 shrink-0 text-gold-deep" /> : null}
         </Button>
       ) : null}
+
+      <AlertDialog
+        open={pendingRestoreJson !== null}
+        onOpenChange={(open) => !open && setPendingRestoreJson(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display text-lg font-extrabold tracking-normal text-primary">
+              बॅकअप भरायचा?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-sm font-medium text-foreground">
+              सध्याच्या सर्व नोंदी बॅकअपने बदलायच्या?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>रद्द करा</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (!pendingRestoreJson) return;
+                try {
+                  farm.importJson(pendingRestoreJson);
+                  toast.success("बॅकअप भरला");
+                } catch {
+                  toast.error("ही बॅकअप फाईल वाचता आली नाही");
+                } finally {
+                  setPendingRestoreJson(null);
+                }
+              }}
+            >
+              हो, बदला
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={resetConfirmOpen} onOpenChange={setResetConfirmOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display text-lg font-extrabold tracking-normal text-destructive">
+              सर्व नोंदी कायमच्या पुसायच्या?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-sm font-medium text-foreground">
+              सर्व नोंदी कायमच्या पुसायच्या? हे परत आणता येणार नाही.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>रद्द करा</AlertDialogCancel>
+            <AlertDialogAction
+              className={cn(buttonVariants({ variant: "destructive" }))}
+              onClick={() => {
+                farm.reset();
+                setResetConfirmOpen(false);
+                toast.success("सर्व नोंदी पुसल्या");
+              }}
+            >
+              हो, पुसा
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Panel>
   );
 }

@@ -15,6 +15,7 @@ import {
   Syringe,
   TrendingUp,
   Wheat,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PURCHASES } from "@/lib/plans";
@@ -88,6 +89,115 @@ const YEARLY_PRO_POINTS = [
   "अमर्यादित इतिहास व एकापेक्षा जास्त फार्म्स",
   "WhatsApp वर थेट सपोर्ट व मार्गदर्शन",
 ] as const;
+
+const FREE_VS_PRO_ROWS: {
+  feature: string;
+  free: string;
+  pro: string;
+  freeOk?: boolean;
+}[] = [
+  {
+    feature: "रोजची अंडी, खाद्य व मरतूक नोंद",
+    free: "मर्यादित",
+    pro: "पूर्ण व अमर्यादित",
+    freeOk: true,
+  },
+  {
+    feature: "अमर्यादित बॅचेस (Unlimited Batches)",
+    free: "फक्त 1 बॅच",
+    pro: "अमर्यादित बॅचेस + वजन",
+  },
+  {
+    feature: "बिलिंग (POS) व थेट पावती",
+    free: "नाही",
+    pro: "मराठी बिल + WhatsApp",
+  },
+  {
+    feature: "स्टॉक ट्रान्स्फर (Stock Transfer)",
+    free: "नाही",
+    pro: "बॅच ते बॅच ट्रान्स्फर",
+  },
+  {
+    feature: "PDF व Excel अहवाल (.xlsx / .pdf)",
+    free: "नाही",
+    pro: "एका क्लिकवर डाउनलोड",
+  },
+  {
+    feature: "WhatsApp आठवण (उधारी व ऑर्डर्स)",
+    free: "नाही",
+    pro: "थेट WhatsApp आठवण",
+  },
+  {
+    feature: "मोफत मराठी ई-बुक (ebook.gavranfarm.in)",
+    free: "₹99 स्वतंत्र",
+    pro: "वार्षिक PRO मध्ये मोफत",
+  },
+  {
+    feature: "आवाज टायपिंग व क्लाउड बॅकअप",
+    free: "मूलभूत",
+    pro: "मल्टी-फार्म + पूर्ण सिंक",
+    freeOk: true,
+  },
+];
+
+export function FreeVsProMatrix({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="min-w-0 overflow-hidden rounded-2xl border border-card-line bg-card shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-card-line bg-tint-amber/60 px-3 py-2.5 sm:px-4">
+        <div className="min-w-0">
+          <div className="font-display text-sm font-extrabold text-foreground sm:text-base">
+            मोफत प्लॅन vs GavRan Farm PRO
+          </div>
+          {!compact ? (
+            <div className="text-[11px] font-semibold text-muted-foreground">
+              शेतकऱ्यांच्या व्यवसायासाठी मोफत आणि PRO मधील नेमका फरक पहा
+            </div>
+          ) : null}
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-pine px-2.5 py-1 text-[11px] font-extrabold text-gold">
+          <Crown className="size-3.5" />
+          <span>₹99/महिना · ₹799/वर्ष</span>
+        </span>
+      </div>
+
+      <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,0.7fr)_minmax(0,1fr)] items-center border-b border-card-line bg-muted/45 px-2.5 py-2 text-[11px] font-extrabold sm:px-4 sm:text-xs">
+        <span className="min-w-0 text-foreground">सुविधा</span>
+        <span className="min-w-0 text-center text-muted-foreground">मोफत (Free)</span>
+        <span className="min-w-0 rounded-lg bg-pine px-1.5 py-1 text-center text-gold">
+          GavRan PRO
+        </span>
+      </div>
+
+      <ul className="divide-y divide-border/70">
+        {FREE_VS_PRO_ROWS.map((row) => (
+          <li
+            key={row.feature}
+            className={cn(
+              "grid grid-cols-[minmax(0,1.35fr)_minmax(0,0.7fr)_minmax(0,1fr)] items-center gap-1.5 px-2.5 sm:gap-2 sm:px-4",
+              compact ? "py-2 text-[11px] sm:text-xs" : "py-2.5 text-xs sm:text-sm",
+            )}
+          >
+            <span className="min-w-0 break-words font-semibold text-foreground">{row.feature}</span>
+
+            <span className="flex min-w-0 items-center justify-center gap-1 text-center text-[10.5px] font-semibold text-muted-foreground sm:text-xs">
+              {row.freeOk ? (
+                <Check className="size-3.5 shrink-0 text-primary" />
+              ) : (
+                <X className="size-3.5 shrink-0 text-destructive/80" />
+              )}
+              <span className="min-w-0 break-words">{row.free}</span>
+            </span>
+
+            <span className="flex min-w-0 items-center justify-center gap-1 rounded-lg bg-tint-green/65 px-1.5 py-1 text-center text-[10.5px] font-extrabold text-tint-green-ink sm:text-xs">
+              <Check className="size-3.5 shrink-0 text-success" />
+              <span className="min-w-0 break-words">{row.pro}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function PlansComparison() {
   return (
@@ -536,12 +646,14 @@ export function PlansComparison() {
         </div>
       </section>
 
-      {/* 5. ONLY 2 Paid PRO Plans: Monthly PRO vs Yearly PRO */}
-      <section id="pro-plans" className="grid gap-3 scroll-mt-20">
+      {/* 5. Free vs PRO Comparison Matrix + Paid PRO Plans */}
+      <section id="pro-plans" className="grid gap-4 scroll-mt-20">
         <SectionHeader
-          title="PRO प्लॅन्स तुलना"
+          title="Free vs PRO प्लॅन्स तुलना"
           sub="तुमच्या फार्मच्या गरजेनुसार मासिक किंवा वार्षिक सशुल्क PRO प्लॅन निवडा"
         />
+
+        <FreeVsProMatrix />
 
         <div className="grid gap-4 @xl:grid-cols-2">
           {/* Card 1: मासिक PRO — ₹99 / महिना */}

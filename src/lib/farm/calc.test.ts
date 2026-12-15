@@ -348,18 +348,21 @@ describe("expenses, supplier payables and tasks", () => {
     const d = sample();
     expect(periodStats(d, "2026-11-21", "today")).toMatchObject({
       eggs: 130,
+      mortality: 1,
       eggsSold: 100,
       salesTotal: 4700,
       expensesTotal: 0,
     });
     expect(periodStats(d, "2026-11-21", "7d")).toMatchObject({
       eggs: 250,
+      mortality: 3,
       eggsSold: 100,
       salesTotal: 4700,
       expensesTotal: 15000,
     });
     expect(periodStats(d, "2026-11-21", "month")).toMatchObject({
       eggs: 250,
+      mortality: 3,
       salesTotal: 4700,
       expensesTotal: 15000,
     });
@@ -705,5 +708,43 @@ describe("purchases summary and history", () => {
       pendingAmount: 500,
     });
     expect(fallbackUrl.startsWith("https://wa.me/?text=")).toBe(true);
+  });
+
+  it("computes monthlyDetailedReportRows and customerPendingUdhaariRows accurately", async () => {
+    const { monthlyDetailedReportRows, customerPendingUdhaariRows } = await import("./calc");
+    const d = sample();
+    const rows = monthlyDetailedReportRows(d, "2026-11");
+    expect(rows.map((r) => r.date)).toEqual(["2026-11-19", "2026-11-20", "2026-11-21"]);
+    expect(rows[0]).toMatchObject({
+      date: "2026-11-19",
+      eggsCollected: 0,
+      feedUsedKg: 0,
+      salesTotal: 0,
+      expensesTotal: 15000,
+      netProfit: -15000,
+    });
+    expect(rows[1]).toMatchObject({
+      date: "2026-11-20",
+      batchLabel: "A",
+      eggsCollected: 120,
+      feedUsedKg: 40,
+      salesTotal: 0,
+      expensesTotal: 0,
+      netProfit: 0,
+    });
+    expect(rows[2]).toMatchObject({
+      date: "2026-11-21",
+      batchLabel: "A, B",
+      eggsCollected: 130,
+      feedUsedKg: 42,
+      salesTotal: 4700,
+      expensesTotal: 0,
+      netProfit: 4700,
+      dayUdhaariAdded: 500,
+    });
+
+    const pending = customerPendingUdhaariRows(d);
+    expect(pending).toHaveLength(1);
+    expect(pending[0]).toMatchObject({ id: "c1", name: "रामू", pendingDue: 350 });
   });
 });

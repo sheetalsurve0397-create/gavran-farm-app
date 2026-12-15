@@ -3,6 +3,12 @@ import { DEFAULT_SETTINGS, emptyFarmData, type FarmData } from "./types";
 import { scheduleForBatch } from "./vaccines";
 import { demoFarm } from "./demo";
 import { todayStr } from "./dates";
+import {
+  clearOfflineQueue,
+  enqueueOfflineRecord,
+  removeOfflineRecordByRecordId,
+  type OfflineRecordKind,
+} from "./offline-queue";
 import type {
   Batch,
   Customer,
@@ -296,6 +302,11 @@ function patchList<T extends { id: string }>(xs: T[], id: string, patch: Patch<T
   return xs.map((x) => (x.id === id ? { ...x, ...patch } : x));
 }
 
+function queueOfflineIfReal(recordId: string, kind: OfflineRecordKind, summary: string) {
+  if (demo !== null) return;
+  enqueueOfflineRecord({ recordId, kind, summary });
+}
+
 export const farm = {
   switchFarm(id: string) {
     const meta = readFarmsMeta();
@@ -380,17 +391,16 @@ export const farm = {
         }))
       : [];
     commit({ ...d, batches: [...d.batches, batch], vaccines: [...d.vaccines, ...doses] });
+    queueOfflineIfReal(batch.id, "batch", `${batch.name} (${batch.birdCount} पक्षी)`);
   },
   updateBatch(id: string, p: Patch<Batch>) {
     const d = read();
     const prev = d.batches.find((b) => b.id === id);
     commit({ ...d, batches: patchList(d.batches, id, p) });
     if (prev) {
-      appendEditHistory(
-        "दुरुस्ती",
-        "बॅच",
-        `${p.name ?? prev.name} (${p.birdCount ?? prev.birdCount} पक्षी)`,
-      );
+      const summary = `${p.name ?? prev.name} (${p.birdCount ?? prev.birdCount} पक्षी)`;
+      appendEditHistory("दुरुस्ती", "बॅच", summary);
+      queueOfflineIfReal(id, "batch", summary);
     }
   },
   deleteBatch(id: string) {
@@ -438,21 +448,22 @@ export const farm = {
       transfers: nextTransfers,
     });
     if (prev) appendEditHistory("हटवले", "बॅच", prev.name);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addDaily(e: Without<DailyEntry>) {
     const d = read();
-    commit({ ...d, daily: [...d.daily, { ...e, id: uid() }] });
+    const id = uid();
+    commit({ ...d, daily: [...d.daily, { ...e, id }] });
+    queueOfflineIfReal(id, "daily", `${e.date} · अंडी ${e.eggs} · खाद्य ${e.feedUsedKg} किलो`);
   },
   updateDaily(id: string, p: Patch<DailyEntry>) {
     const d = read();
     const prev = d.daily.find((x) => x.id === id);
     commit({ ...d, daily: patchList(d.daily, id, p) });
     if (prev) {
-      appendEditHistory(
-        "दुरुस्ती",
-        "रोजची नोंद",
-        `${p.date ?? prev.date} · अंडी ${p.eggs ?? prev.eggs} · खाद्य ${p.feedUsedKg ?? prev.feedUsedKg} किलो`,
-      );
+      const summary = `${p.date ?? prev.date} · अंडी ${p.eggs ?? prev.eggs} · खाद्य ${p.feedUsedKg ?? prev.feedUsedKg} किलो`;
+      appendEditHistory("दुरुस्ती", "रोजची नोंद", summary);
+      queueOfflineIfReal(id, "daily", summary);
     }
   },
   deleteDaily(id: string) {
@@ -460,21 +471,22 @@ export const farm = {
     const prev = d.daily.find((x) => x.id === id);
     commit({ ...d, daily: d.daily.filter((x) => x.id !== id) });
     if (prev) appendEditHistory("हटवले", "रोजची नोंद", `${prev.date} · अंडी ${prev.eggs}`);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addFeedPurchase(p: Without<FeedPurchase>) {
     const d = read();
-    commit({ ...d, feedPurchases: [...d.feedPurchases, { ...p, id: uid() }] });
+    const id = uid();
+    commit({ ...d, feedPurchases: [...d.feedPurchases, { ...p, id }] });
+    queueOfflineIfReal(id, "feed", `${p.feedType} · ${p.qtyKg} किलो · ₹${p.total}`);
   },
   updateFeedPurchase(id: string, p: Patch<FeedPurchase>) {
     const d = read();
     const prev = d.feedPurchases.find((x) => x.id === id);
     commit({ ...d, feedPurchases: patchList(d.feedPurchases, id, p) });
     if (prev) {
-      appendEditHistory(
-        "दुरुस्ती",
-        "खाद्य खरेदी",
-        `${p.feedType ?? prev.feedType} · ${p.qtyKg ?? prev.qtyKg} किलो · ₹${p.total ?? prev.total}`,
-      );
+      const summary = `${p.feedType ?? prev.feedType} · ${p.qtyKg ?? prev.qtyKg} किलो · ₹${p.total ?? prev.total}`;
+      appendEditHistory("दुरुस्ती", "खाद्य खरेदी", summary);
+      queueOfflineIfReal(id, "feed", summary);
     }
   },
   deleteFeedPurchase(id: string) {
@@ -482,17 +494,22 @@ export const farm = {
     const prev = d.feedPurchases.find((x) => x.id === id);
     commit({ ...d, feedPurchases: d.feedPurchases.filter((x) => x.id !== id) });
     if (prev) appendEditHistory("हटवले", "खाद्य खरेदी", `${prev.feedType} · ₹${prev.total}`);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addExpense(e: Without<Expense>) {
     const d = read();
-    commit({ ...d, expenses: [...(d.expenses ?? []), { ...e, id: uid() }] });
+    const id = uid();
+    commit({ ...d, expenses: [...(d.expenses ?? []), { ...e, id }] });
+    queueOfflineIfReal(id, "expense", `${e.title} · ₹${e.amount}`);
   },
   updateExpense(id: string, p: Patch<Expense>) {
     const d = read();
     const prev = (d.expenses ?? []).find((x) => x.id === id);
     commit({ ...d, expenses: patchList(d.expenses ?? [], id, p) });
     if (prev) {
-      appendEditHistory("दुरुस्ती", "खर्च", `${p.title ?? prev.title} · ₹${p.amount ?? prev.amount}`);
+      const summary = `${p.title ?? prev.title} · ₹${p.amount ?? prev.amount}`;
+      appendEditHistory("दुरुस्ती", "खर्च", summary);
+      queueOfflineIfReal(id, "expense", summary);
     }
   },
   deleteExpense(id: string) {
@@ -500,21 +517,22 @@ export const farm = {
     const prev = (d.expenses ?? []).find((x) => x.id === id);
     commit({ ...d, expenses: (d.expenses ?? []).filter((x) => x.id !== id) });
     if (prev) appendEditHistory("हटवले", "खर्च", `${prev.title} · ₹${prev.amount}`);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addSupplierPayment(sp: Without<SupplierPayment>) {
     const d = read();
-    commit({ ...d, supplierPayments: [...(d.supplierPayments ?? []), { ...sp, id: uid() }] });
+    const id = uid();
+    commit({ ...d, supplierPayments: [...(d.supplierPayments ?? []), { ...sp, id }] });
+    queueOfflineIfReal(id, "supplierPayment", `${sp.supplier} · ₹${sp.amount}`);
   },
   updateSupplierPayment(id: string, p: Patch<SupplierPayment>) {
     const d = read();
     const prev = (d.supplierPayments ?? []).find((x) => x.id === id);
     commit({ ...d, supplierPayments: patchList(d.supplierPayments ?? [], id, p) });
     if (prev) {
-      appendEditHistory(
-        "दुरुस्ती",
-        "पुरवठादार पेमेंट",
-        `${p.supplier ?? prev.supplier} · ₹${p.amount ?? prev.amount}`,
-      );
+      const summary = `${p.supplier ?? prev.supplier} · ₹${p.amount ?? prev.amount}`;
+      appendEditHistory("दुरुस्ती", "पुरवठादार पेमेंट", summary);
+      queueOfflineIfReal(id, "supplierPayment", summary);
     }
   },
   deleteSupplierPayment(id: string) {
@@ -522,10 +540,13 @@ export const farm = {
     const prev = (d.supplierPayments ?? []).find((x) => x.id === id);
     commit({ ...d, supplierPayments: (d.supplierPayments ?? []).filter((x) => x.id !== id) });
     if (prev) appendEditHistory("हटवले", "पुरवठादार पेमेंट", `${prev.supplier} · ₹${prev.amount}`);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addTask(t: Without<FarmTask>) {
     const d = read();
-    commit({ ...d, tasks: [...(d.tasks ?? []), { ...t, id: uid() }] });
+    const id = uid();
+    commit({ ...d, tasks: [...(d.tasks ?? []), { ...t, id }] });
+    queueOfflineIfReal(id, "task", t.title);
   },
   updateTask(id: string, p: Patch<FarmTask>) {
     const d = read();
@@ -546,6 +567,7 @@ export const farm = {
     const prev = (d.tasks ?? []).find((t) => t.id === id);
     commit({ ...d, tasks: (d.tasks ?? []).filter((t) => t.id !== id) });
     if (prev) appendEditHistory("हटवले", "काम", prev.title);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addCustomer(c: Without<Customer>): string {
     const d = read();
@@ -572,14 +594,18 @@ export const farm = {
   },
   addSale(s: Without<Sale>) {
     const d = read();
-    commit({ ...d, sales: [...d.sales, { ...s, id: uid() }] });
+    const id = uid();
+    commit({ ...d, sales: [...d.sales, { ...s, id }] });
+    queueOfflineIfReal(id, "sale", `${s.date} · ₹${s.total}`);
   },
   updateSale(id: string, p: Patch<Sale>) {
     const d = read();
     const prev = d.sales.find((x) => x.id === id);
     commit({ ...d, sales: patchList(d.sales, id, p) });
     if (prev) {
-      appendEditHistory("दुरुस्ती", "विक्री", `${p.date ?? prev.date} · ₹${p.total ?? prev.total}`);
+      const summary = `${p.date ?? prev.date} · ₹${p.total ?? prev.total}`;
+      appendEditHistory("दुरुस्ती", "विक्री", summary);
+      queueOfflineIfReal(id, "sale", summary);
     }
   },
   deleteSale(id: string) {
@@ -587,21 +613,22 @@ export const farm = {
     const prev = d.sales.find((x) => x.id === id);
     commit({ ...d, sales: d.sales.filter((x) => x.id !== id) });
     if (prev) appendEditHistory("हटवले", "विक्री", `${prev.date} · ₹${prev.total}`);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addPayment(p: Without<Payment>) {
     const d = read();
-    commit({ ...d, payments: [...d.payments, { ...p, id: uid() }] });
+    const id = uid();
+    commit({ ...d, payments: [...d.payments, { ...p, id }] });
+    queueOfflineIfReal(id, "payment", `${p.date} · ₹${p.amount}`);
   },
   updatePayment(id: string, p: Patch<Payment>) {
     const d = read();
     const prev = d.payments.find((x) => x.id === id);
     commit({ ...d, payments: patchList(d.payments, id, p) });
     if (prev) {
-      appendEditHistory(
-        "दुरुस्ती",
-        "उधारी वसुली",
-        `${p.date ?? prev.date} · ₹${p.amount ?? prev.amount}`,
-      );
+      const summary = `${p.date ?? prev.date} · ₹${p.amount ?? prev.amount}`;
+      appendEditHistory("दुरुस्ती", "उधारी वसुली", summary);
+      queueOfflineIfReal(id, "payment", summary);
     }
   },
   deletePayment(id: string) {
@@ -609,10 +636,13 @@ export const farm = {
     const prev = d.payments.find((x) => x.id === id);
     commit({ ...d, payments: d.payments.filter((x) => x.id !== id) });
     if (prev) appendEditHistory("हटवले", "उधारी वसुली", `${prev.date} · ₹${prev.amount}`);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addVaccine(v: Without<VaccineDose>) {
     const d = read();
-    commit({ ...d, vaccines: [...d.vaccines, { ...v, id: uid() }] });
+    const id = uid();
+    commit({ ...d, vaccines: [...d.vaccines, { ...v, id }] });
+    queueOfflineIfReal(id, "vaccine", v.name);
   },
   updateVaccine(id: string, p: Patch<VaccineDose>) {
     const d = read();
@@ -633,12 +663,15 @@ export const farm = {
     const prev = d.vaccines.find((x) => x.id === id);
     commit({ ...d, vaccines: d.vaccines.filter((x) => x.id !== id) });
     if (prev) appendEditHistory("हटवले", "आरोग्य / लस", prev.name);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addHatch(h: Without<Hatch>) {
     const d = read();
+    const id = uid();
     const status = h.status ?? "incubating";
     const hatched = status === "completed" ? Math.max(0, Math.round(h.hatched)) : 0;
-    commit({ ...d, hatches: [...d.hatches, { ...h, hatched, status, id: uid() }] });
+    commit({ ...d, hatches: [...d.hatches, { ...h, hatched, status, id }] });
+    queueOfflineIfReal(id, "hatch", `${h.eggsSet} अंडी सेट`);
   },
   completeHatch(id: string, hatchedCount: number, hatchDate: string, targetBatchId?: string) {
     const d = read();
@@ -765,6 +798,7 @@ export const farm = {
       hatches: d.hatches.filter((x) => x.id !== id),
     });
     if (existing) appendEditHistory("हटवले", "हॅचरी", `${existing.eggsSet} अंडी`);
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addTransfer(t: Without<TransferRecord>): string {
     const d = read();
@@ -773,6 +807,7 @@ export const farm = {
       ...d,
       transfers: [...(d.transfers ?? []), { ...t, id }],
     });
+    queueOfflineIfReal(id, "transfer", t.destination);
     return id;
   },
   deleteTransfer(id: string) {
@@ -789,6 +824,7 @@ export const farm = {
         `${prev.destination} · ${prev.type === "cash_bank" ? `₹${prev.amount ?? 0}` : `${prev.qty}`}`,
       );
     }
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   addOrder(o: Without<FarmOrder>): string {
     const d = read();
@@ -797,6 +833,7 @@ export const farm = {
       ...d,
       orders: [...(d.orders ?? []), { ...o, id }],
     });
+    queueOfflineIfReal(id, "order", `${o.customerName} · ₹${o.total}`);
     return id;
   },
   updateOrder(id: string, p: Patch<FarmOrder>) {
@@ -887,9 +924,7 @@ export const farm = {
       payLabel,
       `ऑर्डर डिलिव्हरी`,
       `${itemLabel}: ${order.qty} ${unitLabel}`,
-      order.advancePaid > 0
-        ? `अ‍ॅडव्हान्स ₹${order.advancePaid} + बाकी ₹${remaining}`
-        : "",
+      order.advancePaid > 0 ? `अ‍ॅडव्हान्स ₹${order.advancePaid} + बाकी ₹${remaining}` : "",
       order.note.trim(),
     ].filter(Boolean);
 
@@ -940,6 +975,7 @@ export const farm = {
     if (prev) {
       appendEditHistory("हटवले", "ऑर्डर", `${prev.customerName} · ₹${prev.total}`);
     }
+    if (demo === null) removeOfflineRecordByRecordId(id);
   },
   /** Current data, for the account sync. */
   snapshot(): FarmData {
@@ -957,5 +993,6 @@ export const farm = {
   },
   reset() {
     commit(emptyFarmData());
+    if (demo === null) clearOfflineQueue();
   },
 };

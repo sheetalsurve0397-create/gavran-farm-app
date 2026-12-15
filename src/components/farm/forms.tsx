@@ -41,6 +41,7 @@ import {
 } from "@/lib/farm/calc";
 import { formatDate, todayStr } from "@/lib/farm/dates";
 import { fmtKg, fmtNum, fmtRupee, fromKg, toKg, type FeedUnit } from "@/lib/farm/format";
+import { formatSaveToast } from "@/lib/farm/offline-queue";
 import { farm, useFarm } from "@/lib/farm/store";
 import {
   BATCH_KIND_LABELS,
@@ -56,6 +57,7 @@ import { useForms, type FormKind } from "./forms-context";
 import { useIsProLocked } from "./pro-activation";
 import { FarmTypeDialog, ProSheetDialog } from "./promo-modals";
 import { VetDisclaimer } from "./ui-bits";
+import { VoiceMicButton } from "./voice-input";
 
 const n = (v: string) => {
   const x = Number(v);
@@ -83,22 +85,33 @@ function NumInput(props: {
   onChange: (v: string) => void;
   placeholder?: string;
   step?: string;
-  max?: number;
+  max?: number | undefined;
   autoFocus?: boolean;
+  voice?: boolean;
+  voiceLabel?: string;
 }) {
   return (
-    <input
-      className="field"
-      type="number"
-      inputMode="decimal"
-      min="0"
-      max={props.max}
-      step={props.step ?? "any"}
-      value={props.value}
-      placeholder={props.placeholder ?? "0"}
-      autoFocus={props.autoFocus}
-      onChange={(e) => props.onChange(e.target.value)}
-    />
+    <div className="flex min-w-0 items-center gap-1.5">
+      <input
+        className="field min-w-0 flex-1"
+        type="number"
+        inputMode="decimal"
+        min="0"
+        max={props.max}
+        step={props.step ?? "any"}
+        value={props.value}
+        placeholder={props.placeholder ?? "0"}
+        autoFocus={props.autoFocus}
+        onChange={(e) => props.onChange(e.target.value)}
+      />
+      {props.voice !== false ? (
+        <VoiceMicButton
+          mode="number"
+          onResult={props.onChange}
+          label={props.voiceLabel ?? "संख्या आवाजाने बोला"}
+        />
+      ) : null}
+    </div>
   );
 }
 
@@ -234,12 +247,19 @@ function OptionalNoteField({
       </button>
       {open ? (
         <Field label="टीप / शेरा">
-          <input
-            className="field"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            placeholder={placeholder}
-          />
+          <div className="flex min-w-0 items-center gap-1.5">
+            <input
+              className="field min-w-0 flex-1"
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              placeholder={placeholder}
+            />
+            <VoiceMicButton
+              mode="text"
+              label="टीप आवाजाने बोला"
+              onResult={(spoken) => onChange(value.trim() ? `${value.trim()} ${spoken}` : spoken)}
+            />
+          </div>
         </Field>
       ) : null}
     </div>
@@ -377,7 +397,7 @@ function DailyForm() {
         };
         if (ex) farm.updateDaily(ex.id, rec);
         else farm.addDaily(rec);
-        toast.success(ex ? "नोंद अपडेट झाली" : "रोजची नोंद जतन झाली");
+        toast.success(formatSaveToast(ex ? "नोंद अपडेट झाली" : "रोजची नोंद जतन झाली"));
         return true;
       }}
     >
@@ -392,7 +412,7 @@ function DailyForm() {
 
       <QuickDateField value={date} onChange={setDate} />
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="खाद्य प्रकार">
           <select className="field" value={feedType} onChange={(e) => setFeedType(e.target.value)}>
             {FEED_TYPES.map((ft) => (
@@ -407,7 +427,7 @@ function DailyForm() {
         </Field>
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         <Field label="आजची अंडी">
           <NumInput value={eggs} onChange={setEggs} step="1" autoFocus />
         </Field>
@@ -419,7 +439,7 @@ function DailyForm() {
         </Field>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="आज वापरलेले खाद्य (किलो)">
           <FeedQty value={feed} unit={unit} onValue={setFeed} onUnit={setUnit} />
         </Field>
@@ -476,7 +496,7 @@ function EggsFeedForm() {
           mortality: 0,
           note: note.trim(),
         });
-        toast.success("अंडी / खाद्य नोंद जतन झाली");
+        toast.success(formatSaveToast("अंडी / खाद्य नोंद जतन झाली"));
         return true;
       }}
     >
@@ -492,7 +512,7 @@ function EggsFeedForm() {
         </select>
       </Field>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         <Field label="मिळालेली अंडी">
           <NumInput value={eggs} onChange={setEggs} step="1" autoFocus />
         </Field>
@@ -553,6 +573,11 @@ function SaleForm() {
   const due = Math.max(0, total - paidVal);
 
   const eggsAvailable = eggStock(d) + (ex && ex.item === "eggs" ? ex.qty : 0);
+  const birdsAvailable =
+    (batchId ? Math.max(0, batchBirds(d, batchId)) : Math.max(0, totalBirds(d))) +
+    (ex && ex.item === "birds" && (ex.batchId ?? "") === batchId ? ex.qty : 0);
+  const updatedEggsStock = item === "eggs" ? eggsAvailable - effectiveQty : eggsAvailable;
+  const updatedBirdsStock = item === "birds" ? birdsAvailable - effectiveQty : birdsAvailable;
   const selectedCustomerName = d.customers.find((c) => c.id === customerId)?.name ?? "";
 
   return (
@@ -606,11 +631,13 @@ function SaleForm() {
         if (ex) farm.updateSale(ex.id, rec);
         else farm.addSale(rec);
         toast.success(
-          ex
-            ? "विक्री अपडेट झाली"
-            : due > 0
-              ? `विक्री जतन झाली · ${fmtRupee(due)} उधारी`
-              : "विक्री जतन झाली",
+          formatSaveToast(
+            ex
+              ? "विक्री अपडेट झाली"
+              : due > 0
+                ? `विक्री जतन झाली · ${fmtRupee(due)} उधारी`
+                : "विक्री जतन झाली",
+          ),
         );
         return true;
       }}
@@ -618,7 +645,7 @@ function SaleForm() {
       <QuickDateField value={date} onChange={setDate} />
 
       <Field label="ग्राहक निवडा">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
           <select
             className="field"
             value={newCustomerMode ? "__new__" : customerId}
@@ -645,7 +672,7 @@ function SaleForm() {
             <Button
               type="button"
               variant="soft"
-              className="h-11 whitespace-nowrap"
+              className="h-11"
               onClick={() => {
                 setNewCustomerMode((v) => !v);
                 setCustomerId("");
@@ -658,14 +685,21 @@ function SaleForm() {
       </Field>
 
       {newCustomerMode || (!customerId && !ex) ? (
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <Field label="ग्राहकाचे नाव">
-            <input
-              className="field"
-              value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
-              placeholder="उदा. रमेश पाटील"
-            />
+            <div className="flex min-w-0 items-center gap-1.5">
+              <input
+                className="field min-w-0 flex-1"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                placeholder="उदा. रमेश पाटील"
+              />
+              <VoiceMicButton
+                mode="text"
+                label="ग्राहकाचे नाव आवाजाने बोला"
+                onResult={setCustomerName}
+              />
+            </div>
           </Field>
           <Field label="मोबाईल (ऐच्छिक)">
             <input
@@ -753,7 +787,7 @@ function SaleForm() {
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label={`संख्या / प्रमाण (${SALE_ITEM_UNITS[item]})`}>
           <NumInput
             value={item === "eggs" && countInTrays ? String(effectiveQty) : qty}
@@ -769,7 +803,7 @@ function SaleForm() {
         </Field>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 items-end">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
         <Field label="आता मिळालेले पैसे (₹)">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-1.5">
             <NumInput value={paid} onChange={setPaid} />
@@ -805,10 +839,69 @@ function SaleForm() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-primary/20 bg-tint-green px-3.5 py-2.5 text-xs font-bold text-tint-green-ink sm:text-sm">
-        <span data-no-translate>{d.settings.farmName?.trim() || "माझा पोल्ट्री फार्म"}</span> · विक्री
-        बिल: {fmtRupee(total)} · मिळालेले पैसे: {fmtRupee(paidVal)} · उधारी बाकी:{" "}
-        <span className={due > 0 ? "text-destructive" : ""}>{fmtRupee(due)}</span>
+      <div className="grid gap-2 rounded-2xl border border-primary/20 bg-tint-green px-3.5 py-3 text-xs font-bold text-tint-green-ink sm:text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-extrabold text-primary">
+          <span data-no-translate>{d.settings.farmName?.trim() || "माझा पोल्ट्री फार्म"}</span>
+          <span>थेट हिशोब व साठा</span>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="rounded-xl bg-card/90 px-2.5 py-2">
+            <div className="text-[11px] font-semibold text-muted-foreground">एकूण बिल</div>
+            <div className="font-display text-base font-extrabold text-primary tabular-nums">
+              {fmtRupee(total)}
+            </div>
+          </div>
+          <div className="rounded-xl bg-card/90 px-2.5 py-2">
+            <div className="text-[11px] font-semibold text-muted-foreground">उधारी बाकी</div>
+            <div
+              className={cn(
+                "font-display text-base font-extrabold tabular-nums",
+                due > 0 ? "text-destructive" : "text-primary",
+              )}
+            >
+              {fmtRupee(due)}
+            </div>
+            <div className="text-[10px] font-semibold text-muted-foreground tabular-nums">
+              मिळाले: {fmtRupee(paidVal)}
+            </div>
+          </div>
+          <div className="rounded-xl bg-card/90 px-2.5 py-2">
+            <div className="text-[11px] font-semibold text-muted-foreground">अपडेटेड साठा</div>
+            {item === "eggs" ? (
+              <>
+                <div
+                  className={cn(
+                    "font-display text-base font-extrabold tabular-nums",
+                    updatedEggsStock < 0 ? "text-destructive" : "text-primary",
+                  )}
+                >
+                  {fmtNum(updatedEggsStock)} अंडी
+                </div>
+                <div className="text-[10px] font-semibold text-muted-foreground tabular-nums">
+                  आधी: {fmtNum(eggsAvailable)}
+                </div>
+              </>
+            ) : item === "birds" ? (
+              <>
+                <div
+                  className={cn(
+                    "font-display text-base font-extrabold tabular-nums",
+                    updatedBirdsStock < 0 ? "text-destructive" : "text-primary",
+                  )}
+                >
+                  {fmtNum(updatedBirdsStock)} पक्षी
+                </div>
+                <div className="text-[10px] font-semibold text-muted-foreground tabular-nums">
+                  आधी: {fmtNum(birdsAvailable)}
+                </div>
+              </>
+            ) : (
+              <div className="font-display text-sm font-extrabold text-foreground tabular-nums">
+                {fmtNum(effectiveQty)} {SALE_ITEM_UNITS[item]}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       <OptionalNoteField value={note} onChange={setNote} />
@@ -856,7 +949,7 @@ function FeedForm() {
         };
         if (ex) farm.updateFeedPurchase(ex.id, rec);
         else farm.addFeedPurchase(rec);
-        toast.success(ex ? "खरेदी अपडेट झाली" : `${fmtKg(qtyKg)} खाद्य साठ्यात जोडले`);
+        toast.success(formatSaveToast(ex ? "खरेदी अपडेट झाली" : `${fmtKg(qtyKg)} खाद्य साठ्यात जोडले`));
         return true;
       }}
     >
@@ -891,7 +984,7 @@ function FeedForm() {
           </div>
         ) : null}
       </div>
-      <div className="grid grid-cols-2 gap-3 items-end">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
         <Field label="दिलेली रक्कम (₹)" hint="रिकामे ठेवल्यास पूर्ण मानले जाईल">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-1.5">
             <NumInput value={paid} onChange={setPaid} placeholder={String(total)} />
@@ -1041,7 +1134,7 @@ function ExpenseForm() {
             payMode: storedPayMode,
             supplier: finalSupplier,
           });
-          toast.success(`${fmtKg(boughtKg)} खाद्य साठ्यात व खरेदीत जोडले`);
+          toast.success(formatSaveToast(`${fmtKg(boughtKg)} खाद्य साठ्यात व खरेदीत जोडले`));
           return true;
         }
 
@@ -1082,7 +1175,7 @@ function ExpenseForm() {
         };
         if (ex) farm.updateExpense(ex.id, rec);
         else farm.addExpense(rec);
-        toast.success(ex ? "खरेदी / खर्च अपडेट झाला" : "खरेदी / खर्च नोंदवला");
+        toast.success(formatSaveToast(ex ? "खरेदी / खर्च अपडेट झाला" : "खरेदी / खर्च नोंदवला"));
         return true;
       }}
     >
@@ -1117,13 +1210,16 @@ function ExpenseForm() {
 
         {isChicksExpense ? (
           <Field label="पिल्ले / पक्षांची जात">
-            <input
-              className="field"
-              list="chicks-expense-suggestions"
-              value={itemName}
-              onChange={(e) => setItemName(e.target.value)}
-              placeholder="उदा. सोनाली पिल्ले / अस्सल गावरान"
-            />
+            <div className="flex min-w-0 items-center gap-1.5">
+              <input
+                className="field min-w-0 flex-1"
+                list="chicks-expense-suggestions"
+                value={itemName}
+                onChange={(e) => setItemName(e.target.value)}
+                placeholder="उदा. सोनाली पिल्ले / अस्सल गावरान"
+              />
+              <VoiceMicButton mode="text" label="पिल्ले जात आवाजाने बोला" onResult={setItemName} />
+            </div>
             <datalist id="chicks-expense-suggestions">
               <option value="सोनाली पिल्ले" />
               <option value="अस्सल गावरान पिल्ले" />
@@ -1137,13 +1233,16 @@ function ExpenseForm() {
 
         {isHealthExpense ? (
           <Field label="औषध / लसीचे नाव">
-            <input
-              className="field"
-              list="health-expense-suggestions"
-              value={itemName}
-              onChange={(e) => setItemName(e.target.value)}
-              placeholder="उदा. लासोटा लस / कॅल्शियम"
-            />
+            <div className="flex min-w-0 items-center gap-1.5">
+              <input
+                className="field min-w-0 flex-1"
+                list="health-expense-suggestions"
+                value={itemName}
+                onChange={(e) => setItemName(e.target.value)}
+                placeholder="उदा. लासोटा लस / कॅल्शियम"
+              />
+              <VoiceMicButton mode="text" label="औषध नाव आवाजाने बोला" onResult={setItemName} />
+            </div>
             <datalist id="health-expense-suggestions">
               <option value="लासोटा लस" />
               <option value="गंबोरो लस" />
@@ -1157,17 +1256,20 @@ function ExpenseForm() {
 
         {isOtherExpense ? (
           <Field label={isEquipmentExpense ? "साहित्य / उपकरणाचे नाव" : "खरेदी / खर्चाचा तपशील"}>
-            <input
-              className="field"
-              list={isEquipmentExpense ? "equipment-expense-suggestions" : undefined}
-              value={expenseDetail}
-              onChange={(e) => setExpenseDetail(e.target.value)}
-              placeholder={
-                isEquipmentExpense
-                  ? "उदा. फिडर, ड्रिंकर, ब्रूडर, जाळी"
-                  : "उदा. साहित्य / मजुरी / वीज बिल / दुरुस्ती"
-              }
-            />
+            <div className="flex min-w-0 items-center gap-1.5">
+              <input
+                className="field min-w-0 flex-1"
+                list={isEquipmentExpense ? "equipment-expense-suggestions" : undefined}
+                value={expenseDetail}
+                onChange={(e) => setExpenseDetail(e.target.value)}
+                placeholder={
+                  isEquipmentExpense
+                    ? "उदा. फिडर, ड्रिंकर, ब्रूडर, जाळी"
+                    : "उदा. साहित्य / मजुरी / वीज बिल / दुरुस्ती"
+                }
+              />
+              <VoiceMicButton mode="text" label="तपशील आवाजाने बोला" onResult={setExpenseDetail} />
+            </div>
             <datalist id="equipment-expense-suggestions">
               <option value="फिडर (खाद्य भांडे)" />
               <option value="ड्रिंकर (पाणी भांडे)" />
@@ -1213,7 +1315,7 @@ function ExpenseForm() {
         </Field>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="एकूण रक्कम (₹)">
           <NumInput value={amount} onChange={setAmount} autoFocus />
         </Field>
@@ -1725,7 +1827,7 @@ function VaccineForm() {
         />
       </Field>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="किती पक्षी">
           <NumInput value={birdCount} onChange={setBirdCount} step="1" />
         </Field>
@@ -1965,7 +2067,7 @@ function CustomerForm() {
       <Field label="नाव">
         <input className="field" value={name} onChange={(e) => setName(e.target.value)} autoFocus />
       </Field>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="मोबाईल">
           <input
             className="field"
@@ -2035,9 +2137,11 @@ function PaymentForm() {
         if (ex) farm.updatePayment(ex.id, rec);
         else farm.addPayment(rec);
         toast.success(
-          ex
-            ? "जमा रक्कम अपडेट झाली"
-            : `${fmtRupee(entered)} ${modeLabel} मध्ये जमा · बाकी ${fmtRupee(Math.max(0, maxPayable - entered))}`,
+          formatSaveToast(
+            ex
+              ? "जमा रक्कम अपडेट झाली"
+              : `${fmtRupee(entered)} ${modeLabel} मध्ये जमा · बाकी ${fmtRupee(Math.max(0, maxPayable - entered))}`,
+          ),
         );
         return true;
       }}
@@ -2061,7 +2165,7 @@ function PaymentForm() {
         </select>
       </Field>
 
-      <div className="grid grid-cols-2 gap-3 items-end">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
         <Field label="वसुली रक्कम (₹)">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-1.5">
             <NumInput value={amount} onChange={setAmount} max={maxPayable || undefined} autoFocus />
@@ -2714,14 +2818,14 @@ export function FarmDialogs() {
   return (
     <>
       <Dialog open={allEntriesOpen} onOpenChange={(o) => !o && closeAllEntries()}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="max-w-[95vw] sm:max-w-lg">
           <DialogHeader className="text-left">
             <DialogTitle className="font-display text-xl font-extrabold text-primary">
               सर्व नोंदी
             </DialogTitle>
             <DialogDescription>नोंद भरण्यासाठी खालीलपैकी पर्याय निवडा.</DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {ALL_ENTRY_CARDS.map((card) => {
               const Icon = card.icon;
               return (

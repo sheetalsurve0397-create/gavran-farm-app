@@ -3,6 +3,7 @@ import { Search, ShoppingBag, Syringe, Wheat, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useForms } from "@/components/farm/forms-context";
 import { ProRouteGuard } from "@/components/farm/pro-activation";
+import { OfflineQueuedBadge } from "@/components/farm/pwa-install";
 import { RowActions } from "@/components/farm/row-actions";
 import { EmptyNote, PageTitle, Panel, SectionHeader, StatCard } from "@/components/farm/ui-bits";
 import { Button } from "@/components/ui/button";
@@ -132,7 +133,7 @@ function PurchasesPage() {
       </div>
 
       <ProRouteGuard feature="खरेदी">
-        <div className="grid grid-cols-1 gap-3 @md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           <StatCard
             label="या महिन्याची एकूण खरेदी (₹)"
             value={fmtRupee(summary.totalMonth)}
@@ -245,77 +246,141 @@ function PurchasesPage() {
           ) : filteredRows.length === 0 ? (
             <EmptyNote>या शोधासाठी किंवा फिल्टरसाठी खरेदी नोंद सापडली नाही.</EmptyNote>
           ) : (
-            <div className="w-full max-w-full overflow-x-auto">
-              <table className="w-full min-w-[700px] border-collapse text-left text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b text-xs font-bold text-muted-foreground">
-                    <th className="py-2.5 pr-3">तारीख</th>
-                    <th className="py-2.5 pr-3">प्रकार</th>
-                    <th className="py-2.5 pr-3">तपशील व प्रमाण</th>
-                    <th className="py-2.5 pr-3">पुरवठादार</th>
-                    <th className="py-2.5 pr-3 text-right">एकूण रक्कम ₹</th>
-                    <th className="py-2.5 pr-3">रोख / ऑनलाईन / उधारी</th>
-                    <th className="py-2.5 text-right">दुरुस्ती</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y">
-                  {filteredRows.map((row) => (
-                    <tr key={row.key} className="align-middle">
-                      <td className="whitespace-nowrap py-3 pr-3 font-medium text-muted-foreground">
-                        {formatDate(row.date)}
-                      </td>
-                      <td className="whitespace-nowrap py-3 pr-3">
-                        <span
-                          className={cn(
-                            "inline-block rounded-lg px-2 py-0.5 text-[11px] font-bold",
-                            CATEGORY_BADGE[row.category],
-                          )}
-                        >
-                          {row.category}
-                        </span>
-                      </td>
-                      <td className="max-w-[240px] py-3 pr-3">
-                        <div className="font-semibold text-foreground">{row.details}</div>
+            <>
+              <ul className="grid gap-2.5 md:hidden">
+                {filteredRows.map((row) => (
+                  <li
+                    key={`m-${row.key}`}
+                    className="grid gap-2 rounded-2xl border border-card-line bg-background p-3.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={cn(
+                              "inline-block rounded-lg px-2 py-0.5 text-[11px] font-bold",
+                              CATEGORY_BADGE[row.category],
+                            )}
+                          >
+                            {row.category}
+                          </span>
+                          <span
+                            className={cn(
+                              "inline-block rounded-lg px-2 py-0.5 text-[11px] font-bold",
+                              PAY_BADGE[row.payMode],
+                            )}
+                          >
+                            {row.payModeLabel}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 break-words text-sm font-bold text-foreground">
+                          {row.details}
+                        </div>
+                        <div className="mt-0.5 text-xs text-muted-foreground">
+                          {formatDate(row.date)}
+                          {row.supplier ? ` · ${row.supplier}` : ""}
+                        </div>
                         {row.note ? (
-                          <div className="truncate text-[11px] text-muted-foreground">
+                          <div className="mt-0.5 break-words text-[11px] text-muted-foreground">
                             {row.note}
                           </div>
                         ) : null}
-                      </td>
-                      <td className="py-3 pr-3 text-foreground">
-                        {row.supplier || <span className="text-muted-foreground">—</span>}
-                      </td>
-                      <td className="whitespace-nowrap py-3 pr-3 text-right tabular-nums">
-                        <div className="font-bold text-primary">{fmtRupee(row.amount)}</div>
+                        <OfflineQueuedBadge recordId={row.id} />
+                      </div>
+                      <div className="shrink-0 text-right tabular-nums">
+                        <div className="font-display text-base font-extrabold text-primary">
+                          {fmtRupee(row.amount)}
+                        </div>
                         {row.due > 0 ? (
                           <div className="text-[11px] font-semibold text-destructive">
                             बाकी {fmtRupee(row.due)}
                           </div>
                         ) : null}
-                      </td>
-                      <td className="whitespace-nowrap py-3 pr-3">
-                        <span
-                          className={cn(
-                            "inline-block rounded-lg px-2 py-0.5 text-[11px] font-bold",
-                            PAY_BADGE[row.payMode],
-                          )}
-                        >
-                          {row.payModeLabel}
-                        </span>
-                      </td>
-                      <td className="py-3 text-right">
-                        <div className="inline-flex justify-end">
-                          <RowActions
-                            onEdit={() => handleEdit(row)}
-                            onDelete={() => handleDelete(row)}
-                          />
-                        </div>
-                      </td>
+                      </div>
+                    </div>
+                    <div className="flex justify-end border-t pt-2">
+                      <RowActions
+                        onEdit={() => handleEdit(row)}
+                        onDelete={() => handleDelete(row)}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="hidden w-full max-w-full overflow-x-auto md:block">
+                <table className="w-full min-w-[700px] border-collapse text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b text-xs font-bold text-muted-foreground">
+                      <th className="py-2.5 pr-3">तारीख</th>
+                      <th className="py-2.5 pr-3">प्रकार</th>
+                      <th className="py-2.5 pr-3">तपशील व प्रमाण</th>
+                      <th className="py-2.5 pr-3">पुरवठादार</th>
+                      <th className="py-2.5 pr-3 text-right">एकूण रक्कम ₹</th>
+                      <th className="py-2.5 pr-3">रोख / ऑनलाईन / उधारी</th>
+                      <th className="py-2.5 text-right">दुरुस्ती</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y">
+                    {filteredRows.map((row) => (
+                      <tr key={row.key} className="align-middle">
+                        <td className="whitespace-nowrap py-3 pr-3 font-medium text-muted-foreground">
+                          {formatDate(row.date)}
+                        </td>
+                        <td className="whitespace-nowrap py-3 pr-3">
+                          <span
+                            className={cn(
+                              "inline-block rounded-lg px-2 py-0.5 text-[11px] font-bold",
+                              CATEGORY_BADGE[row.category],
+                            )}
+                          >
+                            {row.category}
+                          </span>
+                        </td>
+                        <td className="max-w-[240px] py-3 pr-3">
+                          <div className="font-semibold text-foreground">{row.details}</div>
+                          {row.note ? (
+                            <div className="truncate text-[11px] text-muted-foreground">
+                              {row.note}
+                            </div>
+                          ) : null}
+                          <OfflineQueuedBadge recordId={row.id} />
+                        </td>
+                        <td className="py-3 pr-3 text-foreground">
+                          {row.supplier || <span className="text-muted-foreground">—</span>}
+                        </td>
+                        <td className="whitespace-nowrap py-3 pr-3 text-right tabular-nums">
+                          <div className="font-bold text-primary">{fmtRupee(row.amount)}</div>
+                          {row.due > 0 ? (
+                            <div className="text-[11px] font-semibold text-destructive">
+                              बाकी {fmtRupee(row.due)}
+                            </div>
+                          ) : null}
+                        </td>
+                        <td className="whitespace-nowrap py-3 pr-3">
+                          <span
+                            className={cn(
+                              "inline-block rounded-lg px-2 py-0.5 text-[11px] font-bold",
+                              PAY_BADGE[row.payMode],
+                            )}
+                          >
+                            {row.payModeLabel}
+                          </span>
+                        </td>
+                        <td className="py-3 text-right">
+                          <div className="inline-flex justify-end">
+                            <RowActions
+                              onEdit={() => handleEdit(row)}
+                              onDelete={() => handleDelete(row)}
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </Panel>
       </ProRouteGuard>

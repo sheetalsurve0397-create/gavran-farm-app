@@ -1,5 +1,15 @@
-import { Download, PlusSquare, Share, Smartphone, WifiOff } from "lucide-react";
-import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import {
+  CloudUpload,
+  Download,
+  PlusSquare,
+  RefreshCw,
+  Share,
+  Smartphone,
+  WifiOff,
+  X,
+} from "lucide-react";
+import { useEffect, useState } from "react";
 import { Panel, SectionHeader } from "@/components/farm/ui-bits";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +20,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useOnlineStatus, usePWAInstall } from "@/hooks/use-pwa";
+import { useSyncState } from "@/lib/farm/cloud-sync";
+import { fmtNum } from "@/lib/farm/format";
+import { useOfflineQueue } from "@/lib/farm/offline-queue";
+
+const INSTALL_DISMISS_KEY = "gavranfarm:install-banner-dismissed";
 
 function IOSInstallGuideDialog({
   open,
@@ -52,6 +67,90 @@ function IOSInstallGuideDialog({
         </Button>
       </DialogContent>
     </Dialog>
+  );
+}
+
+export function PWAInstallBanner() {
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const [mounted, setMounted] = useState(false);
+  const [dismissed, setDismissed] = useState(true);
+  const [showIOSGuide, setShowIOSGuide] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    try {
+      setDismissed(window.localStorage.getItem(INSTALL_DISMISS_KEY) === "1");
+    } catch {
+      setDismissed(false);
+    }
+  }, []);
+
+  if (!mounted || isInstalled || dismissed || (!isInstallable && !isIOS)) {
+    return null;
+  }
+
+  const handleDismiss = () => {
+    setDismissed(true);
+    try {
+      window.localStorage.setItem(INSTALL_DISMISS_KEY, "1");
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  return (
+    <>
+      <div
+        role="region"
+        aria-label="GavRan Farm अ‍ॅप इन्स्टॉल करा"
+        className="border-b border-gold-deep/40 bg-tint-amber text-foreground shadow-sm"
+      >
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-5 lg:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-pine text-gold">
+              <Smartphone className="size-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="break-words text-xs font-extrabold leading-snug text-primary sm:text-sm">
+                GavRan Farm अ‍ॅप मोबाईलवर इन्स्टॉल करा
+              </p>
+              {isIOS && !isInstallable ? (
+                <p className="break-words text-[11px] font-semibold text-tint-amber-ink">
+                  iPhone Safari: Share → Add to Home Screen
+                </p>
+              ) : null}
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Button
+              type="button"
+              size="sm"
+              variant="default"
+              className="min-h-[36px] px-3.5 text-xs font-extrabold md:h-8"
+              onClick={() => {
+                if (isInstallable) {
+                  void install();
+                } else {
+                  setShowIOSGuide(true);
+                }
+              }}
+            >
+              <Download className="size-3.5" aria-hidden="true" />
+              <span data-no-translate>Install</span>
+            </Button>
+            <button
+              type="button"
+              aria-label="बंद करा"
+              onClick={handleDismiss}
+              className="grid size-9 shrink-0 place-items-center rounded-lg text-tint-amber-ink transition-colors hover:bg-black/10 hover:text-foreground"
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+      <IOSInstallGuideDialog open={showIOSGuide} onOpenChange={setShowIOSGuide} />
+    </>
   );
 }
 
@@ -118,7 +217,7 @@ export function PWAInstallButton({
         <button
           type="button"
           onClick={handleClick}
-          className="flex w-full items-center gap-2 rounded-xl border border-gold/35 bg-primary-deep px-2 py-1.5 text-left text-[11.5px] font-bold leading-snug text-gold transition-colors hover:bg-primary-deep/80 sm:px-2.5 sm:text-xs"
+          className="flex w-full items-center gap-2 rounded-xl border border-gold/45 bg-primary-deep px-2 py-1.5 text-left text-[11.5px] font-bold leading-snug text-gold transition-colors hover:bg-primary-deep/80 sm:px-2.5 sm:text-xs"
         >
           <Download className="size-4 shrink-0" />
           <span className="min-w-0 flex-1 break-words">
@@ -136,7 +235,7 @@ export function PWAInstallButton({
         type="button"
         onClick={handleClick}
         aria-label={isInstallable ? "ॲप इन्स्टॉल करा" : "होम स्क्रीनवर जोडा"}
-        className="inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-gold/45 bg-primary-deep px-2 text-[11px] font-extrabold text-gold shadow-sm transition-colors hover:bg-primary-deep/80 sm:h-8 sm:px-2.5 sm:text-xs"
+        className="inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-gold/55 bg-primary-deep px-2 text-[11px] font-extrabold text-gold shadow-sm transition-colors hover:bg-primary-deep/80 sm:h-8 sm:px-2.5 sm:text-xs"
       >
         <Download className="size-3.5 shrink-0" />
         <span className="hidden sm:inline">{isInstallable ? "ॲप इन्स्टॉल" : "इन्स्टॉल"}</span>
@@ -146,22 +245,74 @@ export function PWAInstallButton({
   );
 }
 
+export function OfflineQueuedBadge({ recordId }: { recordId: string }) {
+  const queue = useOfflineQueue();
+  const queued = queue.some((item) => item.recordId === recordId);
+  if (!queued) return null;
+
+  return (
+    <span className="mt-1 inline-flex max-w-full items-center gap-1 rounded-md border border-gold-deep/50 bg-tint-amber px-2 py-0.5 text-[11px] font-bold leading-tight text-tint-amber-ink">
+      <WifiOff className="size-3 shrink-0" aria-hidden="true" />
+      <span className="break-words">ऑफलाईन सेव्ह केले (इंटरनेट आल्यावर सिंक होईल)</span>
+    </span>
+  );
+}
+
 export function OfflineIndicator() {
   const isOnline = useOnlineStatus();
+  const queue = useOfflineQueue();
+  const sync = useSyncState();
 
-  if (isOnline) {
+  if (isOnline && queue.length === 0) {
     return null;
+  }
+
+  if (!isOnline) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="fixed bottom-20 left-3 right-3 z-50 flex max-w-md items-center gap-2 rounded-xl border-2 border-gold-deep bg-tint-amber px-3 py-2 text-xs font-extrabold text-tint-amber-ink shadow-float sm:right-auto lg:bottom-4 lg:left-4"
+      >
+        <span className="size-2 shrink-0 animate-pulse rounded-full bg-gold-deep" />
+        <WifiOff className="size-4 shrink-0" aria-hidden="true" />
+        <span className="min-w-0 break-words leading-snug">
+          {queue.length > 0
+            ? `ऑफलाईन सेव्ह केले (इंटरनेट आल्यावर सिंक होईल) · ${fmtNum(queue.length)} नोंदी`
+            : "ऑफलाईन मोड — नोंदी फोनमध्ये सुरक्षित सेव्ह होतात."}
+        </span>
+      </div>
+    );
   }
 
   return (
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 left-3 z-50 flex items-center gap-2 rounded-xl border border-gold/50 bg-tint-amber px-3 py-1.5 text-xs font-bold text-tint-amber-ink shadow-float md:bottom-4 md:left-4"
+      className="fixed bottom-20 left-3 right-3 z-50 flex max-w-md flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-primary/35 bg-tint-green px-3 py-2 text-xs font-extrabold text-tint-green-ink shadow-float sm:right-auto lg:bottom-4 lg:left-4"
     >
-      <span className="size-2 shrink-0 animate-pulse rounded-full bg-gold-deep" />
-      <WifiOff className="size-3.5 shrink-0" />
-      <span>ऑफलाईन मोड — सेव्ह केलेला डेटा वापरला जात आहे.</span>
+      <div className="flex min-w-0 items-center gap-2">
+        {sync.status === "syncing" ? (
+          <RefreshCw className="size-4 shrink-0 animate-spin" aria-hidden="true" />
+        ) : (
+          <CloudUpload className="size-4 shrink-0" aria-hidden="true" />
+        )}
+        <span className="min-w-0 break-words leading-snug">
+          {sync.status === "syncing"
+            ? `${fmtNum(queue.length)} ऑफलाईन नोंदी सिंक होत आहेत...`
+            : sync.status === "signed-out"
+              ? `ऑफलाईन सेव्ह केले (${fmtNum(queue.length)} नोंदी) · सिंकसाठी लॉगिन करा`
+              : `${fmtNum(queue.length)} नोंदी सिंकसाठी प्रतीक्षेत`}
+        </span>
+      </div>
+      {sync.status === "signed-out" ? (
+        <Link
+          to="/auth"
+          className="shrink-0 rounded-lg bg-primary px-2.5 py-1 text-[11px] font-extrabold text-primary-foreground hover:bg-primary-deep"
+        >
+          सिंक / लॉगिन
+        </Link>
+      ) : null}
     </div>
   );
 }

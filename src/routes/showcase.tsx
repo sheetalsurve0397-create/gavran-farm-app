@@ -293,7 +293,7 @@ function OrdersPage() {
       </div>
 
       <ProRouteGuard feature="ऑर्डर्स">
-        <div className="grid grid-cols-1 gap-3 @md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           <StatCard
             label="प्रलंबित ऑर्डर्स (Pending)"
             value={fmtNum(summary.pendingCount)}
@@ -531,17 +531,10 @@ function OrdersPage() {
                           confirmText="ही ऑर्डर काढायची?"
                         />
                       ) : (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="text-destructive"
-                          onClick={() =>
-                            window.confirm("ही पूर्ण झालेली ऑर्डर यादीतून काढायची?") &&
-                            farm.deleteOrder(order.id)
-                          }
-                        >
-                          काढा
-                        </Button>
+                        <RowActions
+                          onDelete={() => farm.deleteOrder(order.id)}
+                          confirmText="ही पूर्ण झालेली ऑर्डर यादीतून हटवायची का?"
+                        />
                       )}
                     </div>
                   </li>
@@ -553,7 +546,7 @@ function OrdersPage() {
       </ProRouteGuard>
 
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-[95vw] sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="font-display text-lg font-bold tracking-normal text-primary">
               {editingOrder ? "ऑर्डर संपादित करा" : "+ नवीन ऑर्डर नोंदवा"}
@@ -728,7 +721,7 @@ function OrdersPage() {
               </div>
             ) : null}
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="grid gap-1.5">
                 <span className="text-sm font-semibold text-foreground">
                   प्रमाण ({orderUnitLabel(itemKind, unit)}) *
@@ -805,7 +798,7 @@ function OrdersPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 rounded-2xl bg-muted p-3 text-center text-xs">
+            <div className="grid grid-cols-1 gap-2 rounded-2xl bg-muted p-3 text-center text-xs sm:grid-cols-3">
               <div className="min-w-0">
                 <div className="text-muted-foreground">एकूण रक्कम ₹</div>
                 <div className="mt-0.5 font-display text-sm font-bold tabular-nums text-foreground">

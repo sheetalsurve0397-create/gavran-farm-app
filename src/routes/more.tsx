@@ -4,6 +4,7 @@ import {
   Building2,
   Check,
   CheckCircle2,
+  Crown,
   ExternalLink,
   FlaskConical,
   Images,
@@ -140,11 +141,39 @@ function FarmSwitcher() {
 
 function PlansAndSupport() {
   const hasFreeEbook = useHasFreeEbook();
+  const { openPro } = useForms();
 
   return (
     <div className="grid gap-5">
       <Panel>
-        <SectionHeader title="PRO प्लॅन्स आणि ई-बुक" sub="मासिक व वार्षिक सशुल्क प्लॅन्स" />
+        <SectionHeader
+          title="PRO प्लॅन्स आणि ई-बुक"
+          sub="मासिक व वार्षिक सशुल्क प्लॅन्स"
+          right={
+            <Button
+              type="button"
+              size="sm"
+              variant="gold"
+              onClick={() => openPro({ locked: false })}
+            >
+              <Crown className="size-3.5" />
+              <span>PRO घ्या</span>
+            </Button>
+          }
+        />
+        <button
+          type="button"
+          onClick={() => openPro({ locked: false })}
+          className="mb-3 flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-gold/60 bg-tint-amber px-3.5 py-2.5 text-left text-xs font-extrabold text-tint-amber-ink transition-colors hover:bg-tint-amber/80"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Crown className="size-4 shrink-0 text-gold-deep" />
+            <span>₹99/महिना व ₹799/वर्ष + मोफत ई-बुक</span>
+          </span>
+          <span className="rounded-lg bg-pine px-2 py-0.5 text-[11px] text-gold">
+            Free vs PRO तुलना पहा
+          </span>
+        </button>
         <div className="grid gap-3 @sm:grid-cols-2">
           <div className="min-w-0 rounded-2xl border border-card-line bg-card p-4">
             <div className="text-sm font-bold text-primary">मासिक PRO</div>

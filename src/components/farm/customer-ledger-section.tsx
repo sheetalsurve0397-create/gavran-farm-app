@@ -3,7 +3,17 @@ import { useState } from "react";
 import { useForms } from "@/components/farm/forms-context";
 import { RowActions } from "@/components/farm/row-actions";
 import { EmptyNote, Panel, SectionHeader } from "@/components/farm/ui-bits";
-import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -27,6 +37,7 @@ export function CustomerLedgerSection() {
   const d = useFarm();
   const { open, kind, proOpen } = useForms();
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
+  const [confirmDeleteCustomerOpen, setConfirmDeleteCustomerOpen] = useState(false);
 
   const customers = [...d.customers].sort(
     (a, b) => customerBalance(d, b.id) - customerBalance(d, a.id),
@@ -122,7 +133,7 @@ export function CustomerLedgerSection() {
           if (!isOpen) setSelectedCustomerId(null);
         }}
       >
-        <DialogContent className="max-w-xl">
+        <DialogContent className="max-w-[95vw] sm:max-w-xl">
           {selectedCustomer && selectedSummary ? (
             <>
               <DialogHeader>
@@ -225,15 +236,10 @@ export function CustomerLedgerSection() {
                   size="sm"
                   variant="ghost"
                   className="text-destructive"
-                  onClick={() => {
-                    if (window.confirm(`${selectedCustomer.name} आणि त्यांचे सर्व व्यवहार काढायचे?`)) {
-                      farm.deleteCustomer(selectedCustomer.id);
-                      setSelectedCustomerId(null);
-                    }
-                  }}
+                  onClick={() => setConfirmDeleteCustomerOpen(true)}
                 >
                   <Trash2 />
-                  काढा
+                  हटवा
                 </Button>
               </div>
 
@@ -315,6 +321,36 @@ export function CustomerLedgerSection() {
           ) : null}
         </DialogContent>
       </Dialog>
+
+      <AlertDialog open={confirmDeleteCustomerOpen} onOpenChange={setConfirmDeleteCustomerOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display text-lg font-extrabold tracking-normal text-destructive">
+              ग्राहक खाते हटवायचे?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-sm font-medium text-foreground">
+              {selectedCustomer
+                ? `${selectedCustomer.name} आणि त्यांचे सर्व व्यवहार काढायचे?`
+                : "हा ग्राहक आणि त्यांचे सर्व व्यवहार काढायचे?"}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>रद्द करा</AlertDialogCancel>
+            <AlertDialogAction
+              className={cn(buttonVariants({ variant: "destructive" }))}
+              onClick={() => {
+                if (selectedCustomer) {
+                  farm.deleteCustomer(selectedCustomer.id);
+                  setSelectedCustomerId(null);
+                }
+                setConfirmDeleteCustomerOpen(false);
+              }}
+            >
+              हो, हटवा
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

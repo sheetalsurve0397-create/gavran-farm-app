@@ -25,7 +25,7 @@ import {
 import { AdminPanelDialog } from "@/components/farm/admin-panel";
 import { FormsProvider } from "@/components/farm/forms-context";
 import { FarmDialogs } from "@/components/farm/forms";
-import { OfflineIndicator } from "@/components/farm/pwa-install";
+import { OfflineIndicator, PWAInstallBanner } from "@/components/farm/pwa-install";
 import { SiteFooter, WhatsAppButton } from "@/components/site/site-footer";
 import { MarketingLayout } from "@/components/site/marketing-layout";
 import { supabase } from "@/integrations/supabase/client";
@@ -203,14 +203,15 @@ function RootComponent() {
         ) : isAuthRoute ? (
           <Outlet />
         ) : (
-          <div className="min-h-dvh w-full max-w-full overflow-x-hidden bg-background">
+          <div className="min-h-dvh w-full max-w-full overflow-x-clip bg-background">
             <AppHeader />
+            <PWAInstallBanner />
             <AdminOwnerBanner />
             <DemoModeBanner />
-            <div className="mx-auto flex w-full max-w-7xl items-stretch overflow-x-hidden">
+            <div className="mx-auto flex w-full max-w-7xl items-stretch overflow-x-clip">
               <DesktopSidebar />
               <div className="flex min-w-0 max-w-full flex-1 flex-col overflow-x-hidden">
-                <main className="@container mx-auto w-full min-w-0 max-w-full flex-1 overflow-x-hidden px-2.5 pb-24 pt-3 sm:px-5 md:pb-10 lg:max-w-5xl lg:px-8 lg:py-6">
+                <main className="@container mx-auto w-full min-w-0 max-w-7xl flex-1 overflow-x-hidden px-3 pb-28 pt-3 sm:px-5 lg:px-8 lg:py-6 lg:pb-10">
                   {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
                   <Outlet />
                 </main>

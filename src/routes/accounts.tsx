@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ChevronLeft,
   ChevronRight,
-  FileDown,
   HandCoins,
   Receipt,
   ShoppingCart,
@@ -12,6 +11,7 @@ import { useEffect, useState } from "react";
 import { CustomerLedgerSection } from "@/components/farm/customer-ledger-section";
 import { useForms } from "@/components/farm/forms-context";
 import { ProRouteGuard } from "@/components/farm/pro-activation";
+import { ReportExportBar } from "@/components/farm/report-export-bar";
 import { RowActions } from "@/components/farm/row-actions";
 import { EmptyNote, PageTitle, Panel, SectionHeader } from "@/components/farm/ui-bits";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,6 @@ import {
 } from "@/lib/farm/calc";
 import { formatDate, marathiMonth, monthKey } from "@/lib/farm/dates";
 import { fmtKg, fmtNum, fmtRupee } from "@/lib/farm/format";
-import { monthlyPdf } from "@/lib/farm/pdf";
 import { farm, useFarm } from "@/lib/farm/store";
 import { SALE_ITEM_LABELS, SALE_ITEM_UNITS } from "@/lib/farm/types";
 import { useToday } from "@/lib/farm/use-today";
@@ -253,15 +252,7 @@ function Accounts() {
             </p>
           </div>
 
-          <Button
-            className="mt-3 w-full"
-            variant="soft"
-            disabled={!ym}
-            onClick={() => void monthlyPdf(d, ym)}
-          >
-            <FileDown />
-            मासिक हिशोब PDF
-          </Button>
+          <ReportExportBar ym={ym} />
         </Panel>
 
         <Panel>

@@ -11,16 +11,20 @@ import {
   Printer,
   Receipt,
   RotateCcw,
-  Trash2,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { useForms } from "@/components/farm/forms-context";
 import { ProRouteGuard } from "@/components/farm/pro-activation";
+import { OfflineQueuedBadge } from "@/components/farm/pwa-install";
+import { RowActions } from "@/components/farm/row-actions";
 import { EmptyNote, PageTitle, Panel, SectionHeader } from "@/components/farm/ui-bits";
+import { VoiceMicButton } from "@/components/farm/voice-input";
 import { Button } from "@/components/ui/button";
 import { batchBirds, eggStock, isBatchActive, totalBirds } from "@/lib/farm/calc";
 import { formatDate, todayStr } from "@/lib/farm/dates";
 import { fmtNum, fmtRupee } from "@/lib/farm/format";
+import { formatSaveToast } from "@/lib/farm/offline-queue";
 import { posBillPdf, type PosBillPayload } from "@/lib/farm/pdf";
 import { farm, useFarm } from "@/lib/farm/store";
 import { SALE_ITEM_LABELS, SALE_ITEM_UNITS, type PayMode, type Sale } from "@/lib/farm/types";
@@ -150,8 +154,8 @@ function PosPage() {
   const [advancePaid, setAdvancePaid] = useState("");
   const [note, setNote] = useState("");
 
+  const { open } = useForms();
   const [generatedBill, setGeneratedBill] = useState<PosBillPayload | null>(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const eggsAvailable = Math.max(0, eggStock(d));
   const totalLiveBirds = Math.max(0, totalBirds(d));
@@ -182,6 +186,8 @@ function PosPage() {
       : posItem === "chicks"
         ? Math.round(qtyNum)
         : 0;
+  const updatedEggsStock = eggsAvailable - stockEggsToDeduct;
+  const updatedBirdsStock = selectedBatchStock - stockBirdsToDeduct;
 
   const draftItemLabel = POS_ITEMS.find((p) => p.id === posItem)?.label ?? "विक्री";
   const draftUnitLabel =
@@ -417,9 +423,11 @@ function PosPage() {
 
     setGeneratedBill({ ...draftBill, date: effectiveDate, billNo });
     toast.success(
-      dueAmount > 0
-        ? `बिल ${billNo} तयार झाले · ${fmtRupee(dueAmount)} उधारी हिशोबात नोंदवली!`
-        : `बिल ${billNo} तयार झाले व हिशोबात जमा झाले!`,
+      formatSaveToast(
+        dueAmount > 0
+          ? `बिल ${billNo} तयार झाले · ${fmtRupee(dueAmount)} उधारी हिशोबात नोंदवली!`
+          : `बिल ${billNo} तयार झाले व हिशोबात जमा झाले!`,
+      ),
     );
   };
 
@@ -431,7 +439,7 @@ function PosPage() {
       />
 
       <ProRouteGuard feature="बिलिंग (POS)">
-        <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           {/* Left Panel: Fast POS Billing Form */}
           <Panel>
             <SectionHeader
@@ -450,7 +458,7 @@ function PosPage() {
             <form onSubmit={handleCreateBill} className="grid gap-4">
               {/* Customer Pick + Name & Mobile */}
               <div className="grid gap-2.5 rounded-2xl border border-card-line bg-muted/35 p-3">
-                <div className="grid grid-cols-1 gap-2.5 @sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                   <label className="grid gap-1">
                     <span className="text-xs font-bold text-muted-foreground">
                       जुन्या ग्राहकांमधून निवडा (ऐच्छिक)
@@ -483,19 +491,29 @@ function PosPage() {
                   </label>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2.5 @sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                   <label className="grid gap-1">
                     <span className="text-sm font-semibold text-foreground">ग्राहकाचे नाव</span>
-                    <input
-                      type="text"
-                      className="field"
-                      placeholder="उदा. रमेश पाटील (किंवा रोख)"
-                      value={customerName}
-                      onChange={(e) => {
-                        setCustomerName(e.target.value);
-                        setGeneratedBill(null);
-                      }}
-                    />
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <input
+                        type="text"
+                        className="field min-w-0 flex-1"
+                        placeholder="उदा. रमेश पाटील (किंवा रोख)"
+                        value={customerName}
+                        onChange={(e) => {
+                          setCustomerName(e.target.value);
+                          setGeneratedBill(null);
+                        }}
+                      />
+                      <VoiceMicButton
+                        mode="text"
+                        label="ग्राहकाचे नाव आवाजाने बोला"
+                        onResult={(spoken) => {
+                          setCustomerName(spoken);
+                          setGeneratedBill(null);
+                        }}
+                      />
+                    </div>
                   </label>
                   <label className="grid gap-1">
                     <span className="text-sm font-semibold text-foreground">मोबाईल नंबर</span>
@@ -517,7 +535,7 @@ function PosPage() {
               {/* Select Item (विक्रीचा प्रकार) */}
               <div className="grid gap-1.5">
                 <span className="text-sm font-semibold text-foreground">विक्रीचा प्रकार</span>
-                <div className="grid grid-cols-1 gap-2 @xs:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                   {POS_ITEMS.map((item) => {
                     const active = posItem === item.id;
                     return (
@@ -585,7 +603,7 @@ function PosPage() {
 
               {posItem === "live_birds" ? (
                 <div className="grid gap-2.5 rounded-2xl border border-card-line bg-tint-green/40 p-3">
-                  <div className="grid grid-cols-1 gap-2.5 @sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                     <label className="grid gap-1">
                       <span className="text-xs font-bold text-foreground">कोणती बॅच?</span>
                       <select
@@ -641,19 +659,29 @@ function PosPage() {
                       <span className="text-xs font-bold text-foreground">
                         पक्षी संख्या (साठ्यातून वजा करण्यासाठी · शिल्लक: {fmtNum(selectedBatchStock)})
                       </span>
-                      <input
-                        type="number"
-                        inputMode="numeric"
-                        min="1"
-                        step="1"
-                        className="field"
-                        placeholder="उदा. 10 पक्षी"
-                        value={birdHeadCount}
-                        onChange={(e) => {
-                          setBirdHeadCount(e.target.value);
-                          setGeneratedBill(null);
-                        }}
-                      />
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <input
+                          type="number"
+                          inputMode="numeric"
+                          min="1"
+                          step="1"
+                          className="field min-w-0 flex-1"
+                          placeholder="उदा. 10 पक्षी"
+                          value={birdHeadCount}
+                          onChange={(e) => {
+                            setBirdHeadCount(e.target.value);
+                            setGeneratedBill(null);
+                          }}
+                        />
+                        <VoiceMicButton
+                          mode="number"
+                          label="पक्षी संख्या आवाजाने बोला"
+                          onResult={(num) => {
+                            setBirdHeadCount(num);
+                            setGeneratedBill(null);
+                          }}
+                        />
+                      </div>
                     </label>
                   ) : null}
                 </div>
@@ -686,58 +714,130 @@ function PosPage() {
               ) : null}
 
               {/* Quantity & Rate */}
-              <div className="grid grid-cols-1 gap-3 @xs:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <label className="grid gap-1.5">
                   <span className="text-sm font-semibold text-foreground">
                     प्रमाण ({draftUnitLabel})
                   </span>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min="0"
-                    step="any"
-                    className="field"
-                    placeholder={`किती ${draftUnitLabel}?`}
-                    value={qty}
-                    onChange={(e) => {
-                      setQty(e.target.value);
-                      setGeneratedBill(null);
-                    }}
-                  />
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      min="0"
+                      step="any"
+                      className="field min-w-0 flex-1"
+                      placeholder={`किती ${draftUnitLabel}?`}
+                      value={qty}
+                      onChange={(e) => {
+                        setQty(e.target.value);
+                        setGeneratedBill(null);
+                      }}
+                    />
+                    <VoiceMicButton
+                      mode="number"
+                      label="प्रमाण आवाजाने बोला"
+                      onResult={(num) => {
+                        setQty(num);
+                        setGeneratedBill(null);
+                      }}
+                    />
+                  </div>
                 </label>
 
                 <label className="grid gap-1.5">
                   <span className="text-sm font-semibold text-foreground">
                     दर ₹ (प्रति {draftUnitLabel})
                   </span>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min="0"
-                    step="any"
-                    className="field"
-                    placeholder="उदा. 210"
-                    value={rate}
-                    onChange={(e) => {
-                      setRate(e.target.value);
-                      setGeneratedBill(null);
-                    }}
-                  />
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      min="0"
+                      step="any"
+                      className="field min-w-0 flex-1"
+                      placeholder="उदा. 210"
+                      value={rate}
+                      onChange={(e) => {
+                        setRate(e.target.value);
+                        setGeneratedBill(null);
+                      }}
+                    />
+                    <VoiceMicButton
+                      mode="number"
+                      label="दर आवाजाने बोला"
+                      onResult={(num) => {
+                        setRate(num);
+                        setGeneratedBill(null);
+                      }}
+                    />
+                  </div>
                 </label>
               </div>
 
-              {/* Automatic Total Calculation Banner */}
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-primary/20 bg-tint-green px-4 py-3">
-                <span className="text-sm font-bold text-tint-green-ink">एकूण रक्कम ₹</span>
-                <span className="font-display text-2xl font-extrabold text-primary tabular-nums">
-                  {fmtRupee(totalAmount)}
-                </span>
+              {/* Automatic Total, Udhaari & Updated Stock Calculation Banner */}
+              <div className="grid grid-cols-1 gap-2 rounded-2xl border border-primary/20 bg-tint-green p-3 sm:grid-cols-3">
+                <div className="rounded-xl bg-card/90 px-3 py-2">
+                  <div className="text-[11px] font-bold text-tint-green-ink">एकूण रक्कम ₹</div>
+                  <div className="font-display text-xl font-extrabold text-primary tabular-nums">
+                    {fmtRupee(totalAmount)}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-card/90 px-3 py-2">
+                  <div className="text-[11px] font-bold text-muted-foreground">उधारी बाकी ₹</div>
+                  <div
+                    className={cn(
+                      "font-display text-xl font-extrabold tabular-nums",
+                      dueAmount > 0 ? "text-destructive" : "text-primary",
+                    )}
+                  >
+                    {fmtRupee(dueAmount)}
+                  </div>
+                  <div className="text-[10px] font-semibold text-muted-foreground tabular-nums">
+                    जमा: {fmtRupee(paidAmount)}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-card/90 px-3 py-2">
+                  <div className="text-[11px] font-bold text-muted-foreground">अपडेटेड साठा</div>
+                  {posItem === "eggs" ? (
+                    <>
+                      <div
+                        className={cn(
+                          "font-display text-lg font-extrabold tabular-nums",
+                          updatedEggsStock < 0 ? "text-destructive" : "text-primary",
+                        )}
+                      >
+                        {fmtNum(updatedEggsStock)} अंडी
+                      </div>
+                      <div className="text-[10px] font-semibold text-muted-foreground tabular-nums">
+                        {fmtNum(Math.floor(Math.max(0, updatedEggsStock) / 30))} ट्रे शिल्लक
+                      </div>
+                    </>
+                  ) : posItem === "live_birds" || posItem === "chicks" ? (
+                    <>
+                      <div
+                        className={cn(
+                          "font-display text-lg font-extrabold tabular-nums",
+                          updatedBirdsStock < 0 ? "text-destructive" : "text-primary",
+                        )}
+                      >
+                        {fmtNum(updatedBirdsStock)} पक्षी
+                      </div>
+                      <div className="text-[10px] font-semibold text-muted-foreground tabular-nums">
+                        आधी: {fmtNum(selectedBatchStock)}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="font-display text-base font-extrabold text-foreground tabular-nums">
+                      {fmtNum(Math.round(qtyNum))} गोणी
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Payment Status */}
               <div className="grid gap-1.5">
                 <span className="text-sm font-semibold text-foreground">पेमेंट स्थिती</span>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {PAY_OPTIONS.map((pm) => (
                     <button
                       key={pm.id}
@@ -747,7 +847,7 @@ function PosPage() {
                         setGeneratedBill(null);
                       }}
                       className={cn(
-                        "rounded-xl border px-2 py-2.5 text-xs font-bold transition-colors sm:text-sm",
+                        "min-h-[44px] rounded-xl border px-2 py-2.5 text-xs font-bold transition-colors sm:text-sm",
                         payStatus === pm.id
                           ? "border-gold bg-gold text-gold-foreground"
                           : "bg-background text-foreground hover:bg-muted/60",
@@ -760,25 +860,35 @@ function PosPage() {
               </div>
 
               {payStatus === "credit" ? (
-                <div className="grid grid-cols-1 gap-2 rounded-2xl border border-destructive/25 bg-tint-rose/30 p-3 @xs:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 rounded-2xl border border-destructive/25 bg-tint-rose/30 p-3 md:grid-cols-2">
                   <label className="grid gap-1">
                     <span className="text-xs font-bold text-foreground">
                       आता जमा रक्कम ₹ (ऐच्छिक)
                     </span>
-                    <input
-                      type="number"
-                      inputMode="decimal"
-                      min="0"
-                      max={totalAmount || undefined}
-                      step="any"
-                      className="field"
-                      placeholder="0"
-                      value={advancePaid}
-                      onChange={(e) => {
-                        setAdvancePaid(e.target.value);
-                        setGeneratedBill(null);
-                      }}
-                    />
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <input
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        max={totalAmount || undefined}
+                        step="any"
+                        className="field min-w-0 flex-1"
+                        placeholder="0"
+                        value={advancePaid}
+                        onChange={(e) => {
+                          setAdvancePaid(e.target.value);
+                          setGeneratedBill(null);
+                        }}
+                      />
+                      <VoiceMicButton
+                        mode="number"
+                        label="जमा रक्कम आवाजाने बोला"
+                        onResult={(num) => {
+                          setAdvancePaid(num);
+                          setGeneratedBill(null);
+                        }}
+                      />
+                    </div>
                   </label>
                   <div className="flex flex-col justify-center rounded-xl bg-card px-3 py-2 text-right">
                     <span className="text-[11px] font-bold text-muted-foreground">उधारी बाकी</span>
@@ -791,16 +901,26 @@ function PosPage() {
 
               <label className="grid gap-1.5">
                 <span className="text-sm font-semibold text-foreground">टीप (ऐच्छिक)</span>
-                <input
-                  type="text"
-                  className="field"
-                  placeholder="उदा. होम डिलिव्हरी / वाहन क्र."
-                  value={note}
-                  onChange={(e) => {
-                    setNote(e.target.value);
-                    setGeneratedBill(null);
-                  }}
-                />
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <input
+                    type="text"
+                    className="field min-w-0 flex-1"
+                    placeholder="उदा. होम डिलिव्हरी / वाहन क्र."
+                    value={note}
+                    onChange={(e) => {
+                      setNote(e.target.value);
+                      setGeneratedBill(null);
+                    }}
+                  />
+                  <VoiceMicButton
+                    mode="text"
+                    label="टीप आवाजाने बोला"
+                    onResult={(spoken) => {
+                      setNote((prev) => (prev.trim() ? `${prev.trim()} ${spoken}` : spoken));
+                      setGeneratedBill(null);
+                    }}
+                  />
+                </div>
               </label>
 
               <Button type="submit" size="xl" className="w-full">
@@ -919,7 +1039,7 @@ function PosPage() {
               </div>
 
               {/* Share & Print / PDF Actions */}
-              <div className="mt-4 grid grid-cols-1 gap-2 @xs:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 md:grid-cols-2">
                 {activeReceipt.total > 0 ? (
                   <Button
                     asChild
@@ -1000,42 +1120,38 @@ function PosPage() {
           {recentSales.length === 0 ? (
             <EmptyNote>अजून कोणतीही विक्री नोंद नाही. वरून पहिले बिल तयार करा.</EmptyNote>
           ) : (
-            <div className="w-full max-w-full overflow-x-auto">
-              <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b text-xs font-bold text-muted-foreground">
-                    <th className="py-2 pr-3">तारीख</th>
-                    <th className="py-2 pr-3">ग्राहक</th>
-                    <th className="py-2 pr-3">तपशील</th>
-                    <th className="py-2 pr-3 text-right">रक्कम</th>
-                    <th className="py-2 pr-3">स्थिती</th>
-                    <th className="py-2 text-right">पावती / हटवा</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y">
-                  {recentSales.map(({ sale: s, idx }) => {
-                    const cust = d.customers.find((c) => c.id === s.customerId);
-                    const due = Math.max(0, s.total - s.paid);
-                    const payload = saleToBillPayload(s, d.customers, idx);
+            <>
+              <ul className="grid gap-2.5 md:hidden">
+                {recentSales.map(({ sale: s, idx }) => {
+                  const cust = d.customers.find((c) => c.id === s.customerId);
+                  const due = Math.max(0, s.total - s.paid);
+                  const payload = saleToBillPayload(s, d.customers, idx);
 
-                    return (
-                      <tr key={s.id} className="align-middle">
-                        <td className="whitespace-nowrap py-2.5 pr-3 text-muted-foreground">
-                          {formatDate(s.date)}
-                        </td>
-                        <td className="py-2.5 pr-3 font-semibold text-foreground">
-                          {cust?.name || "रोख ग्राहक"}
-                        </td>
-                        <td className="py-2.5 pr-3 text-foreground">
-                          {payload.itemLabel} · {payload.qtyLabel}
-                        </td>
-                        <td className="whitespace-nowrap py-2.5 pr-3 text-right font-bold tabular-nums text-primary">
-                          {fmtRupee(s.total)}
-                        </td>
-                        <td className="whitespace-nowrap py-2.5 pr-3">
+                  return (
+                    <li
+                      key={`m-${s.id}`}
+                      className="grid gap-2 rounded-2xl border border-card-line bg-background p-3.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <div className="break-words text-sm font-bold text-foreground">
+                            {cust?.name || "रोख ग्राहक"}
+                          </div>
+                          <div className="mt-0.5 break-words text-xs font-medium text-muted-foreground">
+                            {payload.itemLabel} · {payload.qtyLabel}
+                          </div>
+                          <div className="mt-0.5 text-[11px] text-muted-foreground">
+                            {formatDate(s.date)}
+                          </div>
+                          <OfflineQueuedBadge recordId={s.id} />
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <div className="font-display text-base font-extrabold tabular-nums text-primary">
+                            {fmtRupee(s.total)}
+                          </div>
                           <span
                             className={cn(
-                              "inline-block rounded-md px-2 py-0.5 text-[11px] font-bold",
+                              "mt-1 inline-block rounded-md px-2 py-0.5 text-[11px] font-bold",
                               due > 0
                                 ? "bg-tint-rose text-tint-rose-ink"
                                 : "bg-tint-green text-tint-green-ink",
@@ -1047,67 +1163,118 @@ function PosPage() {
                                 ? "UPI जमा"
                                 : "रोख जमा"}
                           </span>
-                        </td>
-                        <td className="whitespace-nowrap py-2.5 text-right">
-                          <div className="inline-flex items-center gap-1">
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="soft"
-                              className="h-8 px-2.5 text-xs"
-                              onClick={() => {
-                                setGeneratedBill(payload);
-                                toast.success(`बिल ${payload.billNo} पावती उघडली`);
-                              }}
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-end gap-2 border-t pt-2">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="soft"
+                          onClick={() => {
+                            setGeneratedBill(payload);
+                            toast.success(`बिल ${payload.billNo} पावती उघडली`);
+                          }}
+                        >
+                          <Receipt className="size-3.5" />
+                          पावती
+                        </Button>
+                        <RowActions
+                          onEdit={() => open("sale", { editId: s.id })}
+                          onDelete={() => {
+                            farm.deleteSale(s.id);
+                            toast.success("विक्री बिल हटवले व स्टॉक जुळवला");
+                          }}
+                          confirmText="हे विक्री बिल हटवायचे का? स्टॉक व हिशोब आपोआप जुळवला जाईल."
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="hidden w-full max-w-full overflow-x-auto md:block">
+                <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b text-xs font-bold text-muted-foreground">
+                      <th className="py-2 pr-3">तारीख</th>
+                      <th className="py-2 pr-3">ग्राहक</th>
+                      <th className="py-2 pr-3">तपशील</th>
+                      <th className="py-2 pr-3 text-right">रक्कम</th>
+                      <th className="py-2 pr-3">स्थिती</th>
+                      <th className="py-2 text-right">पावती / दुरुस्ती</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y">
+                    {recentSales.map(({ sale: s, idx }) => {
+                      const cust = d.customers.find((c) => c.id === s.customerId);
+                      const due = Math.max(0, s.total - s.paid);
+                      const payload = saleToBillPayload(s, d.customers, idx);
+
+                      return (
+                        <tr key={s.id} className="align-middle">
+                          <td className="whitespace-nowrap py-2.5 pr-3 text-muted-foreground">
+                            {formatDate(s.date)}
+                          </td>
+                          <td className="py-2.5 pr-3 font-semibold text-foreground">
+                            {cust?.name || "रोख ग्राहक"}
+                          </td>
+                          <td className="py-2.5 pr-3 text-foreground">
+                            <div>
+                              {payload.itemLabel} · {payload.qtyLabel}
+                            </div>
+                            <OfflineQueuedBadge recordId={s.id} />
+                          </td>
+                          <td className="whitespace-nowrap py-2.5 pr-3 text-right font-bold tabular-nums text-primary">
+                            {fmtRupee(s.total)}
+                          </td>
+                          <td className="whitespace-nowrap py-2.5 pr-3">
+                            <span
+                              className={cn(
+                                "inline-block rounded-md px-2 py-0.5 text-[11px] font-bold",
+                                due > 0
+                                  ? "bg-tint-rose text-tint-rose-ink"
+                                  : "bg-tint-green text-tint-green-ink",
+                              )}
                             >
-                              <Receipt className="size-3.5" />
-                              पावती
-                            </Button>
-                            {confirmDeleteId === s.id ? (
-                              <>
-                                <Button
-                                  type="button"
-                                  size="sm"
-                                  variant="destructive"
-                                  className="h-8 px-2 text-xs"
-                                  onClick={() => {
-                                    farm.deleteSale(s.id);
-                                    setConfirmDeleteId(null);
-                                    toast.success("विक्री बिल हटवले व स्टॉक जुळवला");
-                                  }}
-                                >
-                                  हो
-                                </Button>
-                                <Button
-                                  type="button"
-                                  size="sm"
-                                  variant="soft"
-                                  className="h-8 px-2 text-xs"
-                                  onClick={() => setConfirmDeleteId(null)}
-                                >
-                                  नाही
-                                </Button>
-                              </>
-                            ) : (
+                              {due > 0
+                                ? `बाकी ${fmtRupee(due)}`
+                                : s.payMode === "bank"
+                                  ? "UPI जमा"
+                                  : "रोख जमा"}
+                            </span>
+                          </td>
+                          <td className="whitespace-nowrap py-2.5 text-right">
+                            <div className="inline-flex items-center gap-1.5">
                               <Button
                                 type="button"
                                 size="sm"
-                                variant="ghost"
-                                aria-label="बिल हटवा"
-                                className="h-8 px-2 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                onClick={() => setConfirmDeleteId(s.id)}
+                                variant="soft"
+                                className="min-h-[36px] px-2.5 text-xs"
+                                onClick={() => {
+                                  setGeneratedBill(payload);
+                                  toast.success(`बिल ${payload.billNo} पावती उघडली`);
+                                }}
                               >
-                                <Trash2 className="size-4" />
+                                <Receipt className="size-3.5" />
+                                पावती
                               </Button>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                              <RowActions
+                                onEdit={() => open("sale", { editId: s.id })}
+                                onDelete={() => {
+                                  farm.deleteSale(s.id);
+                                  toast.success("विक्री बिल हटवले व स्टॉक जुळवला");
+                                }}
+                                confirmText="हे विक्री बिल हटवायचे का? स्टॉक व हिशोब आपोआप जुळवला जाईल."
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </Panel>
       </ProRouteGuard>
