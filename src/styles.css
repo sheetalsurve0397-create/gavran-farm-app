@@ -255,6 +255,15 @@
   }
 }
 
+@keyframes splash-load {
+  from {
+    width: 12%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 @utility animate-marquee {
   animation: marquee-scroll 28s linear infinite;
 }

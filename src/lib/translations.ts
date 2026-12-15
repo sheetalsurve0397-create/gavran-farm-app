@@ -994,4 +994,1275 @@ export const translations: Record<string, readonly [string, string]> = {
   ],
   "ऑफलाईन वापर व एक-टॅप प्रवेश": ["Offline access & one-tap launch", "ऑफ़लाइन उपयोग व एक-टैप एक्सेस"],
   "📲 अ‍ॅप इन्स्टॉल करा": ["📲 Install App", "📲 ऐप इंस्टॉल करें"],
+
+  // Splash Screen & First-Time Onboarding Modal
+  "सुरक्षित फार्म लोड होत आहे...": ["Loading secure farm...", "सुरक्षित फार्म लोड हो रहा है..."],
+  "सुरुवातीची ओळख": ["Quick Start", "शुरुआती परिचय"],
+  "GavRan Farm वापरण्याची सोपी पद्धत": [
+    "Simple Way to Use GavRan Farm",
+    "GavRan Farm उपयोग करने का आसान तरीका",
+  ],
+  "पहिल्या दिवशी या ५ पायऱ्या करा:": ["Follow these 5 steps on day one:", "पहले दिन ये 5 कदम पूरे करें:"],
+  "Google ने लॉगिन करा": ["Sign in with Google", "Google से लॉगिन करें"],
+  "फार्मचा प्रकार निवडा (अंडी / मांस / हॅचरी / मिश्रित)": [
+    "Choose farm type (Eggs / Meat / Hatchery / Mixed)",
+    "फार्म प्रकार चुनें (अंडा / मांस / हैचरी / मिश्रित)",
+  ],
+  "फार्मची माहिती आणि पहिली बॅच / पक्षी नोंदवा": [
+    "Add farm details and your first batch / birds",
+    "फार्म की जानकारी और पहला बैच / पक्षी दर्ज करें",
+  ],
+  "आजची अंडी, खाद्य, खर्च किंवा विक्री भरा": [
+    "Enter today's eggs, feed, expense or sale",
+    "आज के अंडे, चारा, खर्च या बिक्री भरें",
+  ],
+  "Dashboard मधील नोंदी व रिपोर्ट पहा": [
+    "View Dashboard records & reports",
+    "Dashboard में प्रविष्टियाँ व रिपोर्ट देखें",
+  ],
+  "पूर्ण मार्गदर्शिका": ["Full Guide", "पूरी मार्गदर्शिका"],
+
+  // Dashboard "पुढचे काम" Setup Checklist
+  "पुढचे काम": ["Next Step", "अगला कार्य"],
+  "आजचा फार्म सेटअप पूर्ण झाला आहे!": [
+    "Today's farm setup is complete!",
+    "आज का फार्म सेटअप पूरा हो गया है!",
+  ],
+  "फार्म सुरू करण्यासाठी खालील सोप्या नोंदी पूर्ण करा": [
+    "Complete these quick entries to get your farm started",
+    "फार्म शुरू करने के लिए नीचे दी गई आसान प्रविष्टियाँ पूरी करें",
+  ],
+  मार्गदर्शिका: ["Guide", "मार्गदर्शिका"],
+  दाखवा: ["Show", "दिखाएँ"],
+  लपवा: ["Hide", "छिपाएँ"],
+  "फार्म माहिती भरा": ["Fill farm details", "फार्म जानकारी भरें"],
+  "आजची रोजची नोंद करा": ["Log today's daily entry", "आज की दैनिक प्रविष्टि करें"],
+  "पहिली विक्री नोंदवा": ["Record first sale", "पहली बिक्री दर्ज करें"],
+  "पहिला खर्च नोंदवा": ["Record first expense", "पहला खर्च दर्ज करें"],
+  "करा ›": ["Do ›", "करें ›"],
+
+  // Interactive "/guide" Page
+  "संपूर्ण मार्गदर्शिका": ["Complete Guide", "संपूर्ण मार्गदर्शिका"],
+  "GavRan Farm ॲप पायरी-पायरीने शिकण्यासाठी सोपी प्रशिक्षक पुस्तिका": [
+    "Easy step-by-step handbook to master the GavRan Farm app",
+    "GavRan Farm ऐप को चरण-दर-चरण सीखने की आसान पुस्तिका",
+  ],
+  "13 धडे · 1 दिवसाचे उदाहरण · महत्त्वाचे प्रश्न": [
+    "13 Chapters · 1-Day Example · FAQs",
+    "13 अध्याय · 1 दिन का उदाहरण · महत्वपूर्ण प्रश्न",
+  ],
+  "लॉगिनपासून मासिक नफा-तोटा अहवालापर्यंत सर्व काही सोप्या भाषेत": [
+    "Everything from sign-in to monthly P&L reports in simple language",
+    "लॉगिन से लेकर मासिक लाभ-हानि रिपोर्ट तक सब कुछ सरल भाषा में",
+  ],
+  "पहिल्यांदाच ॲप वापरत असाल तरी काळजी करू नका. खालील 13 धडे वाचून किंवा मोफत सराव डेमो वापरून फार्मचा हिशोब 5 मिनिटांत शिका.":
+    [
+      "Even if this is your first time, don't worry. Read the 13 chapters below or try the free practice demo to master farm accounting in 5 minutes.",
+      "यदि आप पहली बार ऐप उपयोग कर रहे हैं तो चिंता न करें। नीचे दिए 13 अध्याय पढ़कर या मुफ्त डेमो से 5 मिनट में फार्म हिसाब सीखें।",
+    ],
+  "मोफत डेमो →": ["Free Demo →", "मुफ्त डेमो →"],
+  "डॅशबोर्डवर जा": ["Go to Dashboard", "डैशबोर्ड पर जाएँ"],
+  "धड्यांनुसार प्रशिक्षण (01 ते 13)": [
+    "Chapter-by-Chapter Training (01 to 13)",
+    "अध्याय अनुसार प्रशिक्षण (01 से 13)",
+  ],
+  "तुम्हाला हवा असलेला विषय वरून लगेच शोधा": [
+    "Search any topic you need instantly above",
+    "ऊपर से अपनी जरूरत का विषय तुरंत खोजें",
+  ],
+  "धडा, विषय किंवा शब्द शोधा (उदा. लसीकरण, उधारी, खाद्य)...": [
+    "Search chapter, topic or keyword (e.g. vaccine, credit, feed)...",
+    "अध्याय, विषय या शब्द खोजें (जैसे टीकाकरण, उधारी, चारा)...",
+  ],
+  "मार्गदर्शिकेत शोधा": ["Search in guide", "मार्गदर्शिका में खोजें"],
+  "शोध साफ करा": ["Clear search", "खोज साफ़ करें"],
+  "या शब्दाशी जुळणारा धडा सापडला नाही.": [
+    "No chapter matched this search term.",
+    "इस शब्द से मिलता कोई अध्याय नहीं मिला।",
+  ],
+  "कृपया लसीकरण, उधारी, खाद्य, हॅचरी किंवा बॅकअप असे शब्द वापरून पहा.": [
+    "Try keywords like vaccine, credit, feed, hatchery, or backup.",
+    "कृपया टीकाकरण, उधारी, चारा, हैचरी या बैकअप जैसे शब्द खोजें।",
+  ],
+  "सर्व 13 धडे दाखवा": ["Show all 13 chapters", "सभी 13 अध्याय दिखाएँ"],
+  धडे: ["Chapters", "अध्याय"],
+
+  // Chapters 01 to 13
+  "पहिला लॉगिन व प्लॅन": ["First Login & Plan", "पहला लॉगिन और प्लान"],
+  "Google खात्याने सुरक्षित लॉगिन करा किंवा आधी Demo Mode मध्ये सराव करा. मासिक (₹99) किंवा वार्षिक PRO (₹799 + मोफत ई-बुक) प्लॅन निवडा.":
+    [
+      "Sign in securely with Google or practice in Demo Mode first. Pick Monthly (₹99) or Annual PRO (₹799 + Free E-book).",
+      "Google खाते से सुरक्षित लॉगिन करें या पहले Demo Mode में अभ्यास करें। मासिक (₹99) या वार्षिक PRO (₹799 + मुफ्त ई-बुक) चुनें।",
+    ],
+  "‘Google ने सुरक्षित लॉगिन करा’ बटणावर क्लिक करून तुमचे खाते जोडा.": [
+    "Tap 'Secure sign in with Google' to link your account.",
+    "'Google से सुरक्षित लॉगिन करें' बटन दबाकर अपना खाता जोड़ें।",
+  ],
+  "तुमचा फार्म डेटा सुरक्षित क्लाउडमध्ये जतन राहतो.": [
+    "Your farm data stays safely backed up in the cloud.",
+    "आपका फार्म डेटा सुरक्षित क्लाउड में सहेजा रहता है।",
+  ],
+  "PRO सक्रिय केल्यावर सर्व व्यावसायिक साधने व अहवाल उघडतात.": [
+    "Activating PRO unlocks all business tools and reports.",
+    "PRO सक्रिय करने पर सभी व्यावसायिक सुविधाएँ और रिपोर्ट खुलती हैं।",
+  ],
+  "माझे खाते व प्लॅन पहा": ["View Account & Plans", "मेरा खाता और प्लान देखें"],
+
+  "फार्म सेटअप": ["Farm Setup", "फार्म सेटअप"],
+  "फार्मचे नाव, गाव, मालकाचे नाव आणि फार्मचा प्रकार (अंडी / मांस / हॅचरी / मिश्रित) निवडा जेणेकरून डॅशबोर्ड अचूक दिसेल.":
+    [
+      "Set farm name, village, owner name, and farm type (Eggs / Meat / Hatchery / Mixed) so your dashboard fits your farm.",
+      "फार्म का नाम, गाँव, मालिक का नाम और फार्म प्रकार (अंडा / मांस / हैचरी / मिश्रित) चुनें ताकि डैशबोर्ड सही दिखे।",
+    ],
+  "मुख्य पानावर फार्म नावापुढील पेन्सिल चिन्हावर क्लिक करून नाव बदला.": [
+    "Tap the pencil icon next to the farm name on the home screen to edit it.",
+    "मुख्य पृष्ठ पर फार्म नाम के पास पेंसिल आइकन दबाकर नाम बदलें।",
+  ],
+  "‘अधिक’ पानावर जाऊन गाव व मालकाचे नाव जतन करा.": [
+    "Open 'More' to save your village and owner name.",
+    "'अधिक' पृष्ठ पर जाकर गाँव और मालिक का नाम सहेजें।",
+  ],
+  "एकापेक्षा जास्त शेड असल्यास ‘नवीन फार्म’ जोडून स्वतंत्र हिशोब ठेवा.": [
+    "If you run multiple sheds, add a 'New Farm' to track each separately.",
+    "एक से अधिक शेड होने पर 'नया फार्म' जोड़कर अलग हिसाब रखें।",
+  ],
+  "फार्म सेटिंग्ज उघडा": ["Open Farm Settings", "फार्म सेटिंग्स खोलें"],
+
+  "शेडमध्ये नवीन पिल्ले किंवा पक्षी आले की बॅच नोंदवा. जात, पक्ष्यांची संख्या आणि वयानुसार लसीकरणाचे वेळापत्रक आपोआप तयार होते.":
+    [
+      "Add a batch whenever new chicks arrive. Vaccination schedules are generated automatically from breed, count, and age.",
+      "शेड में नए चूज़े आने पर बैच दर्ज करें। नस्ल, संख्या और उम्र के अनुसार टीकाकरण समय-सारणी अपने आप बनती है।",
+    ],
+  "मुख्य पानावर ‘+ नवीन बॅच’ दाबून जात (गावरान, सोनाली, कावेरी) निवडा.": [
+    "Tap '+ New batch' on Home and choose breed (Desi, Sonali, Kaveri).",
+    "मुख्य पृष्ठ पर '+ नया बैच' दबाकर नस्ल (देसी, सोनाली, कावेरी) चुनें।",
+  ],
+  "पिल्लांची संख्या, आणल्याची तारीख आणि खरेदी खर्च भरा.": [
+    "Enter bird count, arrival date, and purchase cost.",
+    "पक्षियों की संख्या, आने की तारीख और खरीद खर्च भरें।",
+  ],
+  "मांस बॅचसाठी आठवड्याचे सरासरी वजन नियमित नोंदवा.": [
+    "Log weekly average weight regularly for meat batches.",
+    "मांस बैच के लिए साप्ताहिक औसत वजन नियमित दर्ज करें।",
+  ],
+  "बॅचेस पहा": ["View Batches", "बैच देखें"],
+
+  "दररोज गोळा केलेली अंडी, फुटलेली अंडी, घरगुती वापर आणि मरतूक एका क्लिकमध्ये भरा. उत्पादन दर (%) आणि अंडी साठा लगेच मोजला जातो.":
+    [
+      "Log daily eggs collected, broken eggs, home use, and mortality in one tap. Lay rate (%) and egg stock update immediately.",
+      "रोज़ एकत्र किए गए अंडे, टूटे अंडे, घरेलू उपयोग और मृत्यु दर एक क्लिक में भरें। उत्पादन दर (%) व स्टॉक तुरंत अपडेट होते हैं।",
+    ],
+  "डॅशबोर्डवरील ‘रोजची नोंद’ कार्डवर क्लिक करा.": [
+    "Tap the 'Daily Entry' card on the dashboard.",
+    "डैशबोर्ड पर 'दैनिक प्रविष्टि' कार्ड पर क्लिक करें।",
+  ],
+  "संबंधित बॅच निवडून आजची अंडी व वापरलेले खाद्य टाका.": [
+    "Select the batch and enter today's eggs and feed used.",
+    "संबंधित बैच चुनकर आज के अंडे और उपयोग किया चारा डालें।",
+  ],
+  "फुटलेली अंडी आणि मरतूक लिहिल्यास जिवंत पक्षी व शुद्ध साठा अचूक राहतो.": [
+    "Recording broken eggs and mortality keeps live birds and net egg stock accurate.",
+    "टूटे अंडे और मृत्यु दर लिखने से जीवित पक्षी व शुद्ध अंडा स्टॉक सटीक रहते हैं।",
+  ],
+  "रोजची नोंद भरा": ["Add Daily Entry", "दैनिक प्रविष्टि करें"],
+
+  "खाद्य खरेदी व वापर": ["Feed Purchase & Usage", "चारा खरीद व उपयोग"],
+  "स्टार्टर, ग्रोअर, लेयर किंवा मका खरेदीची नोंद ठेवा. रोज वापरलेले खाद्य किलो किंवा ग्रॅममध्ये भरताच शिल्लक साठा आपोआप कमी होतो.":
+    [
+      "Track starter, grower, layer, or maize feed purchases. Daily usage in kg or grams automatically deducts from stock.",
+      "स्टार्टर, ग्रोअर, लेयर या मक्का खरीद दर्ज करें। रोज़ का उपयोग किलो या ग्राम में भरते ही बचा स्टॉक अपने आप घटता है।",
+    ],
+  "नवीन गोणी आल्यावर ‘खाद्य खरेदी’ फॉर्ममध्ये वजन व दर भरा.": [
+    "When new feed bags arrive, enter weight and rate in 'Feed purchase'.",
+    "नई बोरी आने पर 'चारा खरीद' फ़ॉर्म में वजन और दर भरें।",
+  ],
+  "रोजच्या नोंदीत वापरलेले खाद्य किलो किंवा ग्रॅममध्ये निवडा.": [
+    "Select kg or grams when entering daily feed consumption.",
+    "दैनिक प्रविष्टि में उपयोग किया चारा किलो या ग्राम में चुनें।",
+  ],
+  "साठा 50 किलोपेक्षा कमी झाल्यास मुख्य पानावर लाल सूचना दिसते.": [
+    "A red alert appears on Home when remaining feed drops below 50 kg.",
+    "स्टॉक 50 किलो से कम होने पर मुख्य पृष्ठ पर लाल चेतावनी दिखती है।",
+  ],
+  "खाद्य व साठा पहा": ["View Feed & Stock", "चारा व स्टॉक देखें"],
+
+  "खर्च नोंद": ["Expense Tracking", "खर्च प्रविष्टि"],
+  "औषध, लस, वीज बिल, मजुरी, पिल्ले खरेदी व इतर सर्व खर्च एकाच ठिकाणी नोंदवा. पुरवठादाराची उधारी असल्यास तीही वेगळी दिसते.":
+    [
+      "Record medicine, vaccine, electricity, labour, chick purchases, and other expenses in one place. Supplier dues are tracked separately.",
+      "दवा, टीका, बिजली बिल, मजदूरी, चूज़ा खरीद व अन्य सभी खर्च एक जगह दर्ज करें। आपूर्तिकर्ता बकाया भी अलग दिखता है।",
+    ],
+  "डॅशबोर्डवरील ‘खर्च’ बटणावर क्लिक करून श्रेणी निवडा.": [
+    "Tap the 'Expense' card on the dashboard and pick a category.",
+    "डैशबोर्ड पर 'खर्च' बटन दबाकर श्रेणी चुनें।",
+  ],
+  "रोख, बँक/UPI किंवा पुरवठादार उधारी पर्याय निवडा.": [
+    "Choose cash, bank/UPI, or supplier credit payment mode.",
+    "नकद, बैंक/UPI या आपूर्तिकर्ता उधारी विकल्प चुनें।",
+  ],
+  "‘पुरवठादार / देणी’ पानावर उरलेले देणे कधीही जमा करा.": [
+    "Settle remaining supplier balances anytime on 'Supplier Dues'.",
+    "'आपूर्तिकर्ता देय' पृष्ठ पर बकाया भुगतान कभी भी दर्ज करें।",
+  ],
+  "खरेदी व खर्च पहा": ["View Purchases & Expenses", "खरीद व खर्च देखें"],
+
+  "विक्री व उधारी": ["Sales & Credit Ledger", "बिक्री व उधारी"],
+  "अंडी, पक्षी किंवा कोंबडी खत विक्री रोख, UPI किंवा उधारीवर नोंदवा. ग्राहकांची येणे बाकी रक्कम आपोआप खातेवहीत जमा होते.":
+    [
+      "Record egg, bird, or manure sales in cash, UPI, or credit. Customer pending balances update automatically in the ledger.",
+      "अंडे, पक्षी या खाद की बिक्री नकद, UPI या उधारी में दर्ज करें। ग्राहकों की बकाया राशि अपने आप खाता-बही में जुड़ती है।",
+    ],
+  "‘विक्री’ फॉर्ममध्ये ग्राहक, वस्तू, प्रमाण आणि दर भरा.": [
+    "Select customer, item, quantity, and rate in the 'Sale' form.",
+    "'बिक्री' फ़ॉर्म में ग्राहक, वस्तु, मात्रा और दर भरें।",
+  ],
+  "ग्राहकाने अर्धे पैसे दिल्यास उरलेली रक्कम आपोआप उधारीत जाते.": [
+    "If paid partially, the unpaid balance automatically adds to customer credit.",
+    "आधा भुगतान मिलने पर शेष राशि अपने आप उधारी में जुड़ जाती है।",
+  ],
+  "‘ग्राहक / उधारी’ मधून थेट WhatsApp वर आठवण पाठवा.": [
+    "Send payment reminders directly on WhatsApp from 'Customer Credit'.",
+    "'ग्राहक उधारी' से सीधे WhatsApp पर रिमाइंडर भेजें।",
+  ],
+  "ग्राहक उधारी पहा": ["View Customer Credit", "ग्राहक उधारी देखें"],
+
+  "आरोग्य व लसीकरण": ["Health & Vaccination", "स्वास्थ्य व टीकाकरण"],
+  "बॅच तयार करताच मॅरेक्स, लासोटा व गंबोरो लसींची तारीख तयार होते. वेळेत लस दिल्यावर ‘पूर्ण’ करा किंवा गरजेनुसार तारीख बदला.":
+    [
+      "Marek's, Lasota, and Gumboro vaccine dates are scheduled automatically per batch. Mark 'Done' on time or reschedule as needed.",
+      "बैच बनाते ही मरेक्स, लासोटा और गंबोरो टीकों की तारीख बन जाती है। समय पर टीका लगाकर 'पूर्ण' करें या तारीख बदलें।",
+    ],
+  "मुख्य पानावर जवळ आलेल्या लसींची तातडीची सूचना दिसते.": [
+    "Upcoming or overdue vaccinations appear in the alert bar on Home.",
+    "आने वाले टीकों की सूचना मुख्य पृष्ठ पर तुरंत दिखती है।",
+  ],
+  "लस दिल्यानंतर एका क्लिकमध्ये ‘पूर्ण’ चिन्हांकित करा.": [
+    "Mark a dose as 'Done' in one tap after vaccinating.",
+    "टीका देने के बाद एक क्लिक में 'पूर्ण' चिह्नित करें।",
+  ],
+  "हर्बल किंवा आयुर्वेदिक टॉनिकचा खर्चही वेगळा नोंदवता येतो.": [
+    "Herbal or ayurvedic tonic costs can also be tracked separately.",
+    "हर्बल या आयुर्वेदिक टॉनिक का खर्च भी अलग दर्ज कर सकते हैं।",
+  ],
+  "स्मरणपत्रे व कामे पहा": ["View Reminders & Tasks", "रिमाइंडर व कार्य देखें"],
+
+  "इनक्युबेटरमध्ये अंडी सेट केल्यापासून 21 दिवसांनी किती जिवंत पिल्ले बाहेर आली याची संपूर्ण नोंद व उबवणूक टक्केवारी पहा.":
+    [
+      "Track incubator egg sets, 21-day hatch dates, live chicks hatched, and hatchability percentage.",
+      "इनक्यूबेटर में अंडे रखने से लेकर 21 दिन बाद निकले जीवित चूज़ों और हैच प्रतिशत का पूरा विवरण देखें।",
+    ],
+  "डॅशबोर्डवरील ‘हॅचरी’ टॅबमधून ‘अंडी सेट करा’ निवडा.": [
+    "Open the 'Hatchery' tab on Home and tap 'Set Eggs'.",
+    "डैशबोर्ड के 'हैचरी' टैब में 'अंडे सेट करें' चुनें।",
+  ],
+  "अंडी सेट करताच ती अंडी शिल्लक साठ्यातून आपोआप वजा होतात.": [
+    "Setting eggs automatically deducts them from available egg stock.",
+    "अंडे सेट करते ही वे उपलब्ध अंडा स्टॉक से अपने आप घट जाते हैं।",
+  ],
+  "पिल्ले निघाल्यावर ‘Hatch Complete’ करून नवीन बॅचमध्ये जोडा.": [
+    "Once chicks hatch, tap 'Hatch Complete' to add them into a batch.",
+    "चूज़े निकलने पर 'Hatch Complete' करके उन्हें नए बैच में जोड़ें।",
+  ],
+  "हॅचरी व लॅब पहा": ["View Hatchery & Lab", "हैचरी व लैब देखें"],
+
+  "अहवाल व नफा-तोटा": ["Reports & Profit/Loss", "रिपोर्ट व लाभ-हानि"],
+  "मागील 7 दिवसांचा अंडी चार्ट, FCR खाद्य कार्यक्षमता, रोख विरुद्ध बँक शिल्लक आणि मासिक नफा-तोटा ताळेबंद एकाच नजरेत पहा.":
+    [
+      "See 7-day egg charts, FCR feed efficiency, cash vs bank balances, and monthly profit & loss at a glance.",
+      "पिछले 7 दिनों का अंडा चार्ट, FCR चारा दक्षता, नकद व बैंक शेष और मासिक लाभ-हानि एक नजर में देखें।",
+    ],
+  "‘आढावा’ पानावर 7 किंवा 30 दिवसांची कामगिरी तपासा.": [
+    "Review 7-day or 30-day farm performance on the 'Reports' page.",
+    "'रिपोर्ट' पृष्ठ पर 7 या 30 दिनों का प्रदर्शन जांचें।",
+  ],
+  "‘मासिक अहवाल’ मध्ये तारखेनुसार संपूर्ण उत्पन्न व खर्च पहा.": [
+    "Inspect date-by-date revenue and expenses in 'Monthly Report'.",
+    "'मासिक रिपोर्ट' में तारीख़ के अनुसार पूरी आय और खर्च देखें।",
+  ],
+  "Excel (CSV) किंवा PDF रिपोर्ट एका क्लिकमध्ये डाउनलोड करा.": [
+    "Download Excel (CSV) or PDF reports in one tap.",
+    "Excel (CSV) या PDF रिपोर्ट एक क्लिक में डाउनलोड करें।",
+  ],
+  "फार्म आढावा पहा": ["View Farm Overview", "फार्म रिपोर्ट देखें"],
+
+  "नोंद दुरुस्ती": ["Edit & Corrections", "प्रविष्टि सुधार"],
+  "कधी आकडा चुकल्यास काळजी नाही — बॅच, विक्री, खर्च किंवा रोजच्या नोंदी कधीही दुरुस्त करा किंवा रद्द करा; इतिहास जपला जातो.":
+    [
+      "Made a typo? Edit or delete batches, sales, expenses, or daily logs anytime while preserving an audit history.",
+      "संख्या गलत भर जाए तो चिंता न करें — बैच, बिक्री, खर्च या दैनिक प्रविष्टियाँ कभी भी सुधारें या हटाएँ; इतिहास सुरक्षित रहता है।",
+    ],
+  "कोणत्याही नोंदीपुढील ‘दुरुस्त करा’ किंवा पेन्सिल बटण दाबा.": [
+    "Tap 'Edit' or the pencil button next to any saved record.",
+    "किसी भी प्रविष्टि के आगे 'सुधारें' या पेंसिल बटन दबाएँ।",
+  ],
+  "योग्य संख्या सुधारून जतन करताच सर्व डॅशबोर्ड आकडे बदलतात.": [
+    "Once saved, every dashboard metric recalculates automatically.",
+    "सही संख्या सहेजते ही डैशबोर्ड के सभी आँकड़े तुरंत अपडेट हो जाते हैं।",
+  ],
+  "चुकीची नोंद हटवल्यास तिची नोंद बदल इतिहासात दिसते.": [
+    "Deleted entries are logged in your device edit history.",
+    "हटाई गई प्रविष्टियों का रिकॉर्ड संपादन इतिहास में सुरक्षित रहता है।",
+  ],
+  "नोंदी व हिशोब पहा": ["View Records & Accounts", "प्रविष्टियाँ व हिसाब देखें"],
+
+  "बॅकअप व सिंक": ["Backup & Cloud Sync", "बैकअप व सिंक"],
+  "फोन हरवला किंवा नवीन फोन घेतला तरी तुमच्या फार्मचा एकही आकडा हरवत नाही. क्लाउड सिंक आणि JSON बॅकअप दोन्ही सुविधा आहेत.":
+    [
+      "Even if you switch or lose your phone, your farm data stays safe with automatic cloud sync and JSON backup.",
+      "फोन बदलने या खो जाने पर भी आपका एक भी आँकड़ा नहीं खोता। क्लाउड सिंक और JSON बैकअप दोनों उपलब्ध हैं।",
+    ],
+  "Google लॉगिन केल्यावर सर्व नोंदी खात्यात आपोआप सिंक होतात.": [
+    "Signing in with Google automatically syncs all entries to your account.",
+    "Google लॉगिन करने पर सभी प्रविष्टियाँ अपने आप खाते में सिंक होती हैं।",
+  ],
+  "‘अधिक’ पानावर ‘बॅकअप डाउनलोड करा’ दाबून फाईल सेव्ह ठेवा.": [
+    "Tap 'Download Backup' on 'More' to keep a local JSON copy.",
+    "'अधिक' पृष्ठ पर 'बैकअप डाउनलोड करें' दबाकर फ़ाइल सहेजें।",
+  ],
+  "नवीन डिव्हाइसवर लॉगिन किंवा ‘रिस्टोअर’ करून जुना डेटा परत आणा.": [
+    "Sign in on a new device or restore from your backup file anytime.",
+    "नए फ़ोन पर लॉगिन करके या 'रिस्टोर' से पुराना डेटा वापस लाएँ।",
+  ],
+  "बॅकअप सेटिंग्ज पहा": ["View Backup Settings", "बैकअप सेटिंग्स देखें"],
+
+  "POS बिलिंग, ऑफलाईन व डेमो": ["POS Billing, Offline & Demo", "POS बिलिंग, ऑफ़लाइन व डेमो"],
+  "इंटरनेट नसतानाही शेडमधून सर्व नोंदी करा; नेटवर्क येताच त्या सिंक होतात. ग्राहकांसाठी झटपट POS बिल बनवा आणि Demo Mode वर सराव करा.":
+    [
+      "Log entries right from the shed even offline; they sync automatically once connected. Print POS bills and practice in Demo Mode.",
+      "इंटरनेट के बिना भी शेड से प्रविष्टियाँ करें; नेटवर्क आते ही वे सिंक होंगी। तेज़ POS बिल बनाएँ और Demo Mode में अभ्यास करें।",
+    ],
+  "‘बिलिंग (POS)’ मधून ट्रे, नग किंवा किलो प्रमाणे त्वरित पावती बनवा.": [
+    "Generate quick bills by tray, piece, or kg from 'Billing (POS)'.",
+    "'बिलिंग (POS)' से ट्रे, नग या किलो के अनुसार तुरंत रसीद बनाएँ।",
+  ],
+  "नेटवर्क नसल्यास ॲप ऑफलाईन स्टोअरमध्ये नोंदी सुरक्षित ठेवते.": [
+    "Without internet, entries are safely stored offline on your device.",
+    "नेटवर्क न होने पर ऐप ऑफ़लाइन स्टोर में प्रविष्टियाँ सुरक्षित रखता है।",
+  ],
+  "नवीन शिकणाऱ्यांसाठी ‘सराव डेमो’ मध्ये खऱ्या डेटाशिवाय सराव करता येतो.": [
+    "Beginners can practice freely in 'Interactive Demo' without touching real data.",
+    "नए उपयोगकर्ता 'अभ्यास डेमो' में असली डेटा बदले बिना अभ्यास कर सकते हैं।",
+  ],
+  "सराव डेमो उघडा": ["Open Practice Demo", "अभ्यास डेमो खोलें"],
+
+  // 1-Day Visual Example
+  "एक दिवस: सर्व नोंदी कशा जोडतात?": [
+    "One Day: How Do All Records Connect?",
+    "एक दिन: सभी प्रविष्टियाँ कैसे जुड़ती हैं?",
+  ],
+  "एका दिवसातील फक्त ३ छोट्या नोंदींमधून संपूर्ण साठा आणि उधारी हिशोब आपोआप तयार होतो": [
+    "Just 3 quick entries in a single day automatically update stock, sales, and customer credit",
+    "एक दिन की सिर्फ़ 3 छोटी प्रविष्टियों से पूरा स्टॉक और उधारी हिसाब अपने आप तैयार होता है",
+  ],
+  "120 अंडी": ["120 Eggs", "120 अंडे"],
+  "सकाळची रोजची नोंद": ["Morning Daily Entry", "सुबह की दैनिक प्रविष्टि"],
+  "अंडी साठ्यात +120 जमा": ["+120 added to egg stock", "अंडा स्टॉक में +120 जमा"],
+  "5 kg खाद्य": ["5 kg Feed", "5 kg चारा"],
+  "खाद्य वापर नोंद": ["Feed Usage Entry", "चारा उपयोग प्रविष्टि"],
+  "गोदाम साठ्यातून -5 kg वजा": ["-5 kg deducted from feed stock", "गोदाम स्टॉक से -5 kg घटा"],
+  "₹360 विक्री": ["₹360 Sale", "₹360 बिक्री"],
+  "60 अंडी × ₹6 दराने विक्री": ["Sold 60 eggs × ₹6 rate", "60 अंडे × ₹6 दर से बिक्री"],
+  "₹200 रोख / UPI जमा": ["₹200 Cash / UPI received", "₹200 नकद / UPI प्राप्त"],
+  "₹160 बाकी": ["₹160 Due", "₹160 बाकी"],
+  "ग्राहक उधारी नोंद": ["Customer Credit Entry", "ग्राहक उधारी प्रविष्टि"],
+  "येणे बाकी खातेवहीत +₹160": ["+₹160 added to customer credit", "लेना बाकी खाते में +₹160"],
+  "दिवसाअखेर डॅशबोर्डवर आपोआप दिसणारे आकडे: 60 अंडी शिल्लक · 5 kg खाद्य वजा · ₹200 रोख जमा · ₹160 उधारी बाकी":
+    [
+      "End-of-day automatic totals: 60 eggs left · -5 kg feed · ₹200 cash received · ₹160 credit due",
+      "दिन के अंत में स्वचालित आँकड़े: 60 अंडे शेष · 5 kg चारा घटा · ₹200 नकद जमा · ₹160 उधारी बाकी",
+    ],
+  "प्रत्यक्ष सराव करा": ["Practice Live", "सीधे अभ्यास करें"],
+
+  // FAQ Accordion
+  "तुमचे महत्त्वाचे प्रश्न": ["Frequently Asked Questions", "आपके महत्वपूर्ण प्रश्न"],
+  "ॲप वापरताना नेहमी विचारले जाणारे प्रश्न व त्यांची उत्तरे": [
+    "Common questions and answers while using the app",
+    "ऐप उपयोग करते समय पूछे जाने वाले सामान्य प्रश्न और उनके उत्तर",
+  ],
+  "शेडमध्ये इंटरनेट नसेल तर ॲप चालते का?": [
+    "Does the app work inside the shed without internet?",
+    "क्या शेड में इंटरनेट न होने पर भी ऐप चलता है?",
+  ],
+  "होय! GavRan Farm हे ऑफलाईन-फर्स्ट ॲप आहे. शेडमध्ये रेंज नसली तरी तुम्ही रोजची अंडी, खाद्य, विक्री आणि खर्च नोंदवू शकता. इंटरनेट मिळताच लॉगिन केलेल्या खात्यात डेटा आपोआप सिंक होतो.":
+    [
+      "Yes! GavRan Farm is offline-first. Even without signal in the shed, you can record daily eggs, feed, sales, and expenses. Everything syncs automatically once you are back online.",
+      "हाँ! GavRan Farm ऑफ़लाइन-फर्स्ट ऐप है। शेड में नेटवर्क न होने पर भी आप अंडे, चारा, बिक्री व खर्च दर्ज कर सकते हैं। इंटरनेट मिलते ही डेटा अपने आप सिंक हो जाता है।",
+    ],
+  "माझा फोन बदलला किंवा हरवला तर माझ्या नोंदी सुरक्षित राहतील का?": [
+    "Will my records stay safe if I change or lose my phone?",
+    "फ़ोन बदलने या खो जाने पर क्या मेरा डेटा सुरक्षित रहेगा?",
+  ],
+  "होय. तुम्ही Google ने लॉगिन केले असेल तर तुमच्या सर्व नोंदी क्लाउड खात्यात जतन होतात. शिवाय ‘अधिक’ पानावरून तुम्ही कधीही बॅकअप फाईल डाउनलोड करून ठेवू शकता.":
+    [
+      "Yes. When signed in with Google, all your records are mirrored to your cloud account. You can also download a JSON backup file anytime from the 'More' page.",
+      "हाँ। Google लॉगिन करने पर आपकी सभी प्रविष्टियाँ क्लाउड खाते में सुरक्षित रहती हैं। साथ ही 'अधिक' पृष्ठ से कभी भी बैकअप फ़ाइल डाउनलोड कर सकते हैं।",
+    ],
+  "ग्राहकाने अर्धे पैसे रोख दिले आणि अर्धे उधारीवर ठेवले तर नोंद कशी करावी?": [
+    "How do I record a sale with partial cash and partial credit?",
+    "ग्राहक आधा पैसा नकद और आधा उधारी रखे तो प्रविष्टि कैसे करें?",
+  ],
+  "विक्री फॉर्ममध्ये एकूण रक्कम (उदा. ₹360) आणि ‘मिळालेली रक्कम’ मध्ये आत्ता मिळालेले पैसे (उदा. ₹200) भरा. उरलेले ₹160 आपोआप त्या ग्राहकाच्या येणे बाकी खात्यात दिसतील.":
+    [
+      "In the Sale form, enter total amount (e.g. ₹360) and 'Amount paid' (e.g. ₹200). The remaining ₹160 automatically goes into that customer's pending credit ledger.",
+      "बिक्री फ़ॉर्म में कुल राशि (जैसे ₹360) और 'प्राप्त राशि' (जैसे ₹200) भरें। शेष ₹160 अपने आप उस ग्राहक के उधारी खाते में जुड़ जाएँगे।",
+    ],
+  "चुकून चुकीचा आकडा भरला गेला तर दुरुस्त करता येतो का?": [
+    "Can I fix an entry if I typed a wrong number by mistake?",
+    "गलती से गलत संख्या भर जाए तो क्या उसे सुधारा जा सकता है?",
+  ],
+  "होय, बॅच, रोजची नोंद, विक्री, खर्च आणि वजन नोंदी पुढे ‘दुरुस्त करा’ किंवा हटवण्याचा पर्याय आहे. बदल करताच डॅशबोर्ड आणि मासिक अहवाल लगेच अद्ययावत होतात.":
+    [
+      "Yes, every batch, daily entry, sale, expense, and weight record has an Edit or Delete option. Dashboard totals and monthly reports update immediately.",
+      "हाँ, बैच, दैनिक प्रविष्टि, बिक्री, खर्च और वजन के आगे 'सुधारें' या हटाने का विकल्प है। बदलते ही डैशबोर्ड व मासिक रिपोर्ट अपडेट हो जाती हैं।",
+    ],
+  "Free, Demo Mode आणि PRO प्लॅनमध्ये काय फरक आहे?": [
+    "What is the difference between Free, Demo Mode, and PRO?",
+    "Free, Demo Mode और PRO प्लान में क्या अंतर है?",
+  ],
+  "Demo Mode मध्ये तुम्ही काल्पनिक डेटावर सर्व सुविधा मोफत वापरून पाहू शकता. तुमच्या खऱ्या फार्मसाठी अमर्यादित बॅचेस, POS बिलिंग, उधारी वसुली, WhatsApp आठवण आणि Excel/PDF अहवालांसाठी मासिक (₹99) किंवा वार्षिक (₹799 + मोफत ई-बुक) PRO प्लॅन उपलब्ध आहे.":
+    [
+      "Demo Mode lets you practice every feature for free with sample data. For your real farm—unlimited batches, POS billing, udhaari ledger, WhatsApp reminders, and Excel/PDF exports—Monthly (₹99) or Annual (₹799 + Free E-book) PRO plans are available.",
+      "Demo Mode में आप काल्पनिक डेटा पर सभी सुविधाएँ मुफ्त आज़मा सकते हैं। असली फार्म के लिए असीमित बैच, POS बिलिंग, उधारी वसूली, WhatsApp रिमाइंडर व Excel/PDF रिपोर्ट हेतु मासिक (₹99) या वार्षिक (₹799 + मुफ्त ई-बुक) PRO प्लान उपलब्ध है।",
+    ],
+  "माझ्याकडे २ ते ३ वेगवेगळी शेड्स आहेत, एकाच फोनवरून सांभाळता येतील का?": [
+    "I have 2–3 separate sheds. Can I manage them all on one phone?",
+    "मेरे पास 2–3 अलग शेड हैं, क्या एक ही फ़ोन से संभाल सकते हैं?",
+  ],
+  "नक्कीच! ‘अधिक’ पानावर ‘नवीन फार्म’ दाबून तुम्ही प्रत्येक शेड किंवा फार्मसाठी स्वतंत्र खाते तयार करू शकता आणि एका क्लिकमध्ये फार्म बदलू शकता.":
+    [
+      "Absolutely! Tap 'New Farm' on the 'More' page to create separate farm profiles per shed and switch between them in one click.",
+      "बिल्कुल! 'अधिक' पृष्ठ पर 'नया फार्म' दबाकर हर शेड के लिए अलग खाता बनाएँ और एक क्लिक में फार्म बदलें।",
+    ],
+
+  // Bottom CTA Banner on "/guide"
+  "आधी शिका, मग तुमचा खरा फार्म सुरू करा": [
+    "Learn First, Then Launch Your Real Farm",
+    "पहले सीखें, फिर अपना असली फार्म शुरू करें",
+  ],
+  "सराव डेमोमध्ये बिनधास्त क्लिक करून पहा — तुमच्या खऱ्या फार्मच्या नोंदींवर कोणताही परिणाम होत नाही.": [
+    "Explore the practice demo freely — nothing affects your real farm records.",
+    "अभ्यास डेमो में बेझिझक क्लिक करके देखें — आपकी असली प्रविष्टियों पर कोई असर नहीं पड़ता।",
+  ],
+  "माझा फार्म उघडा ↗": ["Open My Farm ↗", "मेरा फार्म खोलें ↗"],
+
+  // Redesigned Academy Hero, Preview, Starter Cards & Curriculum
+  "फार्म ट्रॅकर सुरुवातीपासून शिका.": ["Learn Farm Tracker From Scratch.", "फार्म ट्रैकर शुरुआत से सीखें।"],
+  "आता केवळ थोडक्यात माहिती नाही—Google लॉगिन, पक्षी/बॅच, खाद्य, खर्च, विक्री, उधारी, लसीकरण, हॅचरी, रिपोर्ट व बॅकअपपर्यंत सविस्तर शिकवणी.":
+    [
+      "Not just brief tips—complete step-by-step training from Google sign-in, batches, feed, expenses, sales, and credit to vaccination, hatchery, reports, and backup.",
+      "अब केवल संक्षिप्त जानकारी नहीं—Google लॉगिन, पक्षी/बैच, चारा, खर्च, बिक्री, उधारी, टीकाकरण, हैचरी, रिपोर्ट व बैकअप तक विस्तृत प्रशिक्षण।",
+    ],
+  "संपूर्ण मार्गदर्शिका ↓": ["Complete Guide ↓", "संपूर्ण मार्गदर्शिका ↓"],
+  "मोफत सराव सुरू करा ↗": ["Start Free Practice ↗", "मुफ्त अभ्यास शुरू करें ↗"],
+  "मराठी प्रथम": ["Marathi First", "मराठी प्रथम"],
+  "उदाहरणांसह फील्ड": ["Fields with Examples", "उदाहरण सहित फ़ील्ड"],
+  "13 सविस्तर विभाग": ["13 Detailed Modules", "13 विस्तृत विभाग"],
+  "आजचा फार्म आढावा": ["Today's Farm Overview", "आज का फार्म सारांश"],
+  "८०% उत्पादन": ["80% Lay Rate", "80% उत्पादन"],
+  "अंडी उत्पादन": ["Egg Production", "अंडा उत्पादन"],
+  "१५० पक्षी · +१२%": ["150 birds · +12%", "150 पक्षी · +12%"],
+  "आजचा नफा": ["Today's Profit", "आज का लाभ"],
+  "सूचना व आठवणी · 3": ["Alerts & Reminders · 3", "सूचनाएँ व रिमाइंडर · 3"],
+  "लासोटा लस स्मरणपत्र · बॅच १": ["Lasota vaccine reminder · Batch 1", "लासोता टीका याद · बैच 1"],
+  "लेयर खाद्य गोदाम तपासणी": ["Layer feed stock check", "लेयर चारा स्टॉक जांच"],
+  "८५ kg": ["85 kg", "85 kg"],
+  "Tracker कसा दिसतो?": ["How Does the Tracker Look?", "Tracker कैसा दिखता है?"],
+  "नमुना स्क्रीन · UI बदलू शकतो": ["Sample screen · UI may vary", "नमूना स्क्रीन · UI बदल सकता है"],
+  "सुरुवात मार्ग": ["Getting Started Paths", "शुरुआत के विकल्प"],
+  "पहिल्यांदाच वापरताय?": ["First Time Here?", "पहली बार उपयोग कर रहे हैं?"],
+  "Google लॉगिन → फार्म सेटअप → पहिली बॅच. क्रमाने सुरू करा.": [
+    "Google sign-in → Farm setup → First batch. Start step by step.",
+    "Google लॉगिन → फार्म सेटअप → पहला बैच। क्रम से शुरू करें।",
+  ],
+  "पहिल्या पायरीवर जा →": ["Go to Step 1 →", "पहले चरण पर जाएँ →"],
+  "आधी सराव करा": ["Practice First", "पहले अभ्यास करें"],
+  "नमुना फार्ममध्ये तारीख व संख्या भरा, Save करा आणि परिणाम पहा.": [
+    "Enter dates and numbers in the sample farm, save, and see live results.",
+    "नमूना फार्म में तारीख व संख्या भरें, Save करें और परिणाम देखें।",
+  ],
+  "Interactive Demo उघडा ↗": ["Open Interactive Demo ↗", "Interactive Demo खोलें ↗"],
+  "आधीपासून ग्राहक आहात?": ["Already Using GavRan Farm?", "पहले से उपयोगकर्ता हैं?"],
+  "माझे खाते, सदस्यत्व व जुन्या डेटाबद्दलच्या सूचना वाचा.": [
+    "Read instructions for your account, subscription, and restoring old data.",
+    "अपने खाते, सदस्यता और पुराने डेटा के बारे में निर्देश पढ़ें।",
+  ],
+  "खाते / बॅकअप मदत →": ["Account / Backup Help →", "खाता / बैकअप मदद →"],
+  "पूर्ण अभ्यासक्रम": ["Full Curriculum", "पूरा पाठ्यक्रम"],
+  "विभाग निवडा. प्रत्येक विभागात कुठे जायचे, काय भरायचे, उदाहरण आणि चुका दिल्या आहेत.": [
+    "Select a module. Every section includes where to go, what to enter, examples, and common mistakes.",
+    "विभाग चुनें। हर विभाग में कहाँ जाना है, क्या भरना है, उदाहरण और गलतियाँ दी गई हैं।",
+  ],
+  "विषय शोधा": ["Search topic", "विषय खोजें"],
+  "सर्व दाखवा": ["Show all", "सभी दिखाएँ"],
+  "अभ्यासक्रम विभाग": ["Academy modules", "पाठ्यक्रम विभाग"],
+  "PRO · सराव मोफत": ["PRO · Free in Demo", "PRO · डेमो में मुफ्त"],
+  "कुठे जायचे व काय भरायचे:": ["Where to go & what to fill:", "कहाँ जाएँ और क्या भरें:"],
+  "प्रत्यक्ष उदाहरण": ["Real Farm Example", "व्यावहारिक उदाहरण"],
+  "टाळायच्या सामान्य चुका": ["Common Mistakes to Avoid", "बचने योग्य सामान्य गलतियाँ"],
+  "वर जा": ["Back to top", "ऊपर जाएँ"],
+
+  // Updated Chapter 01-13 Steps, Examples, Mistakes & Action Buttons
+  "‘लॉगिन’ किंवा ‘माझे खाते’ पानावर जाऊन ‘Google ने सुरक्षित लॉगिन करा’ दाबा.": [
+    "Open 'Sign in' or 'Account' and tap 'Secure sign in with Google'.",
+    "'लॉगिन' या 'मेरा खाता' पृष्ठ पर जाकर 'Google से सुरक्षित लॉगिन करें' दबाएँ।",
+  ],
+  "लॉगिन झाल्यावर तुमच्या सर्व नोंदी क्लाउड खात्याशी सुरक्षित जोडल्या जातात.": [
+    "Once signed in, all records sync safely to your cloud account.",
+    "लॉगिन होने पर आपकी सभी प्रविष्टियाँ क्लाउड खाते से सुरक्षित जुड़ जाती हैं।",
+  ],
+  "तुमच्या फार्मच्या गरजेनुसार Free किंवा PRO (₹99/महिना · ₹799/वर्ष) प्लॅन पहा.": [
+    "Explore Free or PRO (₹99/mo · ₹799/yr) plans based on your farm needs.",
+    "अपने फार्म की आवश्यकता अनुसार Free या PRO (₹99/माह · ₹799/वर्ष) प्लान देखें।",
+  ],
+  "उदा. सुरवे यांनी Google खात्याने लॉगिन करून ₹799 वार्षिक PRO प्लॅन घेतला — त्यांचा जुना डेटा नव्या फोनवरही लगेच दिसला आणि मोफत ई-बुक मिळाले.":
+    [
+      "Example: Surve signed in with Google and picked the ₹799 Annual PRO plan—old farm data loaded immediately on a new phone along with the free e-book.",
+      "उदा. सुर्वे ने Google से लॉगिन करके ₹799 वार्षिक PRO प्लान लिया — नए फ़ोन पर भी पुराना डेटा तुरंत आ गया और मुफ्त ई-बुक मिली।",
+    ],
+  "• दर वेळी वेगवेगळ्या Google ईमेलने लॉगिन केल्यास नोंदी वेगवेगळ्या खात्यांत दिसू शकतात; नेहमी एकच मुख्य ईमेल वापरा.":
+    [
+      "• Signing in with different Google emails splits your records across accounts; always use one primary email.",
+      "• हर बार अलग Google ईमेल से लॉगिन करने पर रिकॉर्ड अलग खातों में बँट जाते हैं; हमेशा एक ही मुख्य ईमेल रखें।",
+    ],
+  "• तुमच्या खऱ्या डेटावर प्रयोग न करता शिकण्यासाठी आधी Demo Mode वापरा.": [
+    "• Use Demo Mode to practice before experimenting on your live farm data.",
+    "• असली डेटा से छेड़छाड़ करने से पहले सीखने के लिए Demo Mode का उपयोग करें।",
+  ],
+
+  "मुख्य डॅशबोर्डवर फार्म नावापुढील पेन्सिल चिन्हावर क्लिक करून फार्मचे नाव बदला.": [
+    "Tap the pencil icon beside the farm name on Home to update it.",
+    "मुख्य डैशबोर्ड पर फार्म नाम के पास पेंसिल आइकन दबाकर नाम बदलें।",
+  ],
+  "‘अधिक’ पानावर जाऊन गाव, मालकाचे नाव व संपर्क क्रमांक भरा — ते बिले व PDF वर दिसतात.": [
+    "Open 'More' to fill village, owner name, and phone—they appear on bills and PDFs.",
+    "'अधिक' पृष्ठ पर जाकर गाँव, मालिक का नाम व फ़ोन भरें — यह बिल व PDF पर दिखता है।",
+  ],
+  "फार्मचा प्रकार (अंडी / मांस / हॅचरी / मिश्रित) निवडून आवश्यक टॅब पुढे आणा.": [
+    "Choose your farm type (Eggs / Meat / Hatchery / Mixed) to tailor dashboard tabs.",
+    "फार्म प्रकार (अंडा / मांस / हैचरी / मिश्रित) चुनकर सही डैशबोर्ड टैब सेट करें।",
+  ],
+  "उदा. ‘सह्याद्री गावरान फार्म, सातारा’ हे नाव व ‘अंडी + मांस (मिश्रित)’ प्रकार निवडताच डॅशबोर्डवर दोन्ही विभागांचे आकडे सहज दिसू लागले.":
+    [
+      "Example: Setting 'Sahyadri Gavran Farm, Satara' and 'Mixed' immediately brings both Egg and Meat tabs front and center.",
+      "उदा. 'सह्याद्री गावरान फार्म, सतारा' व 'मिश्रित' चुनते ही डैशबोर्ड पर दोनों विभाग के आँकड़े आसानी से दिखने लगे।",
+    ],
+  "• फार्मचे नाव रिकामे ठेवल्यास ग्राहकांना दिलेल्या पावतीवर तुमच्या फार्मची ओळख दिसत नाही.": [
+    "• Leaving the farm name blank hides your farm branding on customer bills.",
+    "• फार्म का नाम खाली रखने पर ग्राहक की रसीद पर आपकी पहचान नहीं दिखती।",
+  ],
+  "• दोन वेगळ्या शेडचा हिशोब एकात मिसळू नका; ‘नवीन फार्म’ जोडून प्रत्येक शेड स्वतंत्र ठेवा.": [
+    "• Don't mix two separate sheds together; add a 'New Farm' to track each independently.",
+    "• दो अलग शेड का हिसाब एक में न मिलाएँ; 'नया फार्म' जोड़कर अलग रखें।",
+  ],
+
+  "मुख्य पानावर किंवा ‘बॅचेस’ विभागात जाऊन ‘+ नवीन बॅच’ बटण दाबा.": [
+    "Tap '+ New batch' on Home or inside the 'Batches' page.",
+    "मुख्य पृष्ठ या 'बैच' विभाग में जाकर '+ नया बैच' बटन दबाएँ।",
+  ],
+  "बॅचचे नाव (उदा. मे बॅच), जात (गावरान, सोनाली, कावेरी), पक्ष्यांची संख्या व वय निवडा.": [
+    "Enter batch name (e.g. May Batch), breed (Desi, Sonali, Kaveri), bird count, and age.",
+    "बैच का नाम (जैसे मई बैच), नस्ल (देसी, सोनाली, कावेरी), संख्या व उम्र चुनें।",
+  ],
+  "आणण्याची तारीख व पिल्ले खरेदी खर्च लिहा आणि Save करा.": [
+    "Add arrival date and chick purchase cost, then Save.",
+    "आने की तारीख व चूज़ा खरीद खर्च लिखकर Save करें।",
+  ],
+  "उदा. १०० गावरान पिल्ले (वय १ दिवस) नोंदवताच मॅरेक्स, लासोटा आणि गंबोरो लसीकरणाच्या तारखा आपोआप कॅलेंडरमध्ये तयार झाल्या.":
+    [
+      "Example: Adding 100 Desi chicks (1 day old) automatically schedules Marek's, Lasota, and Gumboro vaccine dates.",
+      "उदा. 100 देसी चूज़े (उम्र 1 दिन) दर्ज करते ही मरेक्स, लासोता और गंबोरो टीकों की तारीखें अपने आप बन गईं।",
+    ],
+  "• जुने पक्षी विकले किंवा बॅच संपली तर बॅच डिलीट करू नका; तिला ‘पूर्ण’ चिन्हांकित करा म्हणजे जुना नफा-तोटा सुरक्षित राहतो.":
+    [
+      "• Don't delete finished batches after selling birds; mark them 'Completed' to preserve profit & loss history.",
+      "• पक्षी बिकने पर बैच डिलीट न करें; उसे 'पूर्ण' चिह्नित करें ताकि पुराना लाभ-हानि सुरक्षित रहे।",
+    ],
+  "• वयाचे दिवस अंदाजे लिहिण्याऐवजी पिल्लांचे खरे वय टाका म्हणजे लसीची तारीख अचूक येईल.": [
+    "• Enter actual chick age in days instead of guessing so vaccine due dates stay accurate.",
+    "• उम्र का अंदाज़ा लगाने के बजाय सही दिन भरें ताकि टीकाकरण की तारीख सटीक आए।",
+  ],
+  "बॅचेस पान उघडा": ["Open Batches Page", "बैच पृष्ठ खोलें"],
+
+  "डॅशबोर्डवरील ‘रोजची नोंद’ कार्ड किंवा तळाशी ‘नोंद’ बटनावर क्लिक करा.": [
+    "Tap the 'Daily Entry' card on Home or 'Entry' in the bottom bar.",
+    "डैशबोर्ड पर 'दैनिक प्रविष्टि' कार्ड या नीचे 'प्रविष्टि' बटन दबाएँ।",
+  ],
+  "योग्य बॅच निवडा आणि आज गोळा केलेली चांगली अंडी, फुटलेली अंडी व घरगुती वापर भरा.": [
+    "Select the batch and enter good eggs collected, broken eggs, and home use.",
+    "सही बैच चुनकर आज के अच्छे अंडे, टूटे अंडे व घरेलू उपयोग भरें।",
+  ],
+  "मरतूक (असल्यास) आणि वापरलेले खाद्य टाकून Save करा.": [
+    "Add any mortality and feed consumed, then Save.",
+    "मृत्यु दर (यदि हो) और उपयोग किया चारा डालकर Save करें।",
+  ],
+  "उदा. १५० पक्ष्यांमधून आज १२० अंडी निघाली, २ फुटली व ५ kg खाद्य वापरले — डॅशबोर्डवर उत्पादन दर ८०% आणि अंडी शिल्लक +११८ लगेच दिसली.":
+    [
+      "Example: 120 eggs from 150 birds with 2 broken and 5 kg feed—dashboard immediately updates lay rate to 80% and egg stock by +118.",
+      "उदा. 150 पक्षियों से 120 अंडे मिले, 2 टूटे और 5 kg चारा लगा — डैशबोर्ड पर उत्पादन दर 80% और अंडा स्टॉक +118 तुरंत दिख गया।",
+    ],
+  "• फुटलेली अंडी आणि घरगुती वापर वेगळे न भरल्यास विक्रीयोग्य अंडी साठा प्रत्यक्ष गोदामापेक्षा जास्त दिसतो.": [
+    "• Skipping broken eggs or home consumption inflates sellable egg stock above real inventory.",
+    "• टूटे अंडे व घरेलू उपयोग न भरने पर बिक्री योग्य स्टॉक वास्तविक से अधिक दिख सकता है।",
+  ],
+  "• मरतूक न नोंदवल्यास बॅचमधील जिवंत पक्ष्यांची संख्या चुकते आणि उत्पादन दर कमी दिसतो.": [
+    "• Omitting mortality keeps live bird counts wrong and skews lay rate.",
+    "• मृत्यु दर्ज न करने पर जीवित पक्षी संख्या गलत रहती है और उत्पादन दर कम दिखता है।",
+  ],
+  "रोजची नोंद उघडा": ["Open Daily Entry", "दैनिक प्रविष्टि खोलें"],
+
+  "‘खाद्य व आरोग्य’ किंवा Quick Entry मधून ‘खाद्य खरेदी’ उघडून पोत्यांचे एकूण वजन व दर भरा.": [
+    "Open 'Feed Purchase' from 'Feed & Health' or Quick Entry to log bag weight and rate.",
+    "'चारा व स्वास्थ्य' या Quick Entry से 'चारा खरीद' खोलकर बोरियों का वजन व दर भरें।",
+  ],
+  "रोजच्या नोंदीत वापरलेले खाद्य भरताना kg किंवा g (ग्रॅम) हे योग्य एकक निवडा.": [
+    "Select kg or g (grams) accurately when entering daily feed usage.",
+    "दैनिक प्रविष्टि में उपयोग किया चारा भरते समय सही इकाई (kg या g) चुनें।",
+  ],
+  "शिल्लक खाद्य ५० किलोपेक्षा कमी झाल्यावर डॅशबोर्डवरील लाल सूचनेवर लक्ष ठेवा.": [
+    "Watch for the red low-feed alert on Home whenever stock drops below 50 kg.",
+    "स्टॉक 50 किलो से कम होने पर डैशबोर्ड की लाल चेतावनी पर ध्यान दें।",
+  ],
+  "उदा. २०० kg लेयर मॅश खरेदी केल्यानंतर दररोज ५ kg वापर नोंदवला — १० दिवसांनंतर शिल्लक १५० kg साठा अचूक दिसत राहिला.":
+    [
+      "Example: After buying 200 kg layer mash and logging 5 kg/day usage, remaining stock accurately shows 150 kg after 10 days.",
+      "उदा. 200 kg लेयर मॅश खरीदकर रोज़ 5 kg उपयोग भरने पर 10 दिन बाद स्टॉक सटीक 150 kg दिखता है।",
+    ],
+  "• ५०० ग्रॅम खाद्य देताना एकक ‘kg’ ठेवून ५०० लिहिल्यास ५०० किलो साठा एकदम वजा होतो; ग्रॅमसाठी ‘g’ निवडा किंवा ०.५ kg भरा.":
+    [
+      "• Typing 500 with unit 'kg' deducts 500 kg instead of 500 g; pick 'g' or enter 0.5 kg.",
+      "• 500 ग्राम चारा डालते समय इकाई 'kg' रखने पर 500 किलो घट जाता है; ग्राम के लिए 'g' चुनें या 0.5 kg भरें।",
+    ],
+  "• खाद्य खरेदीची नोंद न करता फक्त वापर भरल्यास शिल्लक खाद्य शून्याखाली जाऊ शकते.": [
+    "• Logging usage without recording feed purchases can push stock below zero.",
+    "• चारा खरीद दर्ज किए बिना केवल उपयोग भरने पर स्टॉक शून्य से नीचे जा सकता है।",
+  ],
+  "खाद्य व साठा पान उघडा": ["Open Feed & Stock", "चारा व स्टॉक खोलें"],
+
+  "डॅशबोर्डवरील ‘खर्च’ कार्ड दाबून श्रेणी निवडा (औषध, मजुरी, वीज, वाहतूक, इतर).": [
+    "Tap the 'Expense' card on Home and pick a category (Medicine, Labour, Electricity, Transport, Other).",
+    "डैशबोर्ड पर 'खर्च' कार्ड दबाकर श्रेणी चुनें (दवा, मजदूरी, बिजली, परिवहन, अन्य)।",
+  ],
+  "एकूण रक्कम व दिलेली रक्कम भरा; पूर्ण पैसे दिले नसल्यास पुरवठादाराचे नाव निवडा.": [
+    "Enter total bill and paid amount; select supplier name if any balance remains unpaid.",
+    "कुल राशि और भुगतान की गई राशि भरें; बाकी होने पर आपूर्तिकर्ता का नाम चुनें।",
+  ],
+  "‘पुरवठादार / देणी’ पानावर उरलेली बाकी नंतर कधीही जमा करा.": [
+    "Settle remaining supplier dues anytime on 'Supplier Dues'.",
+    "'आपूर्तिकर्ता देय' पृष्ठ पर बकाया कभी भी चुकाएँ।",
+  ],
+  "उदा. ₹१,२०० औषधाचे बिल आले, त्यातील ₹७०० रोख दिले आणि ₹५०० बाकी ठेवले — ₹५०० आपोआप ‘पुरवठादार देणे’ मध्ये दिसू लागले.":
+    [
+      "Example: On a ₹1,200 medicine bill, paying ₹700 cash automatically tracks ₹500 under 'Supplier Payable'.",
+      "उदा. ₹1,200 के दवा बिल में ₹700 नकद देने पर ₹500 अपने आप 'आपूर्तिकर्ता देय' में दिखने लगे।",
+    ],
+  "• खाद्य खरेदी फॉर्ममध्ये भरलेला खर्च पुन्हा ‘खर्च’ फॉर्ममध्ये भरू नका, अन्यथा खर्च दुप्पट मोजला जाईल.": [
+    "• Don't re-enter a feed purchase inside the Expense form or the cost will be counted twice.",
+    "• चारा खरीद में भरा गया खर्च दोबारा 'खर्च' फ़ॉर्म में न भरें, वरना खर्च दोगुना जुड़ जाएगा।",
+  ],
+  "• दुकानदाराला उधारीवर घेतलेली वस्तू ‘रोख’ म्हणून सेव्ह केल्यास देणे बाकी शिल्लक दिसत नाही.": [
+    "• Saving a credit supplier purchase as Cash hides your pending payable balance.",
+    "• उधार ली गई वस्तु को 'नकद' सेव करने पर देय बकाया नहीं दिखता।",
+  ],
+  "खरेदी व खर्च पान उघडा": ["Open Purchases & Expenses", "खरीद व खर्च खोलें"],
+
+  "डॅशबोर्डवरील ‘विक्री’ दाबून वस्तू (अंडी / पक्षी / खत), नग किंवा किलो व दर भरा.": [
+    "Tap 'Sale' on Home and enter item (Eggs / Birds / Manure), quantity or kg, and rate.",
+    "डैशबोर्ड पर 'बिक्री' दबाकर वस्तु (अंडे / पक्षी / खाद), मात्रा या किलो व दर भरें।",
+  ],
+  "ग्राहकाचे नाव निवडून ‘मिळालेली रक्कम’ टाका (अर्धे पैसे दिल्यास उरलेली रक्कम आपोआप उधारीत जाते).": [
+    "Pick customer name and enter 'Amount paid' (partial payment sends the balance to credit automatically).",
+    "ग्राहक का नाम चुनकर 'प्राप्त राशि' भरें (आधा भुगतान करने पर शेष उधारी में जुड़ जाता है)।",
+  ],
+  "‘ग्राहक / उधारी’ मधून पैसे मिळाल्यावर जमा नोंद करा किंवा थेट WhatsApp वर आठवण पाठवा.": [
+    "Record credit repayments on 'Customer Credit' or send a WhatsApp payment reminder directly.",
+    "'ग्राहक उधारी' में पैसे मिलने पर जमा दर्ज करें या सीधे WhatsApp रिमाइंडर भेजें।",
+  ],
+  "उदा. ६० अंडी × ₹६ = ₹३६० विक्री झाली; ग्राहकाने ₹२०० UPI केले -> ₹२०५ नव्हे तर ₹२०० रोख/बँक जमा आणि ₹१६० उधारी आपोआप नोंदली गेली.":
+    [
+      "Example: 60 eggs × ₹6 = ₹360 sale; customer pays ₹200 via UPI—₹200 bank receipt and ₹160 customer credit are recorded automatically.",
+      "उदा. 60 अंडे × ₹6 = ₹360 बिक्री; ग्राहक ने ₹200 UPI किए — ₹200 बैंक जमा और ₹160 उधारी अपने आप दर्ज हो गए।",
+    ],
+  "• उधारीवर विक्री करताना ग्राहकाचे नाव न भरल्यास नंतर कोणाकडून पैसे घ्यायचे हे शोधणे कठीण होते.": [
+    "• Skipping the customer name on credit sales makes collecting dues later difficult.",
+    "• उधारी बिक्री में ग्राहक का नाम न भरने पर बाद में बकाया खोजना मुश्किल होता है।",
+  ],
+  "• जुन्या उधारीचे पैसे नंतर मिळाल्यावर ‘नवीन विक्री’ मध्ये न भरता ‘ग्राहक उधारी -> पैसे जमा’ मध्ये भरा.": [
+    "• When collecting past credit later, use 'Customer Credit -> Receive Payment' rather than adding a new Sale.",
+    "• पुरानी उधारी के पैसे मिलने पर 'नई बिक्री' में न भरकर 'ग्राहक उधारी -> जमा' में भरें।",
+  ],
+  "ग्राहक व उधारी उघडा": ["Open Customer Credit", "ग्राहक व उधारी खोलें"],
+
+  "मुख्य पानावर दिसणारे लसीकरण स्मरणपत्र किंवा ‘कामे व स्मरणपत्रे’ पान तपासा.": [
+    "Check vaccination alerts on Home or open the 'Tasks & Reminders' page.",
+    "मुख्य पृष्ठ पर टीकाकरण सूचना या 'कार्य व रिमाइंडर' पृष्ठ देखें।",
+  ],
+  "लस दिल्यानंतर त्यापुढील ‘पूर्ण’ बटण दाबा म्हणजे ती नोंद पूर्ण झालेली दिसेल.": [
+    "Tap 'Done' beside a dose once administered to mark it complete.",
+    "टीका लगाने के बाद उसके सामने 'पूर्ण' बटन दबाएँ।",
+  ],
+  "पशुवैद्यांच्या सल्ल्याने तारीख पुढे न्यायची असल्यास ‘पुढे ढकला’ वापरा.": [
+    "Use 'Postpone' to reschedule dates on veterinary advice.",
+    "पशुचिकित्सक की सलाह पर तारीख आगे बढ़ाने के लिए 'टालें' उपयोग करें।",
+  ],
+  "उदा. बॅच वय ७ दिवस होताच ‘लासोटा (F1) लसीकरण’ अलर्ट आला; लस देऊन ‘पूर्ण’ दाबताच पुढील गंबोरो डोसची तयारी दिसली.":
+    [
+      "Example: At day 7, 'Lasota (F1) vaccine' alert appeared; marking it Done surfaces the upcoming Gumboro dose cleanly.",
+      "उदा. बैच 7 दिन का होते ही 'लासोता (F1)' अलर्ट आया; टीका देकर 'पूर्ण' दबाते ही अगला गंबोरो डोज़ तैयार दिखा।",
+    ],
+  "• लस दिल्यावर ‘पूर्ण’ न केल्यास रोज तीच तारीख ‘उशीर’ म्हणून लाल रंगात दिसत राहते.": [
+    "• Forgetting to tap 'Done' keeps completed doses flashing overdue in red.",
+    "• टीका देने के बाद 'पूर्ण' न दबाने पर वही तारीख रोज़ लाल रंग में 'देरी' दिखती रहती है।",
+  ],
+  "• खाद्य व लस वेळापत्रक पिल्लांच्या आरोग्यावर अवलंबून असते — संशय असल्यास पशुवैद्यांचा सल्ला घ्या.": [
+    "• Schedules depend on flock health—always consult a veterinarian when unsure.",
+    "• टीकों का समय पक्षियों के स्वास्थ्य पर निर्भर करता है — संदेह होने पर पशुचिकित्सक से सलाह लें।",
+  ],
+  "लसीकरण व कामे पहा": ["View Vaccines & Tasks", "टीकाकरण व कार्य देखें"],
+
+  "डॅशबोर्डवर ‘हॅचरी’ टॅब किंवा ‘हॅचरी व लॅब’ पानावरून ‘अंडी सेट करा’ दाबा.": [
+    "Open the 'Hatchery' tab on Home or 'Hatchery & Lab' and tap 'Set Eggs'.",
+    "डैशबोर्ड के 'हैचरी' टैब या 'हैचरी व लैब' पृष्ठ से 'अंडे सेट करें' दबाएँ।",
+  ],
+  "सेट केलेल्या अंड्यांची संख्या व तारीख टाकताच ती अंडी साठ्यातून आपोआप वजा होतात.": [
+    "Entering set eggs and date automatically deducts them from egg stock.",
+    "सेट किए गए अंडों की संख्या व तारीख डालते ही वे स्टॉक से घट जाते हैं।",
+  ],
+  "२१ दिवसांनी पिल्ले बाहेर आल्यावर ‘Hatch Complete’ दाबून जिवंत पिल्लांची संख्या भरा.": [
+    "After 21 days, tap 'Hatch Complete' and record live chicks hatched.",
+    "21 दिन बाद चूज़े निकलने पर 'Hatch Complete' दबाकर जीवित चूज़ों की संख्या भरें।",
+  ],
+  "उदा. १०० अंडी इनक्युबेटरमध्ये सेट केली आणि २१ दिवसांनी ८२ पिल्ले निघाली — उबवणूक दर ८२% मोजला जातो आणि ती ८२ पिल्ले नवीन बॅचमध्ये जोडता येतात.":
+    [
+      "Example: Setting 100 eggs yielding 82 chicks after 21 days calculates an 82% hatch rate and lets you move all 82 into a new batch.",
+      "उदा. 100 अंडे सेट करने पर 21 दिन बाद 82 चूज़े निकले — हैच दर 82% निकलती है और उन्हें नए बैच में जोड़ सकते हैं।",
+    ],
+  "• सेट केलेली अंडी विक्रीत दाखवू नका; ‘अंडी सेट करा’ फॉर्ममधून भरल्यास साठा आपोआप अचूक वजा होतो.": [
+    "• Don't record incubator eggs as sales; use 'Set Eggs' so stock adjusts accurately.",
+    "• सेट किए गए अंडों को बिक्री में न लिखें; 'अंडे सेट करें' से स्टॉक अपने आप घटता है।",
+  ],
+  "• पिल्ले निघाल्यानंतर त्यांची नवीन बॅच तयार करायला विसरल्यास जिवंत पक्ष्यांची संख्या अपडेट होत नाही.": [
+    "• Remember to add hatched chicks into a batch so live bird counts stay current.",
+    "• चूज़े निकलने के बाद उनका नया बैच बनाना न भूलें ताकि कुल पक्षी संख्या अपडेट रहे।",
+  ],
+  "हॅचरी व लॅब उघडा": ["Open Hatchery & Lab", "हैचरी व लैब खोलें"],
+
+  "‘आढावा’ पानावर जाऊन ७ किंवा ३० दिवसांची अंडी, विक्री व उत्पादन टक्केवारी पहा.": [
+    "Open 'Reports' to inspect 7-day or 30-day egg production, sales, and lay rate.",
+    "'रिपोर्ट' पृष्ठ पर 7 या 30 दिनों के अंडे, बिक्री और उत्पादन प्रतिशत देखें।",
+  ],
+  "‘मासिक अहवाल’ मधून महिन्यानुसार एकूण जमा, खर्च आणि निव्वळ नफा तपासा.": [
+    "Open 'Monthly Report' for month-by-month revenue, expenses, and net profit.",
+    "'मासिक रिपोर्ट' में महीनेवार कुल आय, खर्च और शुद्ध लाभ जांचें।",
+  ],
+  "कर्ज, भागीदार किंवा हिशोबासाठी वरच्या पट्टीवरून Excel (CSV) किंवा PDF रिपोर्ट डाउनलोड करा.": [
+    "Download Excel (CSV) or PDF reports from the export bar for partners or loans.",
+    "ऋण, साझेदार या हिसाब के लिए ऊपर बार से Excel (CSV) या PDF रिपोर्ट डाउनलोड करें।",
+  ],
+  "उदा. महिन्याच्या अखेरीस ₹२८,५०० एकूण विक्री व ₹१६,२०० एकूण खर्च पाहून ₹१२,३०० निव्वळ नफा आणि ८८% संकलन दर एका मिनिटात समजला.":
+    [
+      "Example: At month-end, ₹28,500 sales vs ₹16,200 expenses instantly revealed ₹12,300 net profit and 88% collection rate.",
+      "उदा. महीने के अंत में ₹28,500 बिक्री व ₹16,200 खर्च देखकर ₹12,300 शुद्ध लाभ और 88% वसूली दर तुरंत दिखी।",
+    ],
+  "• महिन्याचा नफा पाहताना उधारीवर दिलेली रक्कम आणि प्रत्यक्षात हातात आलेली रोख/बँक रक्कम यात गल्लत करू नका.":
+    [
+      "• Distinguish total billed sales (including credit) from actual cash/bank collected.",
+      "• महीने का लाभ देखते समय उधारी बिक्री और नकद/बैंक में प्राप्त राशि के अंतर को ध्यान रखें।",
+    ],
+  "• नियमित दर आठवड्याला किंवा महिन्याला PDF अहवाल डाउनलोड करून जतन करा.": [
+    "• Export a PDF summary weekly or monthly for safe record-keeping.",
+    "• सुरक्षित रिकॉर्ड के लिए हर हफ्ते या महीने PDF रिपोर्ट डाउनलोड कर लें।",
+  ],
+  "अहवाल व आढावा उघडा": ["Open Reports & Overview", "रिपोर्ट व सारांश खोलें"],
+
+  "‘नोंदी व हिशोब’ पानावर जाऊन कोणत्याही विक्री, खर्च किंवा रोजच्या नोंदीपुढील पेन्सिल (दुरुस्त करा) दाबा.": [
+    "Open 'Accounts' and tap the pencil (Edit) button beside any sale, expense, or daily log.",
+    "'प्रविष्टियाँ व हिसाब' पृष्ठ पर किसी भी बिक्री, खर्च या दैनिक प्रविष्टि के आगे पेंसिल (सुधारें) दबाएँ।",
+  ],
+  "योग्य आकडा किंवा तारीख सुधारून Save करा — सर्व साठा व नफा लगेच अद्ययावत होतो.": [
+    "Fix the number or date and Save—all stock and profit totals recalculate immediately.",
+    "सही संख्या या तारीख सुधारकर Save करें — सारा स्टॉक व लाभ तुरंत अपडेट हो जाता है।",
+  ],
+  "चुकून झालेली दुहेरी नोंद ‘हटवा’ दाबून काढा; केलेल्या बदलांची नोंद बदल इतिहासात जपली जाते.": [
+    "Remove duplicate entries with 'Delete'; changes are preserved in the edit history.",
+    "गलत दोहरी प्रविष्टि 'हटाएँ' से निकालें; बदलावों का इतिहास सुरक्षित रहता है।",
+  ],
+  "उदा. १२० ऐवजी १२०० अंडी टाइप झाली — ‘दुरुस्त करा’ वर क्लिक करून १२० सेव्ह करताच अंडी साठा व उत्पादन दर लगेच ठीक झाला.":
+    [
+      "Example: Typed 1200 eggs instead of 120—editing it back to 120 immediately fixes egg stock and lay rate.",
+      "उदा. 120 की जगह 1200 अंडे टाइप हो गए — 'सुधारें' से 120 सेव करते ही स्टॉक व उत्पादन दर तुरंत सही हो गया।",
+    ],
+  "• चुकीचा आकडा दुरुस्त न करता त्याच्या विरोधात नवी उलट नोंद टाकण्यापेक्षा सरळ ‘दुरुस्त करा’ वापरा.": [
+    "• Always use 'Edit' directly instead of adding reverse dummy entries.",
+    "• गलत संख्या को उलटी प्रविष्टि से सुधारने के बजाय सीधे 'सुधारें' का उपयोग करें।",
+  ],
+  "• हटवलेली नोंद कायमची जाते, म्हणून Delete दाबण्यापूर्वी एकदा खात्री करा.": [
+    "• Deleted entries cannot be recovered, so double-check before confirming Delete.",
+    "• हटाई गई प्रविष्टि वापस नहीं आती, इसलिए Delete से पहले एक बार जांच लें।",
+  ],
+  "नोंदी व हिशोब उघडा": ["Open Records & Accounts", "प्रविष्टियाँ व हिसाब खोलें"],
+
+  "‘अधिक’ पानावर जाऊन तुमच्या Google खात्याने साइन-इन स्थिती व शेवटचा क्लाउड सिंक पहा.": [
+    "Open 'More' to check your Google sign-in status and last cloud sync timestamp.",
+    "'अधिक' पृष्ठ पर जाकर Google साइन-इन स्थिति और अंतिम क्लाउड सिंक देखें।",
+  ],
+  "महिनाअखेरीस ‘बॅकअप डाउनलोड करा’ बटण दाबून JSON फाईल फोन किंवा Google Drive वर ठेवा.": [
+    "Tap 'Download Backup' at month-end to save a JSON file on your phone or Drive.",
+    "महीने के अंत में 'बैकअप डाउनलोड करें' दबाकर JSON फ़ाइल फ़ोन या Drive में रखें।",
+  ],
+  "नवीन फोनमध्ये त्याच Google खात्याने लॉगिन करा किंवा ‘रिस्टोअर’ करून फाईल भरा.": [
+    "Sign in with the same Google account on a new phone or restore from your JSON file.",
+    "नए फ़ोन पर उसी Google खाते से लॉगिन करें या 'रिस्टोर' से बैकअप फ़ाइल चुनें।",
+  ],
+  "उदा. फोन बदलल्यावर त्याच Google खात्याने लॉगिन करताच सर्व जुन्या बॅचेस, ग्राहक उधारी आणि मासिक अहवाल जसेच्या तसे परत आले.":
+    [
+      "Example: Signing in with the same Google email on a replacement phone restored all batches, customer credit, and monthly reports intact.",
+      "उदा. फ़ोन बदलने पर उसी Google खाते से लॉगिन करते ही सभी बैच, ग्राहक उधारी और मासिक रिपोर्ट ज्यों की त्यों वापस आ गईं।",
+    ],
+  "• Google लॉगिन न करता फोनचा ब्राउझर डेटा/कॅशे साफ केल्यास लोकल नोंदी जाऊ शकतात — नेहमी लॉगिन व बॅकअप ठेवा.":
+    [
+      "• Clearing browser cache without signing in can wipe local entries—stay signed in and keep a JSON backup.",
+      "• बिना लॉगिन किए ब्राउज़र डेटा साफ़ करने पर लोकल रिकॉर्ड जा सकते हैं — लॉगिन व बैकअप जरूर रखें।",
+    ],
+  "• ‘रिस्टोअर’ करताना सध्याचा डेटा जुन्या बॅकअपने बदलला जातो, म्हणून नेहमी ताजी फाईल निवडा.": [
+    "• Restoring replaces current device data with the backup file—always pick your latest file.",
+    "• 'रिस्टोर' करने पर वर्तमान डेटा बैकअप फ़ाइल से बदल जाता है, इसलिए हमेशा नवीनतम फ़ाइल चुनें।",
+  ],
+  "खाते व बॅकअप उघडा": ["Open Account & Backup", "खाता व बैकअप खोलें"],
+
+  "‘बिलिंग (POS)’ उघडून अंडी ट्रे (३० नग), नग किंवा किलोप्रमाणे झटपट बिल तयार करा व WhatsApp वर पाठवा.": [
+    "Open 'Billing (POS)' to create instant receipts by egg tray (30 pcs), piece, or kg and share on WhatsApp.",
+    "'बिलिंग (POS)' खोलकर अंडे ट्रे (30 नग), नग या किलो के अनुसार तुरंत बिल बनाएँ व WhatsApp पर भेजें।",
+  ],
+  "शेडमध्ये रेंज नसली तरी नेहमीप्रमाणे नोंदी सेव्ह करा — ॲप ऑफलाईन डेटा सुरक्षित ठेवते व नंतर सिंक करते.": [
+    "Save entries as usual even without signal in the shed—the app stores them offline and syncs later.",
+    "शेड में नेटवर्क न होने पर भी सामान्य रूप से सेव करें — ऐप डेटा ऑफ़लाइन सुरक्षित रखकर बाद में सिंक करता है।",
+  ],
+  "कोणत्याही नवीन कर्मचाऱ्याला शिकवण्यासाठी आधी Demo Mode मध्ये सराव करायला सांगा.": [
+    "Have new staff practice in Demo Mode first before entering real farm records.",
+    "किसी नए कर्मचारी को सिखाने के लिए पहले Demo Mode में अभ्यास कराएँ।",
+  ],
+  "उदा. सकाळी शेडमध्ये नेटवर्क नसताना १० नोंदी केल्या आणि घरी Wi-Fi वर येताच सर्व १० नोंदी एका सेकंदात क्लाउडमध्ये सिंक झाल्या.":
+    [
+      "Example: Logged 10 morning entries inside the shed with zero signal; all 10 synced to the cloud in a second upon returning home.",
+      "उदा. सुबह शेड में बिना नेटवर्क 10 प्रविष्टियाँ कीं और घर Wi-Fi पर आते ही सभी 10 सेकंड भर में सिंक हो गईं।",
+    ],
+  "• रेंज नाही म्हणून कागदावर लिहून नंतर भरायचे टाळा; थेट ऑफलाईन ॲपमध्ये भरा म्हणजे हिशोब चुकणार नाही.": [
+    "• Avoid writing on paper scraps when offline—enter directly in the app so stock never drifts.",
+    "• नेटवर्क न होने पर कागज़ पर लिखने के बजाय सीधे ऐप में भरें ताकि हिसाब न बिगड़े।",
+  ],
+  "• खऱ्या फार्मच्या नोंदी आणि डेमो डेटा यात गफलत होऊ नये म्हणून सराव संपल्यावर Demo Mode बंद करा.": [
+    "• Turn Demo Mode off after practicing so sample numbers are never confused with real farm data.",
+    "• अभ्यास के बाद Demo Mode बंद कर दें ताकि नमूना व असली डेटा में भ्रम न हो।",
+  ],
+  "POS बिलिंग उघडा": ["Open POS Billing", "POS बिलिंग खोलें"],
+
+  // Tabbed Academy Viewer Controls & Section Labels
+  "अभ्यासक्रम विभाग मोबाइल": ["Academy modules mobile", "पाठ्यक्रम विभाग मोबाइल"],
+  "ॲपमध्ये कुठे जायचे?": ["Where to Go in the App?", "ऐप में कहाँ जाएँ?"],
+  "✦ सुरुवातीला ही माहिती तयार ठेवा": [
+    "✦ Keep This Ready Before Starting",
+    "✦ शुरुआत से पहले यह जानकारी तैयार रखें",
+  ],
+  "नेमके काय करायचे?": ["What Exactly To Do?", "ठीक-ठीक क्या करें?"],
+  "☑ भरलेले उदाहरण": ["☑ Filled Example", "☑ भरा हुआ उदाहरण"],
+  "⚠ चूक टाळा / तपासा": ["⚠ Common Mistakes / Check", "⚠ गलतियों से बचें / जांचें"],
+  "← मागचा विभाग": ["← Previous Module", "← पिछला विभाग"],
+  "पुढचा विभाग →": ["Next Module →", "अगला विभाग →"],
+
+  // Chapter 01-13 "ॲपमध्ये कुठे जायचे?" Paths & "तयार ठेवा" Items & 01-04 Steps
+  "मुख्य पान → माझे खाते व प्लॅन (app.gavranfarm.in)": [
+    "Home → Account & Plans (app.gavranfarm.in)",
+    "मुख्य पृष्ठ → मेरा खाता व प्लान (app.gavranfarm.in)",
+  ],
+  "तुमचा सक्रिय Google (Gmail) आयडी आणि पासवर्ड": [
+    "Your active Google (Gmail) ID and password",
+    "आपकी सक्रिय Google (Gmail) आईडी और पासवर्ड",
+  ],
+  "तुम्ही Demo Mode मध्ये मोफत सराव करणार की PRO (₹99/महिना किंवा ₹799/वर्ष) घेणार याचा निर्णय":
+    [
+      "Whether you will practice in free Demo Mode first or activate PRO (₹99/mo or ₹799/yr)",
+      "आप पहले मुफ्त Demo Mode में अभ्यास करेंगे या PRO (₹99/माह या ₹799/वर्ष) लेंगे",
+    ],
+  "app.gavranfarm.in वर जाऊन किंवा ‘माझे खाते व प्लॅन’ उघडून ‘Google ने सुरक्षित लॉगिन करा’ बटण दाबा.":
+    [
+      "Open app.gavranfarm.in or 'Account & Plans' and tap 'Secure sign in with Google'.",
+      "app.gavranfarm.in या 'मेरा खाता व प्लान' खोलकर 'Google से सुरक्षित लॉगिन करें' बटन दबाएँ।",
+    ],
+  "तुमचा एकच मुख्य Gmail निवडा जेणेकरून सर्व नोंदी क्लाउड खात्यात सुरक्षित राहतील.": [
+    "Select one primary Gmail account so all farm entries stay synced to your cloud profile.",
+    "अपना एक ही मुख्य Gmail चुनें ताकि सभी प्रविष्टियाँ क्लाउड खाते में सुरक्षित रहें।",
+  ],
+  "सराव करण्यासाठी Free Demo किंवा पूर्ण वैशिष्ट्यांसाठी ₹99/महिना किंवा ₹799/वर्ष (+ मोफत ई-बुक) PRO प्लॅन पहा.":
+    [
+      "Try Free Demo for practice or choose Monthly ₹99 / Annual ₹799 (+ Free E-book) PRO.",
+      "अभ्यास के लिए Free Demo या पूर्ण सुविधाओं हेतु ₹99/माह या ₹799/वर्ष (+ मुफ्त ई-बुक) PRO प्लान देखें।",
+    ],
+  "PRO सक्रिय झाल्यावर बॅचेस, रोजची नोंद, विक्री, उधारी, POS बिल आणि PDF/Excel अहवाल सुरू करा.":
+    [
+      "Once PRO is active, start logging batches, daily records, sales, credit, POS bills, and PDF/Excel reports.",
+      "PRO सक्रिय होने पर बैच, दैनिक प्रविष्टि, बिक्री, उधारी, POS बिल व PDF/Excel रिपोर्ट शुरू करें।",
+    ],
+  "उदा. सुरवे यांनी app.gavranfarm.in वर Google ने लॉगिन करून ₹799 वार्षिक PRO प्लॅन घेतला — त्यांचा जुना डेटा नव्या फोनवरही लगेच दिसला आणि मोफत ई-बुक मिळाले.":
+    [
+      "Example: Surve signed in with Google on app.gavranfarm.in and activated the ₹799 Annual PRO plan—old records synced right onto a new phone along with the free e-book.",
+      "उदा. सुर्वे ने app.gavranfarm.in पर Google से लॉगिन कर ₹799 वार्षिक PRO प्लान लिया — नए फ़ोन पर भी पुराना डेटा तुरंत आ गया और मुफ्त ई-बुक मिली।",
+    ],
+
+  "मुख्य पान → फार्म नाव (पेन्सिल चिन्ह) · अधिक → फार्म सेटिंग्ज": [
+    "Home → Farm Name (Pencil icon) · More → Farm Settings",
+    "मुख्य पृष्ठ → फार्म नाम (पेंसिल आइकन) · अधिक → फार्म सेटिंग्स",
+  ],
+  "तुमच्या फार्मचे किंवा शेडचे अधिकृत नाव आणि गावाचे नाव": [
+    "Your official farm or shed name and village name",
+    "आपके फार्म या शेड का नाम और गाँव का नाम",
+  ],
+  "फार्मचा मुख्य व्यवसाय प्रकार (अंडी, मांस, हॅचरी किंवा मिश्रित) आणि संपर्क क्रमांक": [
+    "Primary farm type (Eggs, Meat, Hatchery, or Mixed) and phone number",
+    "फार्म का मुख्य प्रकार (अंडा, मांस, हैचरी या मिश्रित) और संपर्क नंबर",
+  ],
+  "मुख्य डॅशबोर्डवर ‘नमस्कार, माझा पोल्ट्री फार्म’ शेजारील पेन्सिल चिन्हावर क्लिक करून फार्मचे नाव टाका.":
+    [
+      "Tap the pencil icon next to the farm greeting on Home to enter your farm name.",
+      "मुख्य डैशबोर्ड पर फार्म नाम के पास पेंसिल आइकन दबाकर अपना फार्म नाम भरें।",
+    ],
+  "फार्मच्या प्रकारावर (‘बदला’) क्लिक करून अंडी, मांस, हॅचरी किंवा मिश्रित पर्याय निवडा.": [
+    "Tap 'Change' on the farm type pill to pick Eggs, Meat, Hatchery, or Mixed.",
+    "फार्म प्रकार पर ('बदलें') क्लिक करके अंडा, मांस, हैचरी या मिश्रित चुनें।",
+  ],
+  "‘अधिक → फार्म सेटिंग्ज’ पानावर जाऊन गाव, मालकाचे नाव व मोबाईल नंबर भरा — ते ग्राहकाच्या बिलावर दिसतात.":
+    [
+      "Go to 'More → Farm Settings' and save village, owner name, and phone—they print on bills.",
+      "'अधिक → फार्म सेटिंग्स' में जाकर गाँव, मालिक का नाम व मोबाइल भरें — यह ग्राहक के बिल पर दिखता है।",
+    ],
+  "तुमच्याकडे एकापेक्षा जास्त शेड असल्यास ‘नवीन फार्म जोडा’ वापरून प्रत्येक शेडचा स्वतंत्र हिशोब तयार करा.":
+    [
+      "If you run multiple sheds, use 'Add New Farm' to keep each shed separate.",
+      "एक से अधिक शेड होने पर 'नया फार्म जोड़ें' से हर शेड का अलग हिसाब बनाएँ।",
+    ],
+
+  "मुख्य पान → नवीन बॅच (+) · मुख्य मेनू → बॅचेस": [
+    "Home → New Batch (+) · Main Menu → Batches",
+    "मुख्य पृष्ठ → नया बैच (+) · मुख्य मेनू → बैच",
+  ],
+  "पिल्लांची जात (गावरान, सोनाली, सातपुडा, कावेरी, कडकनाथ इ.)": [
+    "Bird breed (Desi/Gavran, Sonali, Satpuda, Kaveri, Kadaknath, etc.)",
+    "पक्षियों की नस्ल (देसी, सोनाली, सतपुड़ा, कावेरी, कड़कनाथ आदि)",
+  ],
+  "एकूण पक्ष्यांची संख्या, आणण्याची तारीख, आजचे वय (दिवस) आणि खरेदी खर्च": [
+    "Total bird count, arrival date, current age (days), and chick purchase cost",
+    "पक्षियों की कुल संख्या, आने की तारीख, उम्र (दिन) और खरीद खर्च",
+  ],
+  "मुख्य पानावर ‘+ नवीन बॅच’ दाबून किंवा ‘बॅचेस’ पानावर जाऊन नवीन बॅच फॉर्म उघडा.": [
+    "Tap '+ New batch' on Home or open the 'Batches' page to launch the batch form.",
+    "मुख्य पृष्ठ पर '+ नया बैच' दबाएँ या 'बैच' पृष्ठ खोलकर फ़ॉर्म खोलें।",
+  ],
+  "बॅचचे नाव (उदा. मे २०२६ बॅच) आणि पक्ष्यांची जात निवडा.": [
+    "Enter a batch name (e.g. May 2026 Batch) and pick the bird breed.",
+    "बैच का नाम (जैसे मई 2026 बैच) और नस्ल चुनें।",
+  ],
+  "एकूण पक्ष्यांची संख्या, आणल्याची तारीख, पक्ष्यांचे वय आणि पिल्ले खरेदी किंमत भरा.": [
+    "Fill bird count, arrival date, age in days, and chick purchase cost.",
+    "पक्षियों की संख्या, आने की तारीख, उम्र और खरीद कीमत भरें।",
+  ],
+  "Save करा — अंडी व लसीकरणाचे वेळापत्रक आपोआप तयार होऊन डॅशबोर्डवर दिसेल.": [
+    "Save—egg tracking and vaccination schedules are created automatically on your dashboard.",
+    "Save करें — अंडा व टीकाकरण समय-सारणी अपने आप डैशबोर्ड पर बन जाती है।",
+  ],
+
+  "मुख्य पान → रोजची नोंद (🥚) · तळाचा बार → नोंद भरा": [
+    "Home → Daily Entry (🥚) · Bottom Bar → Entry",
+    "मुख्य पृष्ठ → दैनिक प्रविष्टि (🥚) · निचला बार → प्रविष्टि",
+  ],
+  "आज गोळा केलेल्या चांगल्या अंड्यांची व फुटलेल्या अंड्यांची संख्या": [
+    "Count of good eggs collected today and any broken eggs",
+    "आज एकत्र किए गए अच्छे अंडों व टूटे अंडों की संख्या",
+  ],
+  "घरगुती वापर, आजची मरतूक (असल्यास) आणि दिलेले खाद्य": [
+    "Home use eggs, today's mortality (if any), and feed given",
+    "घरेलू उपयोग, आज की मृत्यु (यदि हो) और दिया गया चारा",
+  ],
+  "डॅशबोर्डवरील ‘रोजची नोंद’ कार्ड किंवा तळाशी ‘नोंद भरा’ बटनावर क्लिक करा.": [
+    "Tap the 'Daily Entry' card on Home or 'Entry' on the bottom bar.",
+    "डैशबोर्ड पर 'दैनिक प्रविष्टि' कार्ड या नीचे 'प्रविष्टि' बटन दबाएँ।",
+  ],
+  "ज्या बॅचची नोंद भरायची आहे ती निवडा आणि तारीख तपासा.": [
+    "Select the target batch and verify the date.",
+    "संबंधित बैच चुनें और तारीख जांचें।",
+  ],
+  "आजची चांगली अंडी, फुटलेली अंडी, घरगुती वापर आणि मरतूक (असल्यास) भरा.": [
+    "Enter today's good eggs, broken eggs, home use, and mortality.",
+    "आज के अच्छे अंडे, टूटे अंडे, घरेलू उपयोग और मृत्यु दर्ज करें।",
+  ],
+  "वापरलेले खाद्य (kg/g) टाकून Save करा — उत्पादन दर (%) आणि अंडी शिल्लक लगेच अपडेट होते.": [
+    "Add feed used (kg/g) and Save—lay rate (%) and egg stock update immediately.",
+    "उपयोग किया चारा (kg/g) डालकर Save करें — उत्पादन दर (%) व स्टॉक तुरंत अपडेट होते हैं।",
+  ],
+
+  "मुख्य पान → अंडी / खाद्य (🌿) · मुख्य मेनू → खाद्य व आरोग्य": [
+    "Home → Eggs / Feed (🌿) · Main Menu → Feed & Health",
+    "मुख्य पृष्ठ → अंडे / चारा (🌿) · मुख्य मेनू → चारा व स्वास्थ्य",
+  ],
+  "खाद्याचा प्रकार (स्टार्टर, ग्रोअर, लेयर मॅश, मका-कोंडा)": [
+    "Feed type (Starter, Grower, Layer Mash, Maize-Bran)",
+    "चारे का प्रकार (स्टार्टर, ग्रोअर, लेयर मैश, मक्का-भूसी)",
+  ],
+  "खरेदी केलेल्या गोण्यांचे एकूण वजन (kg) आणि दर किंवा आजचा वापर": [
+    "Total weight (kg) and rate of bags bought, or today's feed consumption",
+    "खरीदी गई बोरियों का कुल वजन (kg) व दर या आज का उपयोग",
+  ],
+  "नवीन खाद्य गोणी आल्यावर ‘खाद्य खरेदी’ फॉर्म उघडून खाद्याचा प्रकार व वजन (किलोमध्ये) भरा.": [
+    "When new bags arrive, open 'Feed Purchase' and enter feed type and weight in kg.",
+    "नई बोरी आने पर 'चारा खरीद' फ़ॉर्म खोलकर प्रकार व वजन (किलो में) भरें।",
+  ],
+  "एकूण रक्कम व पेमेंट प्रकार (रोख / बँक / उधारी) निवडून Save करा.": [
+    "Enter total amount and payment mode (Cash / Bank / Credit), then Save.",
+    "कुल राशि व भुगतान प्रकार (नकद / बैंक / उधारी) चुनकर Save करें।",
+  ],
+  "रोजच्या नोंदीत पक्ष्यांना दिलेले खाद्य kg किंवा g (ग्रॅम) या योग्य एककात टाका.": [
+    "In daily entry, record feed fed to birds using the right unit: kg or g.",
+    "दैनिक प्रविष्टि में पक्षियों को दिया चारा सही इकाई (kg या g) में भरें।",
+  ],
+  "गोदामातील खाद्य ५० किलोपेक्षा कमी झाल्यास मुख्य पानावर दिसणाऱ्या लाल सूचनेवर लक्ष ठेवा.": [
+    "Watch the red alert on Home whenever warehouse feed drops below 50 kg.",
+    "गोदाम का चारा 50 किलो से कम होने पर मुख्य पृष्ठ की लाल चेतावनी देखें।",
+  ],
+
+  "मुख्य पान → खर्च (📋) · मुख्य मेनू → खरेदी / पुरवठादार देणी": [
+    "Home → Expense (📋) · Main Menu → Purchases / Supplier Dues",
+    "मुख्य पृष्ठ → खर्च (📋) · मुख्य मेनू → खरीद / आपूर्तिकर्ता देय",
+  ],
+  "खर्चाची श्रेणी (औषध/लस, मजुरी, वीज, वाहतूक, शेड दुरुस्ती इ.)": [
+    "Expense category (Medicine/Vaccine, Labour, Electricity, Transport, Shed Repair, etc.)",
+    "खर्च श्रेणी (दवा/टीका, मजदूरी, बिजली, परिवहन, शेड मरम्मत आदि)",
+  ],
+  "एकूण बिलाची रक्कम, आत्ता दिलेले पैसे आणि पुरवठादाराचे नाव (उधारी असल्यास)": [
+    "Total bill amount, cash/UPI paid now, and supplier name (if credit remains)",
+    "कुल बिल राशि, अभी दिया गया भुगतान और आपूर्तिकर्ता नाम (बाकी होने पर)",
+  ],
+  "डॅशबोर्डवरील ‘खर्च’ कार्डवर क्लिक करून खर्चाची योग्य श्रेणी निवडा.": [
+    "Tap the 'Expense' card on the dashboard and select the expense category.",
+    "डैशबोर्ड पर 'खर्च' कार्ड क्लिक करके सही श्रेणी चुनें।",
+  ],
+  "तारीख, वर्णन आणि एकूण बिलाची रक्कम भरा.": [
+    "Fill date, short note, and total bill amount.",
+    "तारीख, विवरण और कुल बिल राशि भरें।",
+  ],
+  "पूर्ण पैसे रोख/UPI ने दिले की अर्धे बाकी ठेवले ते ‘दिलेली रक्कम’ मध्ये लिहा; बाकी असल्यास पुरवठादाराचे नाव जोडा.":
+    [
+      "Enter amount paid now under 'Amount Paid'; if any balance is due, select the supplier.",
+      "अभी दिए गए पैसे 'भुगतान राशि' में लिखें; बाकी होने पर आपूर्तिकर्ता चुनें।",
+    ],
+  "Save करा — उरलेले देणे ‘पुरवठादार / देणी’ पानावर आपोआप दिसेल.": [
+    "Save—remaining payable automatically shows up on 'Supplier Dues'.",
+    "Save करें — शेष देय अपने आप 'आपूर्तिकर्ता देय' पृष्ठ पर दिखेगा।",
+  ],
+
+  "मुख्य पान → विक्री (💰) · मुख्य मेनू → ग्राहक / उधारी": [
+    "Home → Sale (💰) · Main Menu → Customer Credit",
+    "मुख्य पृष्ठ → बिक्री (💰) · मुख्य मेनू → ग्राहक / उधारी",
+  ],
+  "विकलेली वस्तू (अंडी / पक्षी / कोंबडी खत), प्रमाण आणि प्रति नग किंवा किलो दर": [
+    "Item sold (Eggs / Birds / Manure), quantity, and rate per piece or kg",
+    "बेची गई वस्तु (अंडे / पक्षी / खाद), मात्रा और प्रति नग या किलो दर",
+  ],
+  "ग्राहकाचे नाव, फोन नंबर आणि आत्ता मिळालेली रक्कम (रोख / UPI / उधारी)": [
+    "Customer name, phone number, and amount received now (Cash / UPI / Credit)",
+    "ग्राहक का नाम, फ़ोन नंबर और अभी प्राप्त राशि (नकद / UPI / उधारी)",
+  ],
+  "डॅशबोर्डवरील ‘विक्री’ कार्डवर क्लिक करून वस्तू (अंडी / पक्षी / खत), नग किंवा किलो व दर भरा.": [
+    "Tap 'Sale' on Home and fill item (Eggs / Birds / Manure), quantity/kg, and rate.",
+    "डैशबोर्ड पर 'बिक्री' कार्ड दबाकर वस्तु (अंडे / पक्षी / खाद), मात्रा व दर भरें।",
+  ],
+  "ग्राहकाचे नाव निवडा किंवा नवीन ग्राहक जोडा म्हणजे उधारीचा हिशोब नीट राहील.": [
+    "Pick an existing customer or add a new one so credit balances stay organized.",
+    "ग्राहक का नाम चुनें या नया ग्राहक जोड़ें ताकि उधारी हिसाब साफ रहे।",
+  ],
+  "‘मिळालेली रक्कम’ मध्ये आत्ता आलेले पैसे भरा — उरलेली रक्कम आपोआप उधारीत मोजली जाते.": [
+    "Enter payment received now in 'Amount Paid'—the balance automatically logs as credit.",
+    "'प्राप्त राशि' में अभी मिले पैसे भरें — शेष अपने आप उधारी में जुड़ जाता है।",
+  ],
+  "ग्राहकाने नंतर पैसे दिल्यावर ‘ग्राहक / उधारी’ मध्ये जमा करा किंवा थेट WhatsApp वर आठवण पाठवा.": [
+    "When paid later, record a receipt in 'Customer Credit' or send a WhatsApp reminder directly.",
+    "बाद में पैसे मिलने पर 'ग्राहक उधारी' में जमा दर्ज करें या सीधे WhatsApp याद भेजें।",
+  ],
+
+  "मुख्य पान → आजची कामे व स्मरणपत्रे · मुख्य मेनू → स्मरणपत्रे": [
+    "Home → Today's Tasks & Reminders · Main Menu → Reminders",
+    "मुख्य पृष्ठ → आज के कार्य व रिमाइंडर · मुख्य मेनू → रिमाइंडर",
+  ],
+  "संबंधित बॅचचे नाव आणि पशुवैद्यांनी सांगितलेली लस किंवा टॉनिकची तारीख": [
+    "Target batch name and the vaccine or tonic date advised by your vet",
+    "संबंधित बैच का नाम और पशुचिकित्सक द्वारा बताई टीका/टॉनिक तारीख",
+  ],
+  "लसीकरणासाठी लागलेल्या औषधाचा किंवा डॉक्टर फीचा खर्च (असल्यास)": [
+    "Medicine or veterinary fee cost for vaccination (if applicable)",
+    "टीकाकरण में लगी दवा या डॉक्टर फ़ीस का खर्च (यदि हो)",
+  ],
+  "मुख्य पानावर जवळ आलेल्या लसींची सूचना पहा किंवा ‘स्मरणपत्रे’ पान उघडा.": [
+    "Check upcoming vaccine alerts on Home or open the 'Reminders' page.",
+    "मुख्य पृष्ठ पर आने वाले टीकों की सूचना देखें या 'रिमाइंडर' पृष्ठ खोलें।",
+  ],
+  "लस दिल्यानंतर संबंधित लसीपुढील ‘पूर्ण’ बटण दाबा जेणेकरून तिची नोंद पूर्ण दिसेल.": [
+    "Tap 'Done' next to a vaccine once given so it marks complete.",
+    "टीका लगाने के बाद उसके सामने 'पूर्ण' बटन दबाएँ।",
+  ],
+  "डॉक्टरांच्या सल्ल्याने लस पुढे घ्यायची असल्यास ‘पुढे ढकला’ दाबून नवीन तारीख निवडा.": [
+    "Use 'Postpone' to pick a new date if your vet advises rescheduling.",
+    "डॉक्टर की सलाह पर तारीख आगे बढ़ाने के लिए 'टालें' से नई तारीख चुनें।",
+  ],
+  "पाणी स्वच्छता, शेड फवारणी किंवा टॉनिक देण्याची आठवण ठेवण्यासाठी ‘काम जोडा’ वापरा.": [
+    "Use 'Add Task' to set reminders for shed sanitization, water cleaning, or tonics.",
+    "पानी सफाई, शेड छिड़काव या टॉनिक की याद रखने के लिए 'कार्य जोड़ें' उपयोग करें।",
+  ],
+
+  "मुख्य पान → हॅचरी टॅब · मुख्य मेनू → फार्म लॅब / हॅचरी": [
+    "Home → Hatchery Tab · Main Menu → Farm Lab / Hatchery",
+    "मुख्य पृष्ठ → हैचरी टैब · मुख्य मेनू → फार्म लैब / हैचरी",
+  ],
+  "इनक्युबेटरमध्ये ठेवलेल्या अंड्यांची संख्या व सेट केल्याची तारीख": [
+    "Number of eggs placed in incubator and the set date",
+    "इनक्यूबेटर में रखे गए अंडों की संख्या और सेट करने की तारीख",
+  ],
+  "२१ दिवसांनी बाहेर आलेल्या जिवंत पिल्लांची संख्या (Hatch Complete साठी)": [
+    "Live chicks hatched after 21 days (for completing the hatch)",
+    "21 दिन बाद निकले जीवित चूज़ों की संख्या (Hatch Complete के लिए)",
+  ],
+  "डॅशबोर्डवर ‘हॅचरी’ टॅब निवडा किंवा ‘फार्म लॅब’ उघडून ‘अंडी सेट करा’ दाबा.": [
+    "Select the 'Hatchery' tab on Home or open 'Farm Lab' and tap 'Set Eggs'.",
+    "डैशबोर्ड पर 'हैचरी' टैब चुनें या 'फार्म लैब' में 'अंडे सेट करें' दबाएँ।",
+  ],
+  "सेट केलेल्या अंड्यांची संख्या व तारीख टाकून Save करा — ती अंडी साठ्यातून आपोआप वजा होतात.": [
+    "Enter egg count and date and Save—those eggs automatically deduct from egg stock.",
+    "अंडों की संख्या व तारीख भरकर Save करें — वे स्टॉक से अपने आप घट जाते हैं।",
+  ],
+  "१८–२१ दिवसांदरम्यान पिल्ले निघाल्यावर ‘Hatch Complete’ बटणावर क्लिक करा.": [
+    "Once chicks hatch around day 18–21, click the 'Hatch Complete' button.",
+    "18–21 दिन में चूज़े निकलने पर 'Hatch Complete' बटन दबाएँ।",
+  ],
+  "जिवंत पिल्लांची संख्या टाकून त्यांना थेट नवीन बॅचमध्ये जोडा व उबवणूक दर (%) पहा.": [
+    "Enter live chick count to add them directly into a new batch and inspect hatch rate (%).",
+    "जीवित चूज़ों की संख्या डालकर उन्हें नए बैच में जोड़ें और हैच प्रतिशत (%) देखें।",
+  ],
+
+  "मुख्य मेनू → आढावा (/reports) · मासिक अहवाल (/monthly)": [
+    "Main Menu → Overview (/reports) · Monthly Report (/monthly)",
+    "मुख्य मेनू → सारांश (/reports) · मासिक रिपोर्ट (/monthly)",
+  ],
+  "ज्या कालावधीचा (७ दिवस, ३० दिवस किंवा संपूर्ण महिना) हिशोब पहायचा आहे ती तारीख": [
+    "Date range or month you want to review (7 days, 30 days, or full month)",
+    "जिस अवधि (7 दिन, 30 दिन या पूरा महीना) का हिसाब देखना है वह तारीख",
+  ],
+  "अहवाल शेअर करण्यासाठी Excel (CSV) किंवा PDF फाईल फॉरमॅटची निवड": [
+    "Choice of Excel (CSV) or PDF format for sharing or printing",
+    "शेयर करने या प्रिंट के लिए Excel (CSV) या PDF फ़ाइल का चुनाव",
+  ],
+  "‘आढावा’ पानावर जाऊन ७ किंवा ३० दिवसांची अंडी उत्पादन क्षमता व पक्ष्यांचा FCR पहा.": [
+    "Open 'Overview' to inspect 7-day or 30-day egg production trends and FCR.",
+    "'सारांश' पृष्ठ पर 7 या 30 दिनों का अंडा उत्पादन और FCR देखें।",
+  ],
+  "‘मासिक अहवाल’ मधून महिन्यानुसार एकूण विक्री, एकूण खर्च आणि निव्वळ नफा तपासा.": [
+    "Check month-by-month total sales, expenses, and net profit in 'Monthly Report'.",
+    "'मासिक रिपोर्ट' में महीनेवार कुल बिक्री, खर्च और शुद्ध लाभ जांचें।",
+  ],
+  "रोख शिल्लक विरुद्ध बँक/UPI शिल्लक आणि उधारीची थकबाकी वेगळी पहा.": [
+    "Review Cash balance vs Bank/UPI balance and pending customer/supplier credit separately.",
+    "नकद शेष बनाम बैंक/UPI शेष और उधारी बकाया अलग-अलग देखें।",
+  ],
+  "कर्ज, भागीदार किंवा वार्षिक हिशोबासाठी वरच्या Export पट्टीवरून Excel किंवा PDF डाउनलोड करा.":
+    [
+      "Download Excel or PDF from the top export bar for bank loans, partners, or annual accounts.",
+      "लोन, साझेदार या सालाना हिसाब के लिए ऊपर Export बार से Excel या PDF डाउनलोड करें।",
+    ],
+
+  "मुख्य मेनू → हिशोब (/accounts) किंवा बॅचेस → पेन्सिल चिन्ह": [
+    "Main Menu → Accounts (/accounts) or Batches → Pencil Icon",
+    "मुख्य मेनू → हिसाब (/accounts) या बैच → पेंसिल आइकन",
+  ],
+  "ज्या तारखेची किंवा नोंदीची चूक झाली ती तारीख आणि अचूक सुधारित आकडा": [
+    "Date of the incorrect entry and the corrected quantity or amount",
+    "गलत प्रविष्टि की तारीख और सही सुधारित संख्या/राशि",
+  ],
+  "नोंद सुधारायची (Edit) की कायमची काढायची (Delete) याची खात्री": [
+    "Confirmation on whether to Edit the entry or permanently Delete it",
+    "प्रविष्टि सुधारनी (Edit) है या हमेशा के लिए हटानी (Delete) है इसका निश्चय",
+  ],
+  "‘हिशोब’ किंवा संबंधित यादीत जाऊन चुकीच्या नोंदीपुढील ‘दुरुस्त करा’ (पेन्सिल) दाबा.": [
+    "Open 'Accounts' or the relevant list and tap 'Edit' (pencil) beside the record.",
+    "'हिसाब' या संबंधित सूची में जाकर गलत प्रविष्टि के आगे 'सुधारें' (पेंसिल) दबाएँ।",
+  ],
+  "फॉर्म उघडल्यावर योग्य आकडा, तारीख किंवा दर सुधारून पुन्हा Save करा.": [
+    "Update the quantity, date, or rate in the form and Save again.",
+    "फ़ॉर्म में सही संख्या, तारीख या दर सुधारकर फिर Save करें।",
+  ],
+  "चुकून झालेली दुहेरी नोंद काढण्यासाठी ‘हटवा’ बटण दाबून पुष्टी करा.": [
+    "To remove an accidental duplicate entry, tap 'Delete' and confirm.",
+    "गलती से हुई दोहरी प्रविष्टि निकालने के लिए 'हटाएँ' दबाकर पुष्टि करें।",
+  ],
+  "मुख्य डॅशबोर्डवर जाऊन अद्ययावत साठा व नफा लगेच तपासा.": [
+    "Return to Home to verify updated stock and profit totals immediately.",
+    "मुख्य डैशबोर्ड पर जाकर अपडेटेड स्टॉक व लाभ तुरंत जांचें।",
+  ],
+
+  "मुख्य मेनू → फार्म सेटिंग्ज (/more) · खाते व बॅकअप विभाग": [
+    "Main Menu → Farm Settings (/more) · Account & Backup Section",
+    "मुख्य मेनू → फार्म सेटिंग्स (/more) · खाता व बैकअप विभाग",
+  ],
+  "तुमचा Google लॉगिन आयडी (क्लाउड ऑटो-सिंकसाठी)": [
+    "Your Google sign-in ID (for automatic cloud sync)",
+    "आपकी Google लॉगिन आईडी (क्लाउड ऑटो-सिंक के लिए)",
+  ],
+  "जुन्या फोनमधून घेतलेली JSON बॅकअप फाईल (रिस्टोअर करायचे असल्यास)": [
+    "JSON backup file saved from your old phone (if restoring manually)",
+    "पुराने फ़ोन से ली गई JSON बैकअप फ़ाइल (मैन्युअल रिस्टोर के लिए)",
+  ],
+  "‘फार्म सेटिंग्ज / अधिक’ पानावर जाऊन तुमच्या Google खात्याची साइन-इन स्थिती व शेवटची सिंक वेळ पहा.":
+    [
+      "Open 'Farm Settings / More' to verify your Google sign-in status and last cloud sync time.",
+      "'फार्म सेटिंग्स / अधिक' पृष्ठ पर Google साइन-इन स्थिति और अंतिम सिंक समय देखें।",
+    ],
+  "दर महिन्याच्या अखेरीस ‘बॅकअप डाउनलोड करा’ दाबून JSON फाईल फोन किंवा Google Drive मध्ये सेव्ह ठेवा.":
+    [
+      "Tap 'Download Backup' at month-end and keep the JSON file safe on your phone or Google Drive.",
+      "हर महीने के अंत में 'बैकअप डाउनलोड करें' दबाकर JSON फ़ाइल फ़ोन या Google Drive में रखें।",
+    ],
+  "नवीन फोन घेतल्यास app.gavranfarm.in वर त्याच Google खात्याने लॉगिन करा — डेटा आपोआप येईल.":
+    [
+      "On a new phone, sign in at app.gavranfarm.in with the same Google account—your data syncs automatically.",
+      "नए फ़ोन पर app.gavranfarm.in में उसी Google खाते से लॉगिन करें — डेटा अपने आप आ जाएगा।",
+    ],
+  "लॉगिन नसल्यास ‘रिस्टोअर’ बटणावरून जुनी JSON फाईल निवडून डेटा परत आणा.": [
+    "If offline or without cloud login, tap 'Restore' and pick your saved JSON file.",
+    "लॉगिन न होने पर 'रिस्टोर' से अपनी पुरानी JSON फ़ाइल चुनकर डेटा वापस लाएँ।",
+  ],
+
+  "मुख्य मेनू → बिलिंग (POS) · सराव डेमो (/demo)": [
+    "Main Menu → Billing (POS) · Practice Demo (/demo)",
+    "मुख्य मेनू → बिलिंग (POS) · अभ्यास डेमो (/demo)",
+  ],
+  "ग्राहकाने घेतलेल्या अंड्यांचे ट्रे (३० नग) / किलो वजन आणि दर": [
+    "Egg trays (30 pcs) / weight in kg bought by the customer and unit rate",
+    "ग्राहक द्वारा लिए अंडे ट्रे (30 नग) / किलो वजन और दर",
+  ],
+  "नवीन व्यक्तीला शिकवायचे असल्यास Demo Mode चालू करण्याची तयारी": [
+    "Readiness to turn on Demo Mode when training new staff",
+    "नए कर्मचारी को सिखाने के लिए Demo Mode चालू करने की तैयारी",
+  ],
+  "‘बिलिंग (POS)’ पानावर जाऊन अंडी ट्रे, सुटी अंडी किंवा पक्षी निवडून झटपट पावती बनवा व WhatsApp वर पाठवा.":
+    [
+      "Open 'Billing (POS)' to pick egg trays, loose eggs, or birds, build a receipt, and share on WhatsApp.",
+      "'बिलिंग (POS)' में अंडे ट्रे, खुले अंडे या पक्षी चुनकर तुरंत रसीद बनाएँ और WhatsApp पर भेजें।",
+    ],
+  "शेडमध्ये इंटरनेट नसतानाही नेहमीप्रमाणे नोंदी Save करा — ऑफलाईन रांगेत त्या सुरक्षित राहतात.":
+    [
+      "Even without signal in the shed, Save entries as usual—they stay safely queued offline.",
+      "शेड में इंटरनेट न होने पर भी सामान्य रूप से Save करें — वे ऑफ़लाइन सुरक्षित रहती हैं।",
+    ],
+  "फोनला रेंज मिळताच ॲप आपोआप सर्व नोंदी क्लाउडमध्ये पाठवते.": [
+    "As soon as signal returns, the app automatically syncs every entry to the cloud.",
+    "नेटवर्क मिलते ही ऐप अपने आप सभी प्रविष्टियाँ क्लाउड में भेज देता है।",
+  ],
+  "नवीन शिकणाऱ्यांसाठी ‘सराव डेमो’ वापरून खऱ्या फार्मचा डेटा न बदलता सराव करा.": [
+    "Use 'Practice Demo' so beginners can learn freely without altering real farm records.",
+    "नए सीखने वालों के लिए 'अभ्यास डेमो' उपयोग करें ताकि असली डेटा सुरक्षित रहे।",
+  ],
 };

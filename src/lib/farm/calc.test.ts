@@ -747,4 +747,42 @@ describe("purchases summary and history", () => {
     expect(pending).toHaveLength(1);
     expect(pending[0]).toMatchObject({ id: "c1", name: "रामू", pendingDue: 350 });
   });
+
+  it("computes 4-step setupChecklist progress accurately", async () => {
+    const { setupChecklist } = await import("./calc");
+    const empty = emptyFarmData();
+    const initial = setupChecklist(empty, "2026-11-21");
+    expect(initial.doneCount).toBe(0);
+    expect(initial.totalCount).toBe(4);
+    expect(initial.allDone).toBe(false);
+    expect(initial.items.map((x) => x.done)).toEqual([false, false, false, false]);
+
+    const partial = sample();
+    partial.settings.farmName = "सह्याद्री गावरान फार्म";
+    const mid = setupChecklist(partial, "2026-11-21");
+    expect(mid.doneCount).toBe(4);
+    expect(mid.allDone).toBe(true);
+
+    // Without today's daily entry or expenses, only farm_info and first_sale are done
+    const partial2 = emptyFarmData();
+    partial2.settings.farmType = "अंडी उत्पादन";
+    partial2.sales.push({
+      id: "s1",
+      date: "2026-11-21",
+      customerId: "",
+      item: "eggs",
+      batchId: "",
+      qty: 30,
+      rate: 7,
+      total: 210,
+      paid: 210,
+      note: "",
+    });
+    const res2 = setupChecklist(partial2, "2026-11-21");
+    expect(res2.doneCount).toBe(2);
+    expect(res2.items.find((i) => i.id === "farm_info")?.done).toBe(true);
+    expect(res2.items.find((i) => i.id === "daily_entry")?.done).toBe(false);
+    expect(res2.items.find((i) => i.id === "first_sale")?.done).toBe(true);
+    expect(res2.items.find((i) => i.id === "first_expense")?.done).toBe(false);
+  });
 });

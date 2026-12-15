@@ -111,18 +111,16 @@ export function SiteFooter() {
   );
 }
 
-export function WhatsAppButton() {
+export function FloatingHelpActions() {
   return (
-    <a
-      href="https://wa.me/919185266472?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%A6%E0%A4%A4%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="WhatsApp मदत +91 9185266472"
-      className="fixed bottom-24 right-4 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-pine-foreground shadow-float lg:bottom-6 lg:right-6"
-    >
-      <svg viewBox="0 0 24 24" className="size-7 fill-current" aria-hidden="true">
-        <path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
-      </svg>
-    </a>
+    <div className="fixed bottom-20 right-3 z-30 flex items-center sm:right-4 lg:bottom-6 lg:right-6">
+      <Link
+        to="/guide"
+        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-pine/25 bg-card/95 px-3.5 py-2 text-xs font-extrabold text-primary shadow-float backdrop-blur-sm transition-transform hover:border-pine hover:bg-tint-amber/40 active:scale-95 sm:px-4 sm:text-sm"
+      >
+        <span aria-hidden="true">📘</span>
+        <span>वापरण्याची मदत</span>
+      </Link>
+    </div>
   );
 }

@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  AlertTriangle,
   ArrowUpRight,
   Building2,
   CalendarClock,
@@ -9,21 +8,16 @@ import {
   Clock,
   Egg,
   FlaskConical,
-  HandCoins,
   HelpCircle,
   Layers,
   Lock,
   Package,
   Pencil,
   Plus,
-  Receipt,
   ShieldAlert,
-  ShoppingCart,
   Sparkles,
-  Syringe,
   Trash2,
   TrendingUp,
-  Wallet,
   Wheat,
 } from "lucide-react";
 import { useState } from "react";
@@ -276,8 +270,11 @@ function Home() {
                         ? "7 दिवसांची अंडी"
                         : "महिन्याची अंडी"}
                   </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
-                    <Egg className="size-4.5" aria-hidden="true" />
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-lg"
+                  >
+                    🥚
                   </span>
                 </div>
                 <div className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none text-amber-300 tabular-nums sm:mt-2 sm:text-[1.75rem]">
@@ -290,8 +287,11 @@ function Home() {
                   <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
                     उत्पादन दर
                   </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
-                    <TrendingUp className="size-4.5" aria-hidden="true" />
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-400/20 text-lg"
+                  >
+                    💰
                   </span>
                 </div>
                 <div className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none text-white tabular-nums sm:mt-2 sm:text-[1.75rem]">
@@ -307,8 +307,11 @@ function Home() {
                   <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
                     अंडी शिल्लक
                   </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400">
-                    <Package className="size-4.5" aria-hidden="true" />
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-lg"
+                  >
+                    📋
                   </span>
                 </div>
                 <div className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none text-white tabular-nums sm:mt-2 sm:text-[1.75rem]">
@@ -321,8 +324,11 @@ function Home() {
                   <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
                     खाद्य शिल्लक
                   </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-yellow-500/20 text-yellow-400">
-                    <Wheat className="size-4.5" aria-hidden="true" />
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-400/20 text-lg"
+                  >
+                    🌿
                   </span>
                 </div>
                 <div className="mt-1.5 break-words font-display text-xl font-extrabold leading-tight text-yellow-300 tabular-nums sm:mt-2 sm:text-2xl">
@@ -339,8 +345,11 @@ function Home() {
                         ? "7 दिवसांची मरतूक"
                         : "महिन्याची मरतूक"}
                   </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400">
-                    <ShieldAlert className="size-4.5" aria-hidden="true" />
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-400/20 text-lg"
+                  >
+                    💉
                   </span>
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-2 sm:mt-2 lg:block">
@@ -512,7 +521,9 @@ function Home() {
           {lowFeed ? (
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-tint-rose-ink">
               <div className="flex min-w-0 items-center gap-2 font-semibold">
-                <AlertTriangle className="size-4 shrink-0" />
+                <span aria-hidden="true" className="text-base">
+                  🌿
+                </span>
                 <span className="min-w-0 break-words">
                   खाद्य फक्त {fmtKg(feed, lang)} शिल्लक आहे — लवकर खरेदी करा.
                 </span>
@@ -532,7 +543,9 @@ function Home() {
           {nextVaccineAlert ? (
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-alert-ink">
               <div className="flex min-w-0 items-center gap-2 font-semibold">
-                <Syringe className="size-4 shrink-0" />
+                <span aria-hidden="true" className="text-base">
+                  💉
+                </span>
                 <span className="min-w-0 break-words">
                   लसीकरण स्मरणपत्र: {nextVaccineAlert.title}
                   {nextVaccineAlert.kind === "vaccine" && batchName(nextVaccineAlert.batchId)
@@ -562,6 +575,7 @@ function Home() {
               className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
             >
               {locked ? <Lock className="size-3 text-gold-deep" /> : null}
+              <span aria-hidden="true">📋</span>
               <span>सर्व नोंदी</span>
               <ChevronRight className="size-3.5" />
             </button>
@@ -571,7 +585,7 @@ function Home() {
           <button
             type="button"
             onClick={() => (locked ? openProLock("रोजची नोंद") : open("daily"))}
-            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-amber-200/70 bg-gradient-to-b from-white to-amber-50/50 p-2.5 text-center shadow-xs transition-all hover:border-amber-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
+            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-amber-200/80 bg-gradient-to-b from-white to-amber-50/60 p-2.5 text-center shadow-xs transition-all hover:border-amber-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
           >
             {locked ? (
               <Lock
@@ -579,8 +593,11 @@ function Home() {
                 aria-label="PRO लॉक"
               />
             ) : null}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 sm:h-11 sm:w-11">
-              <Egg className="size-4.5 sm:size-5" />
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-xl sm:h-11 sm:w-11 sm:text-2xl"
+            >
+              🥚
             </span>
             <div className="min-w-0">
               <div className="break-words text-xs font-extrabold leading-tight text-foreground sm:text-sm">
@@ -595,7 +612,7 @@ function Home() {
           <button
             type="button"
             onClick={() => (locked ? openProLock("अंडी / खाद्य") : open("eggsFeed"))}
-            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-emerald-200/70 bg-gradient-to-b from-white to-emerald-50/50 p-2.5 text-center shadow-xs transition-all hover:border-emerald-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
+            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-emerald-200/80 bg-gradient-to-b from-white to-emerald-50/60 p-2.5 text-center shadow-xs transition-all hover:border-emerald-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
           >
             {locked ? (
               <Lock
@@ -603,8 +620,11 @@ function Home() {
                 aria-label="PRO लॉक"
               />
             ) : null}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 sm:h-11 sm:w-11">
-              <Wheat className="size-4.5 sm:size-5" />
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-xl sm:h-11 sm:w-11 sm:text-2xl"
+            >
+              🌿
             </span>
             <div className="min-w-0">
               <div className="break-words text-xs font-extrabold leading-tight text-foreground sm:text-sm">
@@ -619,7 +639,7 @@ function Home() {
           <button
             type="button"
             onClick={() => (locked ? openProLock("विक्री") : open("sale"))}
-            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-blue-200/70 bg-gradient-to-b from-white to-blue-50/50 p-2.5 text-center shadow-xs transition-all hover:border-blue-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
+            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-blue-200/80 bg-gradient-to-b from-white to-blue-50/60 p-2.5 text-center shadow-xs transition-all hover:border-blue-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
           >
             {locked ? (
               <Lock
@@ -627,8 +647,11 @@ function Home() {
                 aria-label="PRO लॉक"
               />
             ) : null}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 sm:h-11 sm:w-11">
-              <ShoppingCart className="size-4.5 sm:size-5" />
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-xl sm:h-11 sm:w-11 sm:text-2xl"
+            >
+              💰
             </span>
             <div className="min-w-0">
               <div className="break-words text-xs font-extrabold leading-tight text-foreground sm:text-sm">
@@ -643,7 +666,7 @@ function Home() {
           <button
             type="button"
             onClick={() => (locked ? openProLock("खर्च") : open("expense"))}
-            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-rose-200/70 bg-gradient-to-b from-white to-rose-50/50 p-2.5 text-center shadow-xs transition-all hover:border-rose-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
+            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-rose-200/80 bg-gradient-to-b from-white to-rose-50/60 p-2.5 text-center shadow-xs transition-all hover:border-rose-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
           >
             {locked ? (
               <Lock
@@ -651,8 +674,11 @@ function Home() {
                 aria-label="PRO लॉक"
               />
             ) : null}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700 sm:h-11 sm:w-11">
-              <Receipt className="size-4.5 sm:size-5" />
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-xl sm:h-11 sm:w-11 sm:text-2xl"
+            >
+              📋
             </span>
             <div className="min-w-0">
               <div className="break-words text-xs font-extrabold leading-tight text-foreground sm:text-sm">
@@ -900,7 +926,7 @@ function Home() {
           title="आर्थिक झलक"
           right={
             <span className="inline-flex items-center gap-1 font-display text-xs font-bold text-primary tabular-nums sm:text-sm">
-              <TrendingUp className="size-4" />
+              <span aria-hidden="true">💰</span>
               नफा: {fmtRupee(stats.profit)}
             </span>
           }
@@ -921,8 +947,11 @@ function Home() {
                 <span>विक्री · {spanLabel}</span>
                 {locked ? <Lock className="size-3 shrink-0 text-gold-deep" /> : null}
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                <ShoppingCart className="size-4" />
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-lg"
+              >
+                💰
               </span>
             </div>
             <div className="mt-1.5 font-display text-xl font-extrabold text-primary tabular-nums sm:mt-2 sm:text-2xl">
@@ -938,8 +967,11 @@ function Home() {
               <span className="min-w-0 break-words text-xs font-bold text-muted-foreground">
                 विकलेली अंडी · {spanLabel}
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-                <Egg className="size-4" />
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-lg"
+              >
+                🥚
               </span>
             </div>
             <div className="mt-1.5 font-display text-xl font-extrabold text-foreground tabular-nums sm:mt-2 sm:text-2xl">
@@ -962,8 +994,11 @@ function Home() {
                 <span>ग्राहकांकडून येणे</span>
                 {locked ? <Lock className="size-3 shrink-0 text-gold-deep" /> : null}
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
-                <HandCoins className="size-4" />
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-lg"
+              >
+                📋
               </span>
             </div>
             <div className="mt-1.5 font-display text-xl font-extrabold text-foreground tabular-nums sm:mt-2 sm:text-2xl">
@@ -986,8 +1021,11 @@ function Home() {
                 <span>खर्च · {spanLabel}</span>
                 {locked ? <Lock className="size-3 shrink-0 text-gold-deep" /> : null}
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700">
-                <Wallet className="size-4" />
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-lg"
+              >
+                📋
               </span>
             </div>
             <div className="mt-1.5 font-display text-xl font-extrabold text-destructive tabular-nums sm:mt-2 sm:text-2xl">
@@ -1010,8 +1048,11 @@ function Home() {
                 <span>पुरवठादार देणे</span>
                 {locked ? <Lock className="size-3 shrink-0 text-gold-deep" /> : null}
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
-                <Receipt className="size-4" />
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-lg"
+              >
+                💰
               </span>
             </div>
             <div className="mt-1.5 font-display text-xl font-extrabold text-foreground tabular-nums sm:mt-2 sm:text-2xl">

@@ -11,8 +11,10 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
+import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { ONBOARDING_LOCAL_KEY, SPLASH_SESSION_KEY } from "./startup-experience";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -83,6 +85,7 @@ function markFarmTypePrompted() {
 
 export function FarmTypeDialog() {
   const d = useFarm();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { farmTypeOpen, openFarmType, closeFarmType } = useForms();
   const currentType = normalizeFarmType(d.settings.farmType);
   const [selected, setSelected] = useState<CanonicalFarmType>(currentType);
@@ -97,14 +100,36 @@ export function FarmTypeDialog() {
       markFarmTypePrompted();
       return;
     }
-    try {
-      if (window.localStorage.getItem(FARM_TYPE_PROMPTED_KEY) !== "1") {
-        openFarmType();
+    const isExcluded =
+      pathname === "/guide" ||
+      pathname === "/auth" ||
+      pathname === "/site" ||
+      pathname === "/about" ||
+      pathname === "/privacy" ||
+      pathname === "/terms";
+    if (isExcluded) return;
+
+    const tryPrompt = () => {
+      try {
+        const splashSeen = window.sessionStorage.getItem(SPLASH_SESSION_KEY) === "1";
+        const onboardingSeen = window.localStorage.getItem(ONBOARDING_LOCAL_KEY) === "1";
+        const farmTypePrompted = window.localStorage.getItem(FARM_TYPE_PROMPTED_KEY) === "1";
+        if (splashSeen && onboardingSeen && !farmTypePrompted) {
+          openFarmType();
+        }
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
-    }
-  }, [d.settings.farmType, openFarmType]);
+    };
+
+    tryPrompt();
+    window.addEventListener("gavranfarm:onboarding-closed", tryPrompt);
+    window.addEventListener("gavranfarm:splash-done", tryPrompt);
+    return () => {
+      window.removeEventListener("gavranfarm:onboarding-closed", tryPrompt);
+      window.removeEventListener("gavranfarm:splash-done", tryPrompt);
+    };
+  }, [d.settings.farmType, openFarmType, pathname]);
 
   const dismiss = () => {
     markFarmTypePrompted();

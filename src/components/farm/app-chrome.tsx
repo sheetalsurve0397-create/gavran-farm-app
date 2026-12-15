@@ -70,7 +70,7 @@ function LangPicker() {
       data-no-translate
       role="group"
       aria-label="भाषा / Language"
-      className="inline-flex shrink-0 items-center rounded-lg border border-gold/45 bg-primary-deep p-0.5"
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-gold/40 bg-primary-deep p-0.5"
     >
       {LANGS.map((l) => (
         <button
@@ -79,7 +79,7 @@ function LangPicker() {
           aria-pressed={lang === l.id}
           onClick={() => setLang(l.id)}
           className={cn(
-            "min-h-[26px] whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-bold transition-colors sm:min-h-[28px] sm:px-2.5 sm:py-1 sm:text-xs",
+            "inline-flex h-5 items-center justify-center whitespace-nowrap rounded-full px-1.5 text-[10.5px] font-bold leading-none transition-colors sm:h-6 sm:px-2 sm:text-[11px]",
             lang === l.id
               ? "bg-gold text-gold-foreground"
               : "text-pine-foreground/85 hover:text-pine-foreground",
@@ -159,6 +159,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: "सेटअप",
     items: [
       { to: "/more", label: "फार्म सेटिंग्ज", icon: Settings },
+      { to: "/guide", label: "संपूर्ण मार्गदर्शिका", icon: BookOpen, exact: true },
       { to: "/plans", label: "माझे खाते व प्लॅन", icon: Crown },
       { href: "https://gavranfarm.in", label: "GavRan वेबसाइट", icon: ShoppingBag },
       { to: "/about", label: "आमच्याबद्दल", icon: BookOpen, exact: true },
@@ -186,6 +187,7 @@ const SEARCH_PAGES: readonly SearchPageEntry[] = [
   { to: "/suppliers", label: "पुरवठादार / देणी", proLock: true },
   { to: "/monthly", label: "मासिक अहवाल", proLock: true },
   { to: "/more", label: "फार्म सेटिंग्ज", proLock: false },
+  { to: "/guide", label: "संपूर्ण मार्गदर्शिका", proLock: false },
   { to: "/plans", label: "माझे खाते व प्लॅन", proLock: false },
   { to: "/demo", label: "सराव डेमो", proLock: false },
   { to: "/digital-delivery", label: "डिजिटल वितरण", proLock: false },

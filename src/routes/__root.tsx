@@ -26,7 +26,8 @@ import { AdminPanelDialog } from "@/components/farm/admin-panel";
 import { FormsProvider } from "@/components/farm/forms-context";
 import { FarmDialogs } from "@/components/farm/forms";
 import { OfflineIndicator, PWAInstallBanner } from "@/components/farm/pwa-install";
-import { SiteFooter, WhatsAppButton } from "@/components/site/site-footer";
+import { StartupExperience } from "@/components/farm/startup-experience";
+import { FloatingHelpActions, SiteFooter } from "@/components/site/site-footer";
 import { MarketingLayout } from "@/components/site/marketing-layout";
 import { supabase } from "@/integrations/supabase/client";
 import { startDomTranslation, useLang } from "@/lib/i18n";
@@ -216,18 +217,19 @@ function RootComponent() {
             <DemoModeBanner />
             <div className="mx-auto flex w-full max-w-7xl items-stretch overflow-x-clip">
               <DesktopSidebar />
-              <div className="flex min-w-0 max-w-full flex-1 flex-col overflow-x-hidden">
-                <main className="@container mx-auto w-full min-w-0 max-w-7xl flex-1 overflow-x-hidden px-3 pb-28 pt-3 sm:px-5 lg:px-8 lg:py-6 lg:pb-10">
+              <div className="flex min-w-0 max-w-full flex-1 flex-col overflow-x-clip">
+                <main className="@container mx-auto w-full min-w-0 max-w-7xl flex-1 overflow-x-clip px-3 pb-28 pt-3 sm:px-5 lg:px-8 lg:py-6 lg:pb-10">
                   {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
                   <Outlet />
                 </main>
                 <SiteFooter />
               </div>
             </div>
-            <WhatsAppButton />
+            <FloatingHelpActions />
             <BottomNav />
           </div>
         )}
+        <StartupExperience />
         <FarmDialogs />
         <AdminPanelDialog />
         <OfflineIndicator />

@@ -34,6 +34,7 @@ describe("App routing", () => {
       "/suppliers",
       "/monthly",
       "/more",
+      "/guide",
       "/plans",
       "/demo",
       "/digital-delivery",

@@ -1,6 +1,7 @@
 import { addDays, daysBetween, monthKey } from "./dates";
 import { fmtKg, fmtNum, fmtRupee } from "./format";
 import {
+  DEFAULT_SETTINGS,
   SALE_ITEM_LABELS,
   SALE_ITEM_UNITS,
   type FarmData,
@@ -1019,4 +1020,38 @@ export function customerPendingUdhaariRows(d: FarmData): CustomerPendingUdhaariR
     }))
     .filter((row) => row.pendingDue > 0)
     .sort((a, b) => b.pendingDue - a.pendingDue);
+}
+
+export type SetupChecklistId = "farm_info" | "daily_entry" | "first_sale" | "first_expense";
+
+export type SetupChecklistItem = {
+  id: SetupChecklistId;
+  label: string;
+  done: boolean;
+};
+
+/** 4-step first-day setup checklist progress computed from farm records. */
+export function setupChecklist(d: FarmData, today: string) {
+  const farmName = d.settings.farmName.trim();
+  const farmInfoDone =
+    (farmName.length > 0 && farmName !== DEFAULT_SETTINGS.farmName) ||
+    Boolean(d.settings.ownerName.trim()) ||
+    Boolean(d.settings.farmType);
+  const dailyDone = Boolean(today) && d.daily.some((e) => e.date === today);
+  const saleDone = d.sales.length > 0;
+  const expenseDone = (d.expenses?.length ?? 0) > 0 || d.feedPurchases.length > 0;
+
+  const items: SetupChecklistItem[] = [
+    { id: "farm_info", label: "फार्म माहिती भरा", done: farmInfoDone },
+    { id: "daily_entry", label: "आजची रोजची नोंद करा", done: dailyDone },
+    { id: "first_sale", label: "पहिली विक्री नोंदवा", done: saleDone },
+    { id: "first_expense", label: "पहिला खर्च नोंदवा", done: expenseDone },
+  ];
+  const doneCount = items.filter((item) => item.done).length;
+  return {
+    items,
+    doneCount,
+    totalCount: items.length,
+    allDone: doneCount === items.length,
+  };
 }
