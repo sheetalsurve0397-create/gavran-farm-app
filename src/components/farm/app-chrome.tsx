@@ -8,11 +8,13 @@ import {
   Boxes,
   CalendarClock,
   Check,
+  ChevronDown,
   ClipboardList,
   Clock,
   Crown,
   Eye,
   FileSpreadsheet,
+  Globe,
   HandCoins,
   Home,
   KeyRound,
@@ -36,7 +38,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useForms } from "@/components/farm/forms-context";
 import { useEffectiveAdmin, useIsProLocked } from "@/components/farm/pro-activation";
-import { PWAInstallButton } from "@/components/farm/pwa-install";
+import { PWAInstallButton, PWAInstallMenuItem } from "@/components/farm/pwa-install";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -45,6 +47,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Sheet,
   SheetContent,
@@ -63,32 +71,53 @@ import { LANGS, setLang, useLang } from "@/lib/i18n";
 import { PURCHASES } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
+const LANG_FULL_NAMES: Record<(typeof LANGS)[number]["id"], string> = {
+  mr: "मराठी",
+  hi: "हिंदी",
+  en: "English",
+};
+
 function LangPicker() {
   const lang = useLang();
+  const activeLabel = LANGS.find((l) => l.id === lang)?.label ?? "मरा";
+
   return (
-    <div
-      data-no-translate
-      role="group"
-      aria-label="भाषा / Language"
-      className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-gold/40 bg-primary-deep p-0.5"
-    >
-      {LANGS.map((l) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
         <button
-          key={l.id}
           type="button"
-          aria-pressed={lang === l.id}
-          onClick={() => setLang(l.id)}
-          className={cn(
-            "inline-flex h-5 items-center justify-center whitespace-nowrap rounded-full px-1.5 text-[10.5px] font-bold leading-none transition-colors sm:h-6 sm:px-2 sm:text-[11px]",
-            lang === l.id
-              ? "bg-gold text-gold-foreground"
-              : "text-pine-foreground/85 hover:text-pine-foreground",
-          )}
+          data-no-translate
+          aria-label="भाषा निवडा / Select Language"
+          className="inline-flex h-7 shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full border border-gold/45 bg-primary-deep px-1.5 text-[10.5px] font-bold text-pine-foreground transition-colors hover:border-gold hover:text-gold sm:h-8 sm:gap-1 sm:px-2.5 sm:text-xs"
         >
-          {l.label}
+          <Globe className="size-3 shrink-0 text-gold sm:size-3.5" aria-hidden="true" />
+          <span>{activeLabel}</span>
+          <ChevronDown className="size-2.5 shrink-0 opacity-80 sm:size-3" aria-hidden="true" />
         </button>
-      ))}
-    </div>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="end"
+        data-no-translate
+        className="min-w-[140px] rounded-xl border-card-line bg-card p-1 text-foreground shadow-card"
+      >
+        {LANGS.map((l) => {
+          const active = lang === l.id;
+          return (
+            <DropdownMenuItem
+              key={l.id}
+              onClick={() => setLang(l.id)}
+              className={cn(
+                "flex min-h-[38px] cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-bold",
+                active ? "bg-tint-green text-primary" : "text-foreground",
+              )}
+            >
+              <span>{LANG_FULL_NAMES[l.id]}</span>
+              {active ? <Check className="size-3.5 shrink-0 text-primary" /> : null}
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -271,6 +300,9 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
               </Link>
             );
           })}
+          {group.title === "सेटअप" ? (
+            <PWAInstallMenuItem {...(onNavigate ? { onNavigate } : {})} />
+          ) : null}
         </div>
       ))}
 
@@ -291,7 +323,6 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
       ) : null}
 
       <div className="grid gap-1.5 border-t border-white/10 pt-2">
-        <PWAInstallButton variant="sidebar" />
         <a
           href={WHATSAPP_HELP_URL}
           target="_blank"
@@ -394,19 +425,19 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-primary-deep bg-pine text-pine-foreground shadow-card">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-1.5 px-2.5 py-2 sm:gap-2 sm:px-4 lg:px-6">
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-1 px-1.5 py-2 sm:gap-3 sm:px-4 lg:px-6">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-2.5">
           <button
             type="button"
             aria-label="मेनू उघडा"
             onClick={() => setMobileMenuOpen(true)}
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold lg:hidden"
+            className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold sm:size-10 lg:hidden"
           >
             <Menu className="size-5" />
           </button>
           <Link
             to="/"
-            className="flex min-w-0 items-center gap-1.5 sm:gap-2"
+            className="flex min-w-0 items-center gap-1 sm:gap-2.5"
             aria-label="GavRan Farm · Smart Tracker मुख्य पान"
           >
             <img
@@ -414,18 +445,18 @@ export function AppHeader() {
               alt="GavRan Farm लोगो"
               width={36}
               height={36}
-              className="size-7 shrink-0 rounded-full bg-card sm:size-9"
+              className="size-6 shrink-0 rounded-full bg-card sm:size-9"
             />
             <div className="min-w-0 leading-tight">
               <div
                 data-no-translate
-                className="truncate whitespace-nowrap font-brand text-[13px] font-extrabold sm:text-base md:text-lg"
+                className="whitespace-nowrap font-brand text-[13.5px] font-extrabold sm:text-base md:text-lg"
               >
                 <span>GavRan</span> <span className="text-gold">Farm</span>
               </div>
               <div
                 data-no-translate
-                className="hidden truncate text-[11px] text-pine-foreground/80 lg:block"
+                className="whitespace-nowrap text-[9.5px] font-medium leading-tight text-[#F7E3A8]/95 sm:text-xs"
               >
                 मातीचा सुगंध, तंत्रज्ञानाची साथ
               </div>
@@ -433,8 +464,10 @@ export function AppHeader() {
           </Link>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-          <PWAInstallButton variant="header" />
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
+          <span className="hidden sm:inline-flex">
+            <PWAInstallButton variant="header" />
+          </span>
           <LangPicker />
 
           {admin.isAdmin ? (
@@ -450,7 +483,7 @@ export function AppHeader() {
               }}
               title="ग्राहक लॉक तपासा (Lock Preview) चालू किंवा बंद करा"
               className={cn(
-                "inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 text-[11px] font-extrabold shadow-sm transition-colors sm:h-8 sm:px-2.5 sm:text-xs",
+                "inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 text-[10.5px] font-extrabold shadow-sm transition-colors sm:h-8 sm:px-2.5 sm:text-xs",
                 admin.previewCustomerLock
                   ? "border border-gold bg-tint-amber text-tint-amber-ink"
                   : "bg-gold text-gold-foreground hover:brightness-95",
@@ -469,7 +502,7 @@ export function AppHeader() {
             <button
               type="button"
               onClick={() => openPro({ locked: false })}
-              className="inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-gold px-2 text-[11px] font-extrabold text-gold-foreground shadow-sm transition-transform hover:brightness-95 active:scale-95 sm:h-8 sm:px-2.5 sm:text-xs"
+              className="inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-gold px-1.5 text-[10.5px] font-extrabold text-gold-foreground shadow-sm transition-transform hover:brightness-95 active:scale-95 sm:h-8 sm:px-2.5 sm:text-xs"
             >
               <Crown className="hidden size-3.5 sm:block" />
               <span>PRO घ्या</span>
@@ -483,20 +516,20 @@ export function AppHeader() {
               setQuery("");
               setSearchOpen(true);
             }}
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold sm:size-9"
+            className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold sm:size-9"
           >
-            <Search className="size-[18px]" />
+            <Search className="size-[17px] sm:size-[18px]" />
           </button>
 
           <button
             type="button"
             aria-label="सूचना आणि स्मरणपत्रे"
             onClick={() => setBellOpen(true)}
-            className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold sm:size-9"
+            className="relative inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold sm:size-9"
           >
-            <Bell className="size-[18px]" />
+            <Bell className="size-[17px] sm:size-[18px]" />
             {alertCount > 0 ? (
-              <span className="absolute right-0.5 top-0.5 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-extrabold text-gold-foreground">
+              <span className="absolute right-0 top-0 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-extrabold text-gold-foreground sm:right-0.5 sm:top-0.5">
                 {alertCount > 9 ? "9+" : alertCount}
               </span>
             ) : null}
@@ -532,15 +565,29 @@ export function AppHeader() {
           side="left"
           className="w-[270px] overflow-y-auto border-primary-deep bg-pine p-4 text-pine-foreground"
         >
-          <SheetHeader className="mb-3 text-left">
-            <SheetTitle className="tracking-normal text-pine-foreground">
-              <span data-no-translate className="font-brand text-base font-extrabold">
-                GavRan <span className="text-gold">Farm</span>
-              </span>
-            </SheetTitle>
-            <SheetDescription className="text-xs text-pine-foreground/75">
-              फार्म विभाग आणि खाते मेनू
-            </SheetDescription>
+          <SheetHeader className="mb-3 border-b border-white/10 pb-3 text-left">
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/logo-mark.png"
+                alt="GavRan Farm लोगो"
+                width={36}
+                height={36}
+                className="size-9 shrink-0 rounded-full bg-card"
+              />
+              <div className="min-w-0">
+                <SheetTitle className="tracking-normal text-pine-foreground">
+                  <span data-no-translate className="font-brand text-base font-extrabold">
+                    GavRan <span className="text-gold">Farm</span>
+                  </span>
+                </SheetTitle>
+                <SheetDescription
+                  data-no-translate
+                  className="mt-0.5 text-[11.5px] font-medium leading-snug text-[#F7E3A8]/90"
+                >
+                  मातीचा सुगंध, तंत्रज्ञानाची साथ
+                </SheetDescription>
+              </div>
+            </div>
           </SheetHeader>
           <SidebarNavContent onNavigate={() => setMobileMenuOpen(false)} />
         </SheetContent>

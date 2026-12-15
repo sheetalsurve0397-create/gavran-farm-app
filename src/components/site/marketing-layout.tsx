@@ -1,6 +1,22 @@
 import { Link } from "@tanstack/react-router";
-import { Globe, LogIn, Mail, Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  Globe,
+  LogIn,
+  Mail,
+  Menu,
+  MessageCircle,
+  ShoppingBag,
+  X,
+} from "lucide-react";
 import { useState, type ReactNode } from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { LANGS, setLang, useLang, useTranslationReady } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +45,54 @@ const SOCIAL_LINKS = [
     path: "M20.7 4.4 3.5 11.1c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 10.2-6.4c.5-.3.9-.1.6.2l-8.3 7.5-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.1-1.9z",
   },
 ] as const;
+
+const MARKETING_LANG_NAMES: Record<(typeof LANGS)[number]["id"], string> = {
+  mr: "मराठी",
+  hi: "हिंदी",
+  en: "English",
+};
+
+function MarketingLangDropdown() {
+  const lang = useLang();
+  const activeLabel = LANGS.find((o) => o.id === lang)?.label ?? "मरा";
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label="भाषा निवडा / Select Language"
+          className="inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#F2C45A]/45 bg-[#133B2E] px-2.5 text-xs font-bold text-[#FAF8F2] transition-colors hover:border-[#F2C45A] hover:text-[#F2C45A]"
+        >
+          <Globe className="size-3.5 shrink-0 text-[#F2C45A]" aria-hidden="true" />
+          <span>{activeLabel}</span>
+          <ChevronDown className="size-3 shrink-0 opacity-80" aria-hidden="true" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="end"
+        className="min-w-[140px] rounded-xl border-card-line bg-card p-1 text-foreground shadow-card"
+      >
+        {LANGS.map((opt) => {
+          const active = lang === opt.id;
+          return (
+            <DropdownMenuItem
+              key={opt.id}
+              onClick={() => setLang(opt.id)}
+              className={cn(
+                "flex min-h-[38px] cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-bold",
+                active ? "bg-tint-green text-primary" : "text-foreground",
+              )}
+            >
+              <span>{MARKETING_LANG_NAMES[opt.id]}</span>
+              {active ? <Check className="size-3.5 shrink-0 text-primary" /> : null}
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 export function MarketingLayout({ children }: { children: ReactNode }) {
   useTranslationReady();
@@ -61,14 +125,14 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
               className="size-8 shrink-0 rounded-full border border-[#F2C45A]/50 bg-[#F5F2E9] sm:size-10"
             />
             <div className="min-w-0 leading-tight">
-              <div className="truncate whitespace-nowrap font-brand text-base font-extrabold text-[#FAF8F2] sm:text-lg">
+              <div className="whitespace-nowrap font-brand text-base font-extrabold text-[#FAF8F2] sm:text-lg">
                 GavRan <span className="text-[#F2C45A]">Farm</span>
               </div>
-              <div className="hidden truncate text-xs text-[#F5F2E9]/75 sm:block">
+              <div className="whitespace-nowrap text-[10.5px] font-medium leading-tight text-[#F7E3A8]/95 sm:text-xs">
                 {l(
-                  "मातीचा सुगंध · तंत्रज्ञानाची साथ",
-                  "मिट्टी की खुशबू · तकनीक का साथ",
-                  "Essence of Soil · Power of Technology",
+                  "मातीचा सुगंध, तंत्रज्ञानाची साथ",
+                  "मिट्टी की खुशबू, तकनीक का साथ",
+                  "Essence of Soil, Power of Technology",
                 )}
               </div>
             </div>
@@ -90,28 +154,7 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
             </nav>
 
             <div className="flex items-center gap-3 shrink-0">
-              <div
-                role="group"
-                aria-label="भाषा / Language"
-                className="inline-flex items-center rounded-lg border border-[#F2C45A]/35 bg-[#133B2E] p-0.5"
-              >
-                {LANGS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={lang === opt.id}
-                    onClick={() => setLang(opt.id)}
-                    className={cn(
-                      "min-h-[30px] whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-bold transition-colors",
-                      lang === opt.id
-                        ? "bg-[#F2C45A] text-[#0C261D]"
-                        : "text-[#F5F2E9]/80 hover:text-[#FAF8F2]",
-                    )}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
+              <MarketingLangDropdown />
 
               <Link
                 to="/auth"
@@ -125,28 +168,7 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
 
           {/* Mobile Controls */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-            <div
-              role="group"
-              aria-label="भाषा / Language"
-              className="inline-flex items-center rounded-lg border border-[#F2C45A]/35 bg-[#133B2E] p-0.5"
-            >
-              {LANGS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={lang === opt.id}
-                  onClick={() => setLang(opt.id)}
-                  className={cn(
-                    "min-h-[28px] whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10.5px] font-bold transition-colors sm:min-h-[30px] sm:px-2 sm:py-1 sm:text-[11px]",
-                    lang === opt.id
-                      ? "bg-[#F2C45A] text-[#0C261D]"
-                      : "text-[#F5F2E9]/80 hover:text-[#FAF8F2]",
-                  )}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+            <MarketingLangDropdown />
 
             <button
               type="button"

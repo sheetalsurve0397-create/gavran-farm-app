@@ -1,10 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import {
   FileText,
-  FlaskConical,
   Globe,
   Info,
-  LogIn,
   Mail,
   MapPin,
   MessageCircle,
@@ -12,13 +10,11 @@ import {
   ShieldCheck,
   Tag,
 } from "lucide-react";
-import { useT } from "@/lib/i18n";
 import { UserGuide } from "./user-guide";
 
 export function SiteFooter() {
-  const t = useT();
   return (
-    <footer className="mx-auto mt-2 w-full max-w-7xl px-3 pb-28 sm:px-5 lg:px-8 lg:pb-10">
+    <footer className="mx-auto mt-2 w-full max-w-7xl px-3 pb-[85px] sm:px-5 lg:px-8 lg:pb-10">
       <div className="grid gap-3 rounded-3xl border border-card-line bg-card p-4 text-center shadow-card">
         <div className="font-brand text-lg font-extrabold">
           <span className="text-primary">GavRan</span> <span className="text-gold">Farm</span>{" "}
@@ -64,63 +60,47 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t pt-3 text-xs">
+        <div className="grid grid-cols-2 justify-items-center gap-x-4 gap-y-2.5 border-t pt-3 text-xs sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-5 sm:gap-y-2">
           <a
             href="https://gavranfarm.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+            className="inline-flex items-center justify-center gap-1 font-semibold text-primary hover:underline"
           >
-            <Globe className="size-3.5" />
-            GavRan वेबसाइट
+            <Globe className="size-3.5 shrink-0" />
+            <span>GavRan वेबसाइट</span>
           </a>
-          <Link to="/about" className="inline-flex items-center gap-1 font-semibold text-primary">
-            <Info className="size-3.5" />
-            आमच्याबद्दल
+          <Link
+            to="/about"
+            className="inline-flex items-center justify-center gap-1 font-semibold text-primary hover:underline"
+          >
+            <Info className="size-3.5 shrink-0" />
+            <span>आमच्याबद्दल</span>
           </Link>
-          <UserGuide className="inline-flex items-center gap-1 font-semibold text-primary" />
-          <Link to="/plans" className="inline-flex items-center gap-1 font-semibold text-primary">
-            <Tag className="size-3.5" />
-            प्लॅन्स आणि ई-बुक
-          </Link>
-          <Link to="/lab" className="inline-flex items-center gap-1 font-semibold text-primary">
-            <FlaskConical className="size-3.5" />
-            फार्म लॅब
+          <UserGuide className="inline-flex items-center justify-center gap-1 font-semibold text-primary hover:underline" />
+          <Link
+            to="/plans"
+            className="inline-flex items-center justify-center gap-1 font-semibold text-primary hover:underline"
+          >
+            <Tag className="size-3.5 shrink-0" />
+            <span>प्लॅन्स आणि ई-बुक</span>
           </Link>
           <Link
             to="/digital-delivery"
-            className="inline-flex items-center gap-1 font-semibold text-primary"
+            className="inline-flex items-center justify-center gap-1 font-semibold text-primary hover:underline"
           >
-            <FileText className="size-3.5" />
-            डिजिटल वितरण
+            <FileText className="size-3.5 shrink-0" />
+            <span>डिजिटल वितरण</span>
           </Link>
           <Link
             to="/refund-policy"
-            className="inline-flex items-center gap-1 font-semibold text-primary"
+            className="inline-flex items-center justify-center gap-1 font-semibold text-primary hover:underline"
           >
-            <ShieldCheck className="size-3.5" />
-            परतावा व रद्द धोरण
-          </Link>
-          <Link to="/auth" className="inline-flex items-center gap-1 font-semibold text-primary">
-            <LogIn className="size-3.5" />
-            {t("फार्म लॉगिन", "Farm Login")}
+            <ShieldCheck className="size-3.5 shrink-0" />
+            <span>परतावा व रद्द धोरण</span>
           </Link>
         </div>
       </div>
     </footer>
-  );
-}
-
-export function FloatingHelpActions() {
-  return (
-    <div className="fixed bottom-20 right-3 z-30 flex items-center sm:right-4 lg:bottom-6 lg:right-6">
-      <Link
-        to="/guide"
-        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-pine/25 bg-card/95 px-3.5 py-2 text-xs font-extrabold text-primary shadow-float backdrop-blur-sm transition-transform hover:border-pine hover:bg-tint-amber/40 active:scale-95 sm:px-4 sm:text-sm"
-      >
-        <span aria-hidden="true">📘</span>
-        <span>वापरण्याची मदत</span>
-      </Link>
-    </div>
   );
 }
