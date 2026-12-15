@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { AccountSync } from "@/components/farm/account-sync";
 import { Batches } from "@/components/farm/batches";
 import { DataBackupCard } from "@/components/farm/data-backup";
 import { useForms } from "@/components/farm/forms-context";
@@ -335,7 +334,6 @@ function More() {
       <PWAInstallButton variant="card" />
       <FarmSwitcher />
       <PlansAndSupport />
-      <AccountSync />
       {admin.isAdmin ? (
         <div className="flex justify-end">
           <Button

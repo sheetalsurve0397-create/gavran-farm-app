@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Egg,
   ExternalLink,
-  LogIn,
   Mail,
   MapPin,
   MessageCircle,
@@ -145,9 +144,11 @@ function MarketingHomePage() {
                 variant="outline"
                 className="min-h-[44px] w-full rounded-xl border-2 border-[#F2C45A]/70 bg-[#133B2E] px-3 text-xs font-extrabold text-[#F2C45A] hover:bg-[#F2C45A] hover:text-[#0C261D] sm:min-h-[48px] sm:w-auto sm:px-6 sm:text-sm"
               >
-                <Link to="/auth">
-                  <LogIn className="size-4 shrink-0" />
-                  <span className="truncate">{l("फार्म लॉगिन", "फार्म लॉगिन", "Farm Login")}</span>
+                <Link to="/">
+                  <Smartphone className="size-4 shrink-0" />
+                  <span className="truncate">
+                    {l("स्मार्ट ट्रॅकर ॲप", "स्मार्ट ट्रैकर ऐप", "Open Tracker App")}
+                  </span>
                   <ArrowUpRight className="size-4 shrink-0" />
                 </Link>
               </Button>
@@ -317,7 +318,7 @@ function MarketingHomePage() {
                   variant="outline"
                   className="border-white/25 bg-transparent px-2.5 text-xs text-[#FAF8F2] hover:bg-white/10 hover:text-[#FAF8F2] sm:px-4 sm:text-sm"
                 >
-                  <Link to="/auth">{l("लॉगिन करा", "लॉगिन करें", "Login")}</Link>
+                  <Link to="/demo">{l("सराव डेमो", "अभ्यास डेमो", "Try Demo")}</Link>
                 </Button>
               </div>
             </article>
@@ -471,9 +472,9 @@ function MarketingHomePage() {
                 </h3>
                 <p className="mt-1 text-sm text-[#F5F2E9]/75">
                   {l(
-                    "ईमेल, WhatsApp, डिजिटल स्टोअर किंवा थेट फार्म लॉगिनमधून आमच्याशी जोडा.",
-                    "ईमेल, WhatsApp, डिजिटल स्टोर या सीधे फार्म लॉगिन से हमसे जुड़ें।",
-                    "Connect via email, WhatsApp, the digital store, or farm login anytime.",
+                    "ईमेल, WhatsApp किंवा डिजिटल स्टोअरमधून आमच्याशी जोडा.",
+                    "ईमेल, WhatsApp या डिजिटल स्टोर से हमसे जुड़ें।",
+                    "Connect via email, WhatsApp, or the digital store anytime.",
                   )}
                 </p>
               </div>
@@ -502,21 +503,11 @@ function MarketingHomePage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="border-white/20 bg-[#0C261D] text-[#FAF8F2] hover:border-[#F2C45A] hover:bg-[#0C261D] hover:text-[#F2C45A]"
+                  className="col-span-2 border-white/20 bg-[#0C261D] text-[#FAF8F2] hover:border-[#F2C45A] hover:bg-[#0C261D] hover:text-[#F2C45A] sm:col-span-1"
                 >
                   <Link to="/plans">
                     <ShoppingBag className="size-4 text-[#F2C45A]" />
                     <span>{l("डिजिटल स्टोअर", "डिजिटल स्टोर", "Digital Store")}</span>
-                  </Link>
-                </Button>
-
-                <Button
-                  asChild
-                  className="bg-[#F2C45A] font-extrabold text-[#0C261D] hover:brightness-95"
-                >
-                  <Link to="/auth">
-                    <LogIn className="size-4" />
-                    <span>{l("फार्म लॉगिन", "फार्म लॉगिन", "Farm Login")}</span>
                   </Link>
                 </Button>
               </div>

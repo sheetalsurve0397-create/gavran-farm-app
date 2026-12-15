@@ -132,7 +132,7 @@ export function StartupExperience() {
 
     const fadeTimer = window.setTimeout(() => {
       setSplashPhase("fading");
-    }, 1500);
+    }, 2800);
 
     const doneTimer = window.setTimeout(() => {
       try {
@@ -142,7 +142,7 @@ export function StartupExperience() {
       }
       setSplashPhase("done");
       window.dispatchEvent(new Event("gavranfarm:splash-done"));
-    }, 1850);
+    }, 3150);
 
     return () => {
       window.clearTimeout(fadeTimer);
@@ -238,7 +238,7 @@ export function StartupExperience() {
           {/* Bottom Loader: Golden-Bordered Progress Bar & Pulsing Dots */}
           <div className="relative z-10 flex w-full max-w-[16rem] flex-col items-center pb-2 sm:max-w-xs">
             <div className="h-2.5 w-full overflow-hidden rounded-full border border-[#F4C95D]/80 bg-[#091D13]/85 p-0.5 shadow-[0_0_16px_rgba(244,201,93,0.18)]">
-              <div className="h-full w-full origin-left animate-[splash-load_1.5s_cubic-bezier(0.22,1,0.36,1)_forwards] rounded-full bg-gradient-to-r from-[#D9A738] via-[#F4C95D] to-[#FFE79E]" />
+              <div className="h-full w-full origin-left animate-[splash-load_2.8s_ease-in-out_forwards] rounded-full bg-gradient-to-r from-[#D9A738] via-[#F4C95D] to-[#FFE79E]" />
             </div>
 
             <p className="mt-3 text-xs font-semibold text-[#F7F5EE]/90 sm:text-sm">

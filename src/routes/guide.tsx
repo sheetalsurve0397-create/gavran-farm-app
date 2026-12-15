@@ -25,6 +25,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { useSyncState } from "@/lib/farm/cloud-sync";
 import { type Lang, useLang, useTranslationReady } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -72,11 +73,11 @@ const START_STEPS: Array<{
       hi: "अपने मोबाइल के Gmail आईडी से एक क्लिक में सुरक्षित लॉगिन करें। अलग पासवर्ड याद रखने की जरूरत नहीं है।",
       en: "Sign in securely in one tap with your mobile Gmail ID. No need to remember an extra password.",
     },
-    to: "/auth",
+    to: "/plans",
     cta: {
-      mr: "लॉगिन उघडा",
-      hi: "लॉगिन खोलें",
-      en: "Open Login",
+      mr: "माझे खाते व प्लॅन",
+      hi: "मेरा खाता व प्लान",
+      en: "My Account & Plans",
     },
   },
   {
@@ -433,6 +434,8 @@ const FAQS: Array<{ q: LText; a: LText }> = [
 function GuidePage() {
   useTranslationReady();
   const lang = useLang();
+  const sync = useSyncState();
+  const isSignedIn = sync.status !== "signed-out";
   const [activeTabId, setActiveTabId] = useState<string>(GUIDE_TABS[0]!.id);
   const activeTab = GUIDE_TABS.find((t) => t.id === activeTabId) ?? GUIDE_TABS[0]!;
   const ActiveIcon = activeTab.icon;
@@ -642,13 +645,29 @@ function GuidePage() {
                   </p>
                 </div>
 
-                <Link
-                  to={step.to}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-extrabold text-[#133B2E] hover:text-[#946307] hover:underline"
-                >
-                  <span>{pick(lang, step.cta)}</span>
-                  <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
-                </Link>
+                {step.num === "01" && isSignedIn ? (
+                  <Link
+                    to="/plans"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-extrabold text-success hover:underline"
+                  >
+                    <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {pick(lang, {
+                        mr: "खाते सक्रिय आहे · माझे खाते व प्लॅन",
+                        hi: "खाता सक्रिय है · मेरा खाता व प्लान",
+                        en: "Account active · My Account & Plans",
+                      })}
+                    </span>
+                  </Link>
+                ) : (
+                  <Link
+                    to={step.to}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-extrabold text-[#133B2E] hover:text-[#946307] hover:underline"
+                  >
+                    <span>{pick(lang, step.cta)}</span>
+                    <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
+                )}
               </li>
             );
           })}

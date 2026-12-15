@@ -3,11 +3,12 @@ import {
   Check,
   ChevronDown,
   Globe,
-  LogIn,
   Mail,
   Menu,
   MessageCircle,
   ShoppingBag,
+  User,
+  UserCheck,
   X,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -17,6 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useSyncState } from "@/lib/farm/cloud-sync";
 import { LANGS, setLang, useLang, useTranslationReady } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -97,7 +99,11 @@ function MarketingLangDropdown() {
 export function MarketingLayout({ children }: { children: ReactNode }) {
   useTranslationReady();
   const lang = useLang();
+  const sync = useSyncState();
   const [mobileMenu, setMobileMenu] = useState(false);
+
+  const isSignedIn = sync.status !== "signed-out";
+  const accountLabel = sync.displayName ?? sync.email?.split("@")[0] ?? null;
 
   const l = (mr: string, hi: string, en: string) => (lang === "hi" ? hi : lang === "en" ? en : mr);
 
@@ -157,11 +163,19 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
               <MarketingLangDropdown />
 
               <Link
-                to="/auth"
+                to="/plans"
                 className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F2C45A] px-4 py-2 text-sm font-extrabold text-[#0C261D] transition-transform hover:brightness-95 active:scale-[0.98]"
               >
-                <LogIn className="size-4" />
-                <span>{l("फार्म लॉगिन", "फार्म लॉगिन", "Farm Login")}</span>
+                {isSignedIn ? (
+                  <UserCheck className="size-4 shrink-0" />
+                ) : (
+                  <User className="size-4 shrink-0" />
+                )}
+                <span>
+                  {isSignedIn && accountLabel
+                    ? accountLabel
+                    : l("माझे खाते व प्लॅन", "मेरा खाता व प्लान", "Account & Plans")}
+                </span>
               </Link>
             </div>
           </div>
@@ -199,12 +213,20 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <Link
-              to="/auth"
+              to="/plans"
               onClick={() => setMobileMenu(false)}
               className="mt-1 flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#F2C45A] px-4 text-sm font-extrabold text-[#0C261D]"
             >
-              <LogIn className="size-4" />
-              <span>{l("फार्म लॉगिन", "फार्म लॉगिन", "Farm Login")}</span>
+              {isSignedIn ? (
+                <UserCheck className="size-4 shrink-0" />
+              ) : (
+                <User className="size-4 shrink-0" />
+              )}
+              <span>
+                {isSignedIn && accountLabel
+                  ? accountLabel
+                  : l("माझे खाते व प्लॅन", "मेरा खाता व प्लान", "Account & Plans")}
+              </span>
             </Link>
           </nav>
         ) : null}
@@ -315,11 +337,6 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
               <li>
                 <Link to="/about" className="hover:text-[#F2C45A] hover:underline">
                   {l("आमच्याबद्दल", "हमारे बारे में", "About Us")}
-                </Link>
-              </li>
-              <li>
-                <Link to="/auth" className="hover:text-[#F2C45A] hover:underline">
-                  {l("फार्म लॉगिन", "फार्म लॉगिन", "Farm Login")}
                 </Link>
               </li>
               <li>

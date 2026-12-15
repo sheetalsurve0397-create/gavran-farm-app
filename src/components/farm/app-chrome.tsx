@@ -31,6 +31,8 @@ import {
   ShoppingBag,
   ShoppingCart,
   Sparkles,
+  User,
+  UserCheck,
   Wallet,
   Wheat,
 } from "lucide-react";
@@ -224,7 +226,6 @@ const SEARCH_PAGES: readonly SearchPageEntry[] = [
   { href: "https://gavranfarm.in", label: "GavRan Farm वेबसाइट", proLock: false },
   { href: PURCHASES.ebook.previewUrl, label: "मराठी ई-बुक (ebook.gavranfarm.in)", proLock: false },
   { to: "/about", label: "आमच्याबद्दल", proLock: false },
-  { to: "/auth", label: "फार्म लॉगिन", proLock: false },
 ];
 
 const WHATSAPP_HELP_URL =
@@ -298,6 +299,13 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
               >
                 <Icon className="size-4 shrink-0" strokeWidth={2} />
                 <span className="min-w-0 flex-1 break-words">{label}</span>
+                {item.to === "/plans" && sync.status !== "signed-out" ? (
+                  <span
+                    aria-label="लॉगिन सक्रिय"
+                    title={sync.displayName ?? sync.email ?? "लॉगिन सक्रिय"}
+                    className="size-2 shrink-0 rounded-full bg-[#3AD17A]"
+                  />
+                ) : null}
               </Link>
             );
           })}
@@ -538,6 +546,27 @@ export function AppHeader() {
               </span>
             ) : null}
           </button>
+
+          <Link
+            to="/plans"
+            aria-label={
+              sync.status !== "signed-out"
+                ? `माझे खाते: ${sync.displayName ?? sync.email ?? "लॉगिन सक्रिय"}`
+                : "माझे खाते व प्लॅन"
+            }
+            title={
+              sync.status !== "signed-out"
+                ? (sync.displayName ?? sync.email ?? "माझे खाते व प्लॅन")
+                : "माझे खाते व प्लॅन"
+            }
+            className="hidden size-9 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold sm:inline-flex"
+          >
+            {sync.status !== "signed-out" ? (
+              <UserCheck className="size-[18px] text-gold" />
+            ) : (
+              <User className="size-[18px]" />
+            )}
+          </Link>
 
           {locked ? (
             <button

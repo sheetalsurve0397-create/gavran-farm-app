@@ -9,6 +9,7 @@ import {
   LogOut,
   RefreshCw,
   ShieldCheck,
+  UserCheck,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useForms } from "@/components/farm/forms-context";
@@ -102,7 +103,7 @@ export function AccountSync() {
           sub={
             admin.isAdmin
               ? "मालक प्रवेश - कायमस्वरूपी PRO व मोफत ई-बुक सक्रिय"
-              : "लॉगिन केल्यावर सर्व नोंदी कायमच्या तुमच्या खात्यात जतन होतात"
+              : "Google ने लॉगिन केल्यावर सर्व नोंदी कायमच्या तुमच्या खात्यात सुरक्षित राहतात"
           }
         />
         <ProStatusBadge />
@@ -117,19 +118,40 @@ export function AccountSync() {
         <Button asChild size="xl" className="w-full">
           <Link
             to="/auth"
-            onClick={() => sessionStorage.setItem("gavranfarm:after-login", "/more")}
+            onClick={() => sessionStorage.setItem("gavranfarm:after-login", "/plans")}
           >
             <LogIn />
-            लॉगिन / नवीन खाते
+            Google ने लॉगिन करा / खाते उघडा
           </Link>
         </Button>
       </Panel>
     );
   }
   const Icon = s.status === "saved" ? CloudCheck : s.status === "syncing" ? RefreshCw : CloudOff;
+  const accountName = s.displayName ?? s.email?.split("@")[0] ?? "Google खाते";
   return (
     <Panel>
-      <SectionHeader title="माझे खाते" sub={s.email ?? ""} />
+      <SectionHeader title="माझे खाते" sub="Google खात्याशी सुरक्षित जोडलेले" />
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-success/30 bg-tint-green/55 px-3.5 py-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-pine text-gold">
+            <UserCheck className="size-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <div data-no-translate className="truncate text-sm font-extrabold text-foreground">
+              {accountName}
+            </div>
+            {s.email ? (
+              <div data-no-translate className="truncate text-xs font-medium text-muted-foreground">
+                {s.email}
+              </div>
+            ) : null}
+          </div>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pine px-2.5 py-1 text-[11px] font-extrabold text-gold">
+          लॉगिन सक्रिय
+        </span>
+      </div>
       <ProStatusBadge />
       {admin.isAdmin ? (
         <AdminToolsBox

@@ -16,9 +16,10 @@ const DIRTY_KEY = "gavranfarm:sync-dirty";
 export type SyncState = {
   status: "signed-out" | "syncing" | "saved" | "offline" | "error";
   email: string | null;
+  displayName: string | null;
 };
 
-let state: SyncState = { status: "signed-out", email: null };
+let state: SyncState = { status: "signed-out", email: null, displayName: null };
 const subs = new Set<() => void>();
 const set = (s: Partial<SyncState>) => {
   state = { ...state, ...s };
@@ -117,16 +118,22 @@ export function startCloudSync() {
   const { data } = supabase.auth.onAuthStateChange((_event, session) => {
     const next = session?.user.id ?? null;
     const nextEmail = session?.user.email ?? null;
+    const rawName =
+      session?.user.user_metadata?.["full_name"] ?? session?.user.user_metadata?.["name"];
+    const nextDisplayName = typeof rawName === "string" && rawName.trim() ? rawName.trim() : null;
     const metaFarm = session?.user.user_metadata?.["farm_name"];
     profileFarmName = typeof metaFarm === "string" && metaFarm.trim() ? metaFarm.trim() : null;
     if (next && !isAdminEmail(nextEmail)) {
       clearAdminOwner();
     }
-    if (next === userId && nextEmail === state.email) return;
+    if (next === userId && nextEmail === state.email && nextDisplayName === state.displayName) {
+      return;
+    }
     userId = next;
-    if (!next) return set({ status: "signed-out", email: null });
+    if (!next) return set({ status: "signed-out", email: null, displayName: null });
     set({
       email: nextEmail,
+      displayName: nextDisplayName,
       status: state.status === "signed-out" ? "syncing" : state.status,
     });
     setTimeout(() => void pull(next), 0);
@@ -138,7 +145,7 @@ export function startCloudSync() {
   };
 }
 
-const SERVER_SYNC_STATE: SyncState = { status: "signed-out", email: null };
+const SERVER_SYNC_STATE: SyncState = { status: "signed-out", email: null, displayName: null };
 
 export function getSyncState(): SyncState {
   return state;

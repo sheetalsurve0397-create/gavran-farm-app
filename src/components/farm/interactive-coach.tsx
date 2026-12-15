@@ -22,6 +22,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { UserGuide } from "@/components/site/user-guide";
+import { useSyncState } from "@/lib/farm/cloud-sync";
 import { fmtNum } from "@/lib/farm/format";
 import { useTranslationReady } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -167,6 +168,8 @@ type PracticeLogItem = {
 export function InteractiveCoach() {
   useTranslationReady();
 
+  const sync = useSyncState();
+  const isSignedIn = sync.status !== "signed-out";
   const fmtDisplay = (val: number) => fmtNum(val);
 
   const fmtDigit = (val: number) => String(val);
@@ -931,12 +934,18 @@ export function InteractiveCoach() {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-card-line bg-background px-4 py-3">
             <p className="text-xs font-semibold text-muted-foreground sm:text-sm">
-              {completedPractice.length === 4
-                ? "शाब्बास! सर्व 4 नमुना नोंदी पूर्ण झाल्या. खरा फार्म सुरू करण्यासाठी लॉगिन करा."
-                : "सराव पूर्ण झाल्यावर तुम्ही Google लॉगिनने तुमचा खरा फार्म डेटा सुरक्षित ठेऊ शकता."}
+              {isSignedIn
+                ? completedPractice.length === 4
+                  ? "शाब्बास! सर्व 4 नमुना नोंदी पूर्ण झाल्या. आता मुख्य डॅशबोर्डवर खऱ्या फार्मच्या नोंदी करा."
+                  : "सराव पूर्ण झाल्यावर तुम्ही मुख्य डॅशबोर्डवर जाऊन तुमच्या खऱ्या फार्मच्या नोंदी सुरू करू शकता."
+                : completedPractice.length === 4
+                  ? "शाब्बास! सर्व 4 नमुना नोंदी पूर्ण झाल्या. आता माझे खाते व प्लॅन उघडून खरा फार्म सुरू करा."
+                  : "सराव पूर्ण झाल्यावर तुम्ही 'माझे खाते व प्लॅन' मधून तुमचा खरा फार्म डेटा सुरक्षित ठेऊ शकता."}
             </p>
             <Button asChild size="sm" variant="gold" className="shrink-0 font-extrabold">
-              <Link to="/auth">खरा फार्म सुरू करा (लॉगिन)</Link>
+              <Link to={isSignedIn ? "/" : "/plans"}>
+                {isSignedIn ? "मुख्य डॅशबोर्डवर जा" : "खरा फार्म सुरू करा"}
+              </Link>
             </Button>
           </div>
         </div>

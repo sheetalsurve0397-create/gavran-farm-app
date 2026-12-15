@@ -113,7 +113,10 @@ function AuthPage() {
       }
       const next = sessionStorage.getItem("gavranfarm:after-login");
       sessionStorage.removeItem("gavranfarm:after-login");
-      navigate({ to: next === "/more" ? "/more" : "/", replace: true });
+      navigate({
+        to: next === "/plans" ? "/plans" : next === "/more" ? "/more" : "/",
+        replace: true,
+      });
     };
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) go(data.session.user.email);

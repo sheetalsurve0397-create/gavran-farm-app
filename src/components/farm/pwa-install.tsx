@@ -39,62 +39,53 @@ export function PWAInstallGuideModal() {
 
   return (
     <Dialog open={open} onOpenChange={setInstallGuideOpen}>
-      <DialogContent className="sm:max-w-sm">
-        <DialogHeader>
-          <DialogTitle className="tracking-normal">
-            {isIOS ? "📲 iPhone / iPad वर इन्स्टॉल करा" : "📲 अ‍ॅप इन्स्टॉल करा"}
+      <DialogContent className="rounded-3xl border border-card-line bg-card p-5 text-foreground sm:max-w-sm">
+        <DialogHeader className="text-left">
+          <DialogTitle className="font-display text-lg font-extrabold text-primary">
+            📲 ॲप इन्स्टॉल करा
           </DialogTitle>
-          <DialogDescription>
-            {isIOS
-              ? "Safari मधून GavRan Farm थेट होम स्क्रीनवर जोडण्यासाठी खालील २ पायऱ्या वापरा."
-              : "Chrome मध्ये वरच्या उजव्या कोपऱ्यातील ⋮ वर क्लिक करा → 'Add to Home screen' किंवा 'Install app' निवडा."}
+          <DialogDescription className="text-sm font-semibold leading-relaxed text-foreground">
+            तुमच्या फोनवर ॲप इन्स्टॉल करण्यासाठी ब्राउझरच्या उजव्या कोपऱ्यातील 3 डॉट्स (⋮) दाबा आणि &apos;Add
+            to Home screen / Install app&apos; निवडा.
           </DialogDescription>
         </DialogHeader>
+        <ol className="grid gap-2.5 text-sm text-foreground">
+          <li className="flex items-start gap-2.5 rounded-2xl border border-card-line bg-background p-3">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-pine text-xs font-extrabold text-gold">
+              1
+            </span>
+            <span className="leading-snug">
+              ब्राउझरच्या उजव्या कोपऱ्यातील{" "}
+              <MoreVertical className="mx-0.5 inline size-4 text-primary" aria-hidden="true" />{" "}
+              <strong>3 डॉट्स (⋮)</strong> वर दाबा.
+            </span>
+          </li>
+          <li className="flex items-start gap-2.5 rounded-2xl border border-card-line bg-background p-3">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-pine text-xs font-extrabold text-gold">
+              2
+            </span>
+            <span className="leading-snug">
+              <strong>&apos;Add to Home screen&apos;</strong> किंवा{" "}
+              <strong>&apos;Install app&apos;</strong> निवडा.
+            </span>
+          </li>
+        </ol>
         {isIOS ? (
-          <ol className="grid gap-3 text-sm text-foreground">
-            <li className="flex items-start gap-2.5 rounded-xl border bg-background p-3">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-pine text-xs font-bold text-pine-foreground">
-                1
-              </span>
-              <span className="leading-snug">
-                Safari च्या टूलबारमधील <Share className="mx-0.5 inline size-4 text-primary" />{" "}
-                <strong>Share</strong> बटणावर टॅप करा.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5 rounded-xl border bg-background p-3">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-pine text-xs font-bold text-pine-foreground">
-                2
-              </span>
-              <span className="leading-snug">
-                खाली स्क्रोल करून <PlusSquare className="mx-0.5 inline size-4 text-primary" />{" "}
-                <strong>Add to Home Screen</strong> निवडा आणि <strong>Add</strong> वर टॅप करा.
-              </span>
-            </li>
-          </ol>
-        ) : (
-          <ol className="grid gap-3 text-sm text-foreground">
-            <li className="flex items-start gap-2.5 rounded-xl border bg-background p-3">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-pine text-xs font-bold text-pine-foreground">
-                1
-              </span>
-              <span className="leading-snug">
-                Chrome मध्ये वरच्या उजव्या कोपऱ्यातील{" "}
-                <MoreVertical className="mx-0.5 inline size-4 text-primary" aria-hidden="true" />{" "}
-                <strong>⋮</strong> वर क्लिक करा.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5 rounded-xl border bg-background p-3">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-pine text-xs font-bold text-pine-foreground">
-                2
-              </span>
-              <span className="leading-snug">
-                <strong>&apos;Add to Home screen&apos;</strong> किंवा{" "}
-                <strong>&apos;Install app&apos;</strong> निवडा.
-              </span>
-            </li>
-          </ol>
-        )}
-        <Button type="button" variant="soft" onClick={() => setInstallGuideOpen(false)}>
+          <div className="flex items-start gap-2.5 rounded-2xl border border-gold/40 bg-tint-amber p-3 text-xs font-semibold text-tint-amber-ink">
+            <Share className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span className="leading-snug">
+              iPhone / iPad (Safari): खालील <strong>Share</strong> बटणावर टॅप करून{" "}
+              <PlusSquare className="mx-0.5 inline size-3.5" aria-hidden="true" />{" "}
+              <strong>Add to Home Screen</strong> निवडा.
+            </span>
+          </div>
+        ) : null}
+        <Button
+          type="button"
+          size="lg"
+          onClick={() => setInstallGuideOpen(false)}
+          className="min-h-[44px] w-full bg-pine font-extrabold text-pine-foreground hover:bg-primary-deep"
+        >
           समजले / बंद करा
         </Button>
       </DialogContent>
@@ -141,7 +132,7 @@ export function PWAInstallBanner() {
             <Smartphone className="size-4" aria-hidden="true" />
           </span>
           <p className="min-w-0 break-words text-xs font-extrabold leading-snug text-white">
-            GavRan Farm अ‍ॅप फोनवर इन्स्टॉल करा
+            GavRan Farm ॲप फोनवर इन्स्टॉल करा
           </p>
         </div>
 
@@ -168,11 +159,7 @@ export function PWAInstallBanner() {
 }
 
 export function PWAInstallMenuItem({ onNavigate }: { onNavigate?: () => void }) {
-  const { isInstallable, isInstalled, install } = usePWAInstall();
-
-  if (isInstalled) {
-    return null;
-  }
+  const { isInstallable, install } = usePWAInstall();
 
   const handleClick = async () => {
     onNavigate?.();
@@ -187,10 +174,9 @@ export function PWAInstallMenuItem({ onNavigate }: { onNavigate?: () => void }) 
     <button
       type="button"
       onClick={() => void handleClick()}
-      className="flex min-h-[42px] w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-[11.5px] font-bold leading-snug text-gold transition-colors hover:bg-primary-deep hover:text-gold sm:gap-2.5 sm:px-2.5 sm:text-[12.5px] lg:min-h-0"
+      className="mt-1 flex min-h-[44px] w-full items-center justify-start gap-2 rounded-xl border border-gold/65 bg-gold/15 px-2.5 py-2 text-left text-[12px] font-extrabold leading-snug text-gold shadow-xs transition-colors hover:bg-gold hover:text-gold-foreground sm:text-[12.5px]"
     >
-      <Smartphone className="size-4 shrink-0 text-gold" strokeWidth={2} />
-      <span className="min-w-0 flex-1 break-words">📲 अ‍ॅप इन्स्टॉल करा</span>
+      <span className="min-w-0 flex-1 break-words">📲 ॲप इन्स्टॉल करा</span>
     </button>
   );
 }
@@ -202,10 +188,6 @@ export function PWAInstallButton({
 }) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
 
-  if (isInstalled) {
-    return null;
-  }
-
   const handleClick = async () => {
     if (isInstallable) {
       await install();
@@ -216,21 +198,25 @@ export function PWAInstallButton({
 
   if (variant === "card") {
     return (
-      <Panel>
-        <SectionHeader title="मोबाईल ॲप इन्स्टॉल करा" sub="होम स्क्रीनवरून एक-टॅप प्रवेश आणि ऑफलाईन वापर" />
-        <Button type="button" size="lg" onClick={() => void handleClick()} className="w-full">
-          {isInstallable ? <Download /> : <Smartphone />}
-          {isInstallable
-            ? "GavRan Farm ॲप इन्स्टॉल करा"
-            : isIOS
-              ? "iPhone / iPad वर इन्स्टॉल करा"
-              : "📲 अ‍ॅप इन्स्टॉल करा"}
+      <Panel className="border-gold/45 bg-gradient-to-br from-card via-card to-tint-amber/45">
+        <SectionHeader
+          title="मोबाईल ॲप इन्स्टॉल करा"
+          sub="होम स्क्रीनवरून एक-टॅप प्रवेश आणि इंटरनेट नसतानाही वापर"
+        />
+        <Button
+          type="button"
+          size="xl"
+          variant="gold"
+          onClick={() => void handleClick()}
+          className="min-h-[48px] w-full font-extrabold shadow-sm"
+        >
+          <span>📲 ॲप इन्स्टॉल करा</span>
         </Button>
       </Panel>
     );
   }
 
-  if (!isInstallable && !isIOS) {
+  if (isInstalled || (!isInstallable && !isIOS)) {
     return null;
   }
 
@@ -239,10 +225,9 @@ export function PWAInstallButton({
       <button
         type="button"
         onClick={() => void handleClick()}
-        className="flex w-full items-center gap-2 rounded-xl border border-gold/45 bg-primary-deep px-2 py-1.5 text-left text-[11.5px] font-bold leading-snug text-gold transition-colors hover:bg-primary-deep/80 sm:px-2.5 sm:text-xs"
+        className="flex min-h-[44px] w-full items-center gap-2 rounded-xl border border-gold/45 bg-primary-deep px-2.5 py-2 text-left text-xs font-extrabold leading-snug text-gold transition-colors hover:bg-primary-deep/80"
       >
-        <Download className="size-4 shrink-0" />
-        <span className="min-w-0 flex-1 break-words">📲 अ‍ॅप इन्स्टॉल करा</span>
+        <span className="min-w-0 flex-1 break-words">📲 ॲप इन्स्टॉल करा</span>
       </button>
     );
   }
@@ -322,10 +307,10 @@ export function OfflineIndicator() {
       </div>
       {sync.status === "signed-out" ? (
         <Link
-          to="/auth"
+          to="/plans"
           className="shrink-0 rounded-lg bg-primary px-2.5 py-1 text-[11px] font-extrabold text-primary-foreground hover:bg-primary-deep"
         >
-          सिंक / लॉगिन
+          सिंक / खाते
         </Link>
       ) : null}
     </div>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, BookOpen, LogIn, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, BookOpen, MapPin, MessageCircle, Smartphone } from "lucide-react";
 import heroChicksImg from "@/assets/images/gavran_farm_chicks_hero_1796922743333.jpg";
 import { AboutStorySection } from "@/components/site/about-story-section";
 import { Button } from "@/components/ui/button";
@@ -76,10 +76,10 @@ function AboutPage() {
               size="lg"
               className="bg-[#F2C45A] px-3 text-xs font-extrabold text-[#0C261D] hover:brightness-95 sm:px-5 sm:text-sm"
             >
-              <Link to="/auth">
-                <LogIn className="size-4 shrink-0" />
+              <Link to="/">
+                <Smartphone className="size-4 shrink-0" />
                 <span className="truncate">
-                  {l("फार्म लॉगिन करा", "फार्म लॉगिन करें", "Farm Login")}
+                  {l("स्मार्ट ट्रॅकर ॲप", "स्मार्ट ट्रैकर ऐप", "Open Tracker App")}
                 </span>
                 <ArrowUpRight className="size-4 shrink-0" />
               </Link>
