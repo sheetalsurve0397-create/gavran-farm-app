@@ -152,9 +152,9 @@ function Home() {
   };
 
   return (
-    <div className="grid w-full min-w-0 gap-4 sm:gap-5">
+    <div className="grid w-full min-w-0 gap-3 sm:gap-5">
       {/* Main Hero Green Dashboard Card */}
-      <section className="relative overflow-hidden rounded-3xl border border-primary-deep bg-pine p-4 text-pine-foreground shadow-card animate-rise sm:p-6">
+      <section className="relative overflow-hidden rounded-3xl border border-primary-deep bg-pine p-3 text-pine-foreground shadow-card animate-rise sm:p-5">
         <img
           src={hensBannerImg}
           alt=""
@@ -166,7 +166,7 @@ function Home() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0D2920]/94 via-[#133B2E]/88 to-[#133B2E]/96"
         />
 
-        <div className="relative z-10 grid gap-4">
+        <div className="relative z-10 grid gap-2 sm:gap-3.5">
           {/* Date & Farm Greeting */}
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="min-w-0">
@@ -266,110 +266,150 @@ function Home() {
 
           {/* Top 5 Summary Cards (अंडी) */}
           {tab === "अंडी" ? (
-            <div className="grid grid-cols-1 gap-2.5 pt-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 sm:gap-3">
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="break-words text-xs font-bold text-pine-foreground/95">
+            <div className="grid grid-cols-2 gap-2.5 pt-0.5 lg:grid-cols-3 xl:grid-cols-5 sm:gap-3">
+              <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
                     {span === "today"
                       ? "आजची अंडी"
                       : span === "7d"
                         ? "7 दिवसांची अंडी"
                         : "महिन्याची अंडी"}
                   </span>
-                  <Egg className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
+                    <Egg className="size-4.5" aria-hidden="true" />
+                  </span>
                 </div>
-                <div className="mt-2 break-words font-display text-2xl font-extrabold leading-none text-gold tabular-nums sm:text-[1.75rem]">
+                <div className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none text-amber-300 tabular-nums sm:mt-2 sm:text-[1.75rem]">
                   {fmtNum(stats.eggs)}
                 </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="break-words text-xs font-bold text-pine-foreground/95">
+              <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
                     उत्पादन दर
                   </span>
-                  <TrendingUp className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+                    <TrendingUp className="size-4.5" aria-hidden="true" />
+                  </span>
                 </div>
-                <div className="mt-2 break-words font-display text-2xl font-extrabold leading-none text-pine-foreground tabular-nums sm:text-[1.75rem]">
+                <div className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none text-white tabular-nums sm:mt-2 sm:text-[1.75rem]">
                   {stats.layRate}%
                 </div>
-                <div className="mt-1.5 text-[11px] font-bold text-gold tabular-nums">
+                <div className="mt-1 text-[11px] font-bold text-emerald-300 tabular-nums">
                   · {fmtNum(stats.birds)} पक्ष्यांमागे
                 </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="break-words text-xs font-bold text-pine-foreground/95">
+              <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
                     अंडी शिल्लक
                   </span>
-                  <Package className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400">
+                    <Package className="size-4.5" aria-hidden="true" />
+                  </span>
                 </div>
-                <div className="mt-2 break-words font-display text-2xl font-extrabold leading-none text-pine-foreground tabular-nums sm:text-[1.75rem]">
+                <div className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none text-white tabular-nums sm:mt-2 sm:text-[1.75rem]">
                   {fmtNum(stockEggs)}
                 </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="break-words text-xs font-bold text-pine-foreground/95">
+              <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
                     खाद्य शिल्लक
                   </span>
-                  <Wheat className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-yellow-500/20 text-yellow-400">
+                    <Wheat className="size-4.5" aria-hidden="true" />
+                  </span>
                 </div>
-                <div className="mt-2 break-words font-display text-xl font-extrabold leading-tight text-gold tabular-nums sm:text-2xl">
+                <div className="mt-1.5 break-words font-display text-xl font-extrabold leading-tight text-yellow-300 tabular-nums sm:mt-2 sm:text-2xl">
                   {fmtKg(feed, lang)}
                 </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs md:col-span-2 lg:col-span-1">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="break-words text-xs font-bold text-pine-foreground/95">
+              <div className="col-span-2 min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs lg:col-span-1 sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
                     {span === "today"
                       ? "आजची मरतूक"
                       : span === "7d"
                         ? "7 दिवसांची मरतूक"
                         : "महिन्याची मरतूक"}
                   </span>
-                  <ShieldAlert className="size-4 shrink-0 text-rose-300" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400">
+                    <ShieldAlert className="size-4.5" aria-hidden="true" />
+                  </span>
                 </div>
-                <div className="mt-2 break-words font-display text-2xl font-extrabold leading-none text-pine-foreground tabular-nums sm:text-[1.75rem]">
-                  {fmtNum(stats.mortality)}
+                <div className="mt-1.5 flex items-baseline gap-2 sm:mt-2 lg:block">
+                  <div className="break-words font-display text-2xl font-extrabold leading-none text-white tabular-nums sm:text-[1.75rem]">
+                    {fmtNum(stats.mortality)}
+                  </div>
+                  <div className="text-[11px] font-bold text-rose-300 lg:mt-1.5">पक्षी</div>
                 </div>
-                <div className="mt-1.5 text-[11px] font-bold text-pine-foreground/90">पक्षी</div>
               </div>
             </div>
           ) : null}
 
           {tab === "मांस" ? (
-            <div className="grid grid-cols-1 gap-2.5 pt-1 md:grid-cols-2 lg:grid-cols-4 sm:gap-3">
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                <div className="text-xs font-bold text-pine-foreground/95">मांस बॅच पक्षी</div>
-                <div className="mt-2 break-words font-display text-2xl font-extrabold leading-none text-gold tabular-nums">
+            <div className="grid grid-cols-2 gap-2.5 pt-0.5 lg:grid-cols-4 sm:gap-3">
+              <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
+                    मांस बॅच पक्षी
+                  </span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
+                    <Layers className="size-4.5" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none text-amber-300 tabular-nums sm:mt-2">
                   {fmtNum(meat.birds)}
                 </div>
-                <div className="mt-1.5 text-[11px] font-bold text-pine-foreground/90">
+                <div className="mt-1 text-[11px] font-bold text-white/85">
                   बॅचेस: {fmtNum(meat.batchCount)}
                 </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                <div className="text-xs font-bold text-pine-foreground/95">सरासरी वजन</div>
-                <div className="mt-2 break-words font-display text-xl font-extrabold leading-none text-pine-foreground tabular-nums sm:text-2xl">
+              <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
+                    सरासरी वजन
+                  </span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+                    <TrendingUp className="size-4.5" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="mt-1.5 break-words font-display text-xl font-extrabold leading-none text-white tabular-nums sm:mt-2 sm:text-2xl">
                   {meat.avgWeightG > 0 ? `${fmtNum(meat.avgWeightG)} ग्रॅम` : "0 ग्रॅम"}
                 </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                <div className="text-xs font-bold text-pine-foreground/95">मृत्यू प्रमाण</div>
-                <div className="mt-2 break-words font-display text-2xl font-extrabold leading-none text-pine-foreground tabular-nums">
+              <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
+                    मृत्यू प्रमाण
+                  </span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400">
+                    <ShieldAlert className="size-4.5" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="mt-1.5 break-words font-display text-2xl font-extrabold leading-none text-white tabular-nums sm:mt-2">
                   {meat.mortalityPct}%
                 </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                <div className="text-xs font-bold text-pine-foreground/95">खाद्य शिल्लक</div>
-                <div className="mt-2 break-words font-display text-xl font-extrabold leading-tight text-gold tabular-nums sm:text-2xl">
+              <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
+                    खाद्य शिल्लक
+                  </span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-yellow-500/20 text-yellow-400">
+                    <Wheat className="size-4.5" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="mt-1.5 break-words font-display text-xl font-extrabold leading-tight text-yellow-300 tabular-nums sm:mt-2 sm:text-2xl">
                   {fmtKg(feed, lang)}
                 </div>
               </div>
@@ -377,33 +417,54 @@ function Home() {
           ) : null}
 
           {tab === "हॅचरी" ? (
-            <div className="grid gap-2.5 pt-1">
-              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
-                <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                  <div className="text-xs font-bold text-pine-foreground/95">इनक्युबेटरमधील अंडी</div>
-                  <div className="mt-2 font-display text-2xl font-extrabold leading-none text-gold tabular-nums">
+            <div className="grid gap-2.5 pt-0.5">
+              <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
+                <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
+                      इनक्युबेटरमधील अंडी
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
+                      <Egg className="size-4.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="mt-1.5 font-display text-2xl font-extrabold leading-none text-amber-300 tabular-nums sm:mt-2">
                     {fmtNum(incubating)}
                   </div>
                 </div>
 
-                <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs">
-                  <div className="text-xs font-bold text-pine-foreground/95">अंडी शिल्लक</div>
-                  <div className="mt-2 font-display text-2xl font-extrabold leading-none text-pine-foreground tabular-nums">
+                <div className="min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs sm:p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
+                      अंडी शिल्लक
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400">
+                      <Package className="size-4.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="mt-1.5 font-display text-2xl font-extrabold leading-none text-white tabular-nums sm:mt-2">
                     {fmtNum(stockEggs)}
                   </div>
-                  <div className="mt-1.5 text-[11px] font-bold text-gold">
+                  <div className="mt-1 text-[11px] font-bold text-sky-300">
                     एकूण सेट: {fmtNum(hatch.eggsSet)}
                   </div>
                 </div>
 
-                <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0B241C]/80 p-3.5 backdrop-blur-xs md:col-span-2 lg:col-span-1">
-                  <div className="text-xs font-bold text-pine-foreground/95">जिवंत पिल्ले</div>
-                  <div className="mt-2 font-display text-2xl font-extrabold leading-none text-gold tabular-nums">
+                <div className="col-span-2 min-w-0 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F3226]/95 via-[#0B261E]/95 to-[#071A14]/95 p-2.5 shadow-sm backdrop-blur-xs lg:col-span-1 sm:p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="min-w-0 break-words text-xs font-bold leading-snug text-white/95">
+                      जिवंत पिल्ले
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+                      <FlaskConical className="size-4.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="mt-1.5 font-display text-2xl font-extrabold leading-none text-emerald-300 tabular-nums sm:mt-2">
                     {fmtNum(hatch.hatched)}
                   </div>
                   <Link
                     to="/lab"
-                    className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-pine-foreground underline"
+                    className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-white/90 underline"
                   >
                     <FlaskConical className="size-3" />
                     नोंदी पहा
@@ -490,7 +551,7 @@ function Home() {
       ) : null}
 
       {/* Quick Entry Grid: 4 Distinct Action Cards */}
-      <Panel>
+      <Panel className="p-2.5 sm:p-4">
         <SectionHeader
           title="एका क्लिकमध्ये नोंद"
           sub="रोजच्या नोंदी, साठा, विक्री आणि खर्च झटपट भरा"
@@ -506,26 +567,26 @@ function Home() {
             </button>
           }
         />
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-4 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 sm:gap-3">
           <button
             type="button"
             onClick={() => (locked ? openProLock("रोजची नोंद") : open("daily"))}
-            className="relative flex min-h-[58px] min-w-0 flex-row items-center justify-start gap-3 rounded-2xl border border-card-line bg-background px-3.5 py-2.5 text-left transition-colors hover:border-gold hover:bg-tint-amber/35 active:scale-[0.98] md:min-h-[92px] md:flex-col md:justify-center md:gap-1.5 md:px-3 md:py-3 md:text-center"
+            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-amber-200/70 bg-gradient-to-b from-white to-amber-50/50 p-2.5 text-center shadow-xs transition-all hover:border-amber-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
           >
             {locked ? (
               <Lock
-                className="absolute right-2.5 top-2.5 size-3.5 text-gold-deep"
+                className="absolute right-2 top-2 size-3.5 text-gold-deep sm:right-2.5 sm:top-2.5"
                 aria-label="PRO लॉक"
               />
             ) : null}
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-tint-amber text-tint-amber-ink">
-              <Egg className="size-5" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 sm:h-11 sm:w-11">
+              <Egg className="size-4.5 sm:size-5" />
             </span>
-            <div className="min-w-0 flex-1 md:flex-none">
-              <div className="break-words text-sm font-extrabold leading-tight text-foreground">
+            <div className="min-w-0">
+              <div className="break-words text-xs font-extrabold leading-tight text-foreground sm:text-sm">
                 रोजची नोंद
               </div>
-              <div className="mt-0.5 break-words text-[11px] font-medium text-muted-foreground">
+              <div className="mt-0.5 break-words text-[10.5px] font-medium text-muted-foreground sm:text-[11px]">
                 अंडी व मरतूक
               </div>
             </div>
@@ -534,22 +595,22 @@ function Home() {
           <button
             type="button"
             onClick={() => (locked ? openProLock("अंडी / खाद्य") : open("eggsFeed"))}
-            className="relative flex min-h-[58px] min-w-0 flex-row items-center justify-start gap-3 rounded-2xl border border-card-line bg-background px-3.5 py-2.5 text-left transition-colors hover:border-primary/40 hover:bg-tint-sky/35 active:scale-[0.98] md:min-h-[92px] md:flex-col md:justify-center md:gap-1.5 md:px-3 md:py-3 md:text-center"
+            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-emerald-200/70 bg-gradient-to-b from-white to-emerald-50/50 p-2.5 text-center shadow-xs transition-all hover:border-emerald-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
           >
             {locked ? (
               <Lock
-                className="absolute right-2.5 top-2.5 size-3.5 text-gold-deep"
+                className="absolute right-2 top-2 size-3.5 text-gold-deep sm:right-2.5 sm:top-2.5"
                 aria-label="PRO लॉक"
               />
             ) : null}
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-tint-sky text-tint-sky-ink">
-              <Wheat className="size-5" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 sm:h-11 sm:w-11">
+              <Wheat className="size-4.5 sm:size-5" />
             </span>
-            <div className="min-w-0 flex-1 md:flex-none">
-              <div className="break-words text-sm font-extrabold leading-tight text-foreground">
+            <div className="min-w-0">
+              <div className="break-words text-xs font-extrabold leading-tight text-foreground sm:text-sm">
                 अंडी / खाद्य
               </div>
-              <div className="mt-0.5 break-words text-[11px] font-medium text-muted-foreground">
+              <div className="mt-0.5 break-words text-[10.5px] font-medium text-muted-foreground sm:text-[11px]">
                 खाद्य वापर व साठा
               </div>
             </div>
@@ -558,22 +619,22 @@ function Home() {
           <button
             type="button"
             onClick={() => (locked ? openProLock("विक्री") : open("sale"))}
-            className="relative flex min-h-[58px] min-w-0 flex-row items-center justify-start gap-3 rounded-2xl border border-card-line bg-background px-3.5 py-2.5 text-left transition-colors hover:border-primary/40 hover:bg-tint-green/40 active:scale-[0.98] md:min-h-[92px] md:flex-col md:justify-center md:gap-1.5 md:px-3 md:py-3 md:text-center"
+            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-blue-200/70 bg-gradient-to-b from-white to-blue-50/50 p-2.5 text-center shadow-xs transition-all hover:border-blue-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
           >
             {locked ? (
               <Lock
-                className="absolute right-2.5 top-2.5 size-3.5 text-gold-deep"
+                className="absolute right-2 top-2 size-3.5 text-gold-deep sm:right-2.5 sm:top-2.5"
                 aria-label="PRO लॉक"
               />
             ) : null}
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-tint-green text-tint-green-ink">
-              <ShoppingCart className="size-5" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 sm:h-11 sm:w-11">
+              <ShoppingCart className="size-4.5 sm:size-5" />
             </span>
-            <div className="min-w-0 flex-1 md:flex-none">
-              <div className="break-words text-sm font-extrabold leading-tight text-foreground">
+            <div className="min-w-0">
+              <div className="break-words text-xs font-extrabold leading-tight text-foreground sm:text-sm">
                 विक्री
               </div>
-              <div className="mt-0.5 break-words text-[11px] font-medium text-muted-foreground">
+              <div className="mt-0.5 break-words text-[10.5px] font-medium text-muted-foreground sm:text-[11px]">
                 नगद व उधारी
               </div>
             </div>
@@ -582,22 +643,22 @@ function Home() {
           <button
             type="button"
             onClick={() => (locked ? openProLock("खर्च") : open("expense"))}
-            className="relative flex min-h-[58px] min-w-0 flex-row items-center justify-start gap-3 rounded-2xl border border-card-line bg-background px-3.5 py-2.5 text-left transition-colors hover:border-destructive/40 hover:bg-tint-rose/35 active:scale-[0.98] md:min-h-[92px] md:flex-col md:justify-center md:gap-1.5 md:px-3 md:py-3 md:text-center"
+            className="relative flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-rose-200/70 bg-gradient-to-b from-white to-rose-50/50 p-2.5 text-center shadow-xs transition-all hover:border-rose-400 hover:shadow-sm active:scale-[0.98] sm:min-h-[92px] sm:p-3"
           >
             {locked ? (
               <Lock
-                className="absolute right-2.5 top-2.5 size-3.5 text-gold-deep"
+                className="absolute right-2 top-2 size-3.5 text-gold-deep sm:right-2.5 sm:top-2.5"
                 aria-label="PRO लॉक"
               />
             ) : null}
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-tint-rose text-tint-rose-ink">
-              <Receipt className="size-5" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700 sm:h-11 sm:w-11">
+              <Receipt className="size-4.5 sm:size-5" />
             </span>
-            <div className="min-w-0 flex-1 md:flex-none">
-              <div className="break-words text-sm font-extrabold leading-tight text-foreground">
+            <div className="min-w-0">
+              <div className="break-words text-xs font-extrabold leading-tight text-foreground sm:text-sm">
                 खर्च
               </div>
-              <div className="mt-0.5 break-words text-[11px] font-medium text-muted-foreground">
+              <div className="mt-0.5 break-words text-[10.5px] font-medium text-muted-foreground sm:text-[11px]">
                 खाद्य व इतर खर्च
               </div>
             </div>
@@ -844,7 +905,7 @@ function Home() {
             </span>
           }
         />
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 sm:gap-3">
           <Link
             to="/accounts"
             onClick={(e) => {
@@ -853,35 +914,35 @@ function Home() {
                 openProLock("हिशोब");
               }
             }}
-            className="min-w-0 rounded-2xl border border-card-line bg-card p-3.5 shadow-card transition-colors hover:border-primary/40"
+            className="min-w-0 rounded-2xl border border-card-line bg-card p-2.5 shadow-card transition-colors hover:border-emerald-400 sm:p-3.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="flex min-w-0 items-center gap-1 break-words text-xs font-bold text-muted-foreground">
                 <span>विक्री · {spanLabel}</span>
                 {locked ? <Lock className="size-3 shrink-0 text-gold-deep" /> : null}
               </span>
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-tint-green text-tint-green-ink">
-                <ShoppingCart className="size-3.5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                <ShoppingCart className="size-4" />
               </span>
             </div>
-            <div className="mt-2 font-display text-2xl font-extrabold text-primary tabular-nums">
+            <div className="mt-1.5 font-display text-xl font-extrabold text-primary tabular-nums sm:mt-2 sm:text-2xl">
               {fmtRupee(stats.salesTotal)}
             </div>
           </Link>
 
           <Link
             to="/reports"
-            className="min-w-0 rounded-2xl border border-card-line bg-card p-3.5 shadow-card transition-colors hover:border-primary/40"
+            className="min-w-0 rounded-2xl border border-card-line bg-card p-2.5 shadow-card transition-colors hover:border-amber-400 sm:p-3.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="min-w-0 break-words text-xs font-bold text-muted-foreground">
                 विकलेली अंडी · {spanLabel}
               </span>
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-tint-amber text-tint-amber-ink">
-                <Egg className="size-3.5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <Egg className="size-4" />
               </span>
             </div>
-            <div className="mt-2 font-display text-2xl font-extrabold text-foreground tabular-nums">
+            <div className="mt-1.5 font-display text-xl font-extrabold text-foreground tabular-nums sm:mt-2 sm:text-2xl">
               {fmtNum(stats.eggsSold)}
             </div>
           </Link>
@@ -894,18 +955,18 @@ function Home() {
                 openProLock("ग्राहक / उधारी");
               }
             }}
-            className="min-w-0 rounded-2xl border border-card-line bg-card p-3.5 shadow-card transition-colors hover:border-primary/40"
+            className="min-w-0 rounded-2xl border border-card-line bg-card p-2.5 shadow-card transition-colors hover:border-violet-400 sm:p-3.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="flex min-w-0 items-center gap-1 break-words text-xs font-bold text-muted-foreground">
                 <span>ग्राहकांकडून येणे</span>
                 {locked ? <Lock className="size-3 shrink-0 text-gold-deep" /> : null}
               </span>
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-tint-lilac text-tint-lilac-ink">
-                <HandCoins className="size-3.5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
+                <HandCoins className="size-4" />
               </span>
             </div>
-            <div className="mt-2 font-display text-2xl font-extrabold text-foreground tabular-nums">
+            <div className="mt-1.5 font-display text-xl font-extrabold text-foreground tabular-nums sm:mt-2 sm:text-2xl">
               {fmtRupee(receivable)}
             </div>
           </Link>
@@ -918,18 +979,18 @@ function Home() {
                 openProLock("हिशोब");
               }
             }}
-            className="min-w-0 rounded-2xl border border-card-line bg-card p-3.5 shadow-card transition-colors hover:border-primary/40"
+            className="min-w-0 rounded-2xl border border-card-line bg-card p-2.5 shadow-card transition-colors hover:border-rose-400 sm:p-3.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="flex min-w-0 items-center gap-1 break-words text-xs font-bold text-muted-foreground">
                 <span>खर्च · {spanLabel}</span>
                 {locked ? <Lock className="size-3 shrink-0 text-gold-deep" /> : null}
               </span>
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-tint-rose text-tint-rose-ink">
-                <Wallet className="size-3.5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700">
+                <Wallet className="size-4" />
               </span>
             </div>
-            <div className="mt-2 font-display text-2xl font-extrabold text-destructive tabular-nums">
+            <div className="mt-1.5 font-display text-xl font-extrabold text-destructive tabular-nums sm:mt-2 sm:text-2xl">
               {fmtRupee(stats.expensesTotal)}
             </div>
           </Link>
@@ -942,18 +1003,18 @@ function Home() {
                 openProLock("पुरवठादार / देणी");
               }
             }}
-            className="min-w-0 rounded-2xl border border-card-line bg-card p-3.5 shadow-card transition-colors hover:border-primary/40 md:col-span-2 lg:col-span-1"
+            className="col-span-2 min-w-0 rounded-2xl border border-card-line bg-card p-2.5 shadow-card transition-colors hover:border-sky-400 xl:col-span-1 sm:p-3.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="flex min-w-0 items-center gap-1 break-words text-xs font-bold text-muted-foreground">
                 <span>पुरवठादार देणे</span>
                 {locked ? <Lock className="size-3 shrink-0 text-gold-deep" /> : null}
               </span>
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-tint-amber text-tint-amber-ink">
-                <Receipt className="size-3.5" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                <Receipt className="size-4" />
               </span>
             </div>
-            <div className="mt-2 font-display text-2xl font-extrabold text-foreground tabular-nums">
+            <div className="mt-1.5 font-display text-xl font-extrabold text-foreground tabular-nums sm:mt-2 sm:text-2xl">
               {fmtRupee(payable)}
             </div>
           </Link>

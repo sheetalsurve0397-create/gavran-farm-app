@@ -103,30 +103,28 @@ export function PWAInstallBanner() {
       <div
         role="region"
         aria-label="GavRan Farm अ‍ॅप इन्स्टॉल करा"
-        className="border-b border-gold-deep/40 bg-tint-amber text-foreground shadow-sm"
+        className="fixed bottom-[86px] left-3 right-3 z-40 mx-auto max-w-md lg:bottom-5 lg:left-auto lg:right-24 lg:w-auto lg:min-w-[390px]"
       >
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-5 lg:px-8">
+        <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-gold/45 bg-gradient-to-r from-[#0D2920]/98 via-[#133B2E]/98 to-[#174636]/98 px-3 py-2.5 text-white shadow-float backdrop-blur-md">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-pine text-gold">
-              <Smartphone className="size-4" aria-hidden="true" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/30">
+              <Smartphone className="size-4.5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="break-words text-xs font-extrabold leading-snug text-primary sm:text-sm">
-                GavRan Farm अ‍ॅप मोबाईलवर इन्स्टॉल करा
+              <p className="break-words text-xs font-extrabold leading-snug text-white sm:text-[13px]">
+                GavRan Farm अ‍ॅप थेट स्क्रीनवर!
               </p>
-              {isIOS && !isInstallable ? (
-                <p className="break-words text-[11px] font-semibold text-tint-amber-ink">
-                  iPhone Safari: Share → Add to Home Screen
-                </p>
-              ) : null}
+              <p className="break-words text-[10.5px] font-semibold text-emerald-200">
+                {isIOS && !isInstallable
+                  ? "Safari: Share → Add to Home Screen"
+                  : "ऑफलाईन वापर व एक-टॅप प्रवेश"}
+              </p>
             </div>
           </div>
+
           <div className="flex shrink-0 items-center gap-1.5">
-            <Button
+            <button
               type="button"
-              size="sm"
-              variant="default"
-              className="min-h-[36px] px-3.5 text-xs font-extrabold md:h-8"
               onClick={() => {
                 if (isInstallable) {
                   void install();
@@ -134,15 +132,15 @@ export function PWAInstallBanner() {
                   setShowIOSGuide(true);
                 }
               }}
+              className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-amber-400 via-gold to-emerald-400 px-2.5 text-[11px] font-extrabold text-[#0B241C] shadow-sm transition-transform hover:brightness-105 active:scale-[0.97] sm:px-3 sm:text-xs"
             >
-              <Download className="size-3.5" aria-hidden="true" />
-              <span data-no-translate>Install</span>
-            </Button>
+              <span>📲 अ‍ॅप इन्स्टॉल करा</span>
+            </button>
             <button
               type="button"
               aria-label="बंद करा"
               onClick={handleDismiss}
-              className="grid size-9 shrink-0 place-items-center rounded-lg text-tint-amber-ink transition-colors hover:bg-black/10 hover:text-foreground"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/15 hover:text-white"
             >
               <X className="size-4" />
             </button>

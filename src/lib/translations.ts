@@ -988,4 +988,10 @@ export const translations: Record<string, readonly [string, string]> = {
     "₹99/month & ₹799/year + Free E-book",
     "₹99/महीना व ₹799/वर्ष + मुफ्त ई-बुक",
   ],
+  "GavRan Farm अ‍ॅप थेट स्क्रीनवर!": [
+    "GavRan Farm App on Your Home Screen!",
+    "GavRan Farm ऐप सीधे होम स्क्रीन पर!",
+  ],
+  "ऑफलाईन वापर व एक-टॅप प्रवेश": ["Offline access & one-tap launch", "ऑफ़लाइन उपयोग व एक-टैप एक्सेस"],
+  "📲 अ‍ॅप इन्स्टॉल करा": ["📲 Install App", "📲 ऐप इंस्टॉल करें"],
 };
