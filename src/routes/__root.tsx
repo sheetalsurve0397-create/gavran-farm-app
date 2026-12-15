@@ -159,6 +159,12 @@ function RootComponent() {
   const router = useRouter();
   const lang = useLang();
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hostname.toLowerCase().endsWith(".vercel.app")) {
+      const target = `https://app.gavranfarm.in${window.location.pathname}${window.location.search}${window.location.hash}`;
+      window.location.replace(target);
+      return;
+    }
     setupServiceWorker();
   }, []);
   useLayoutEffect(() => {

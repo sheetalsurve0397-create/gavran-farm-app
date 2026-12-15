@@ -1,10 +1,10 @@
 {
-  "id": "/",
+  "id": "https://app.gavranfarm.in/",
   "name": "GavRan Farm",
   "short_name": "GavRan Farm",
   "description": "मातीचा सुगंध, तंत्रज्ञानाची साथ · अंडी, खाद्य, बॅच, विक्री आणि उधारीचा रोजचा हिशोब.",
   "lang": "mr",
-  "start_url": "/",
+  "start_url": "https://app.gavranfarm.in/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f7f5ee",
