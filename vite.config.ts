@@ -79,7 +79,7 @@ export default defineConfig({
     server: { entry: "server" },
   },
   nitro: {
-    preset: "node-server",
+    preset: process.env.VERCEL || process.env.NITRO_PRESET === "vercel" ? "vercel" : "node-server",
   },
   vite: {
     server: {
