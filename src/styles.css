@@ -289,6 +289,10 @@
   }
 }
 
+html[data-splash-seen="1"] [data-custom-splash] {
+  display: none;
+}
+
 @utility animate-marquee {
   animation: marquee-scroll 28s linear infinite;
 }

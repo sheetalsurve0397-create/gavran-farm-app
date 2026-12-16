@@ -35,10 +35,10 @@ const INSTALL_DISMISS_KEY = "gavranfarm:install-banner-dismissed";
 
 export function PWAInstallGuideModal() {
   const open = useInstallGuideOpen();
-  const { isIOS } = usePWAInstall();
+  const { isIOS, isInstalled } = usePWAInstall();
 
   return (
-    <Dialog open={open} onOpenChange={setInstallGuideOpen}>
+    <Dialog open={open && !isInstalled} onOpenChange={setInstallGuideOpen}>
       <DialogContent className="rounded-3xl border border-card-line bg-card p-5 text-foreground sm:max-w-sm">
         <DialogHeader className="text-left">
           <DialogTitle className="font-display text-lg font-extrabold text-primary">
@@ -159,15 +159,18 @@ export function PWAInstallBanner() {
 }
 
 export function PWAInstallMenuItem({ onNavigate }: { onNavigate?: () => void }) {
-  const { isInstallable, install } = usePWAInstall();
+  const { isInstalled, install } = usePWAInstall();
+
+  if (isInstalled) {
+    return null;
+  }
 
   const handleClick = async () => {
     onNavigate?.();
-    if (isInstallable) {
-      await install();
-      return;
+    const result = await install();
+    if (result === "unavailable") {
+      openInstallGuide();
     }
-    openInstallGuide();
   };
 
   return (
@@ -188,12 +191,15 @@ export function PWAInstallButton({
 }) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
 
+  if (isInstalled) {
+    return null;
+  }
+
   const handleClick = async () => {
-    if (isInstallable) {
-      await install();
-      return;
+    const result = await install();
+    if (result === "unavailable") {
+      openInstallGuide();
     }
-    openInstallGuide();
   };
 
   if (variant === "card") {
@@ -216,7 +222,7 @@ export function PWAInstallButton({
     );
   }
 
-  if (isInstalled || (!isInstallable && !isIOS)) {
+  if (!isInstallable && !isIOS) {
     return null;
   }
 

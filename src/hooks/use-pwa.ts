@@ -5,6 +5,11 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
 
+type PWAWindow = Window & {
+  deferredPrompt?: BeforeInstallPromptEvent | null;
+  __gavranAppInstalled?: boolean;
+};
+
 type PWAState = {
   isInstallable: boolean;
   isInstalled: boolean;
@@ -24,7 +29,9 @@ const listeners = new Set<() => void>();
 
 function detectStandalone(): boolean {
   if (typeof window === "undefined") return false;
+  const win = window as PWAWindow;
   return (
+    Boolean(win.__gavranAppInstalled) ||
     window.matchMedia("(display-mode: standalone)").matches ||
     (window.navigator as Navigator & { standalone?: boolean }).standalone === true
   );
@@ -55,6 +62,11 @@ function ensureInitialized() {
   if (initialized || typeof window === "undefined") return;
   initialized = true;
 
+  const win = window as PWAWindow;
+  if (!deferredPrompt && win.deferredPrompt) {
+    deferredPrompt = win.deferredPrompt;
+  }
+
   state = {
     isInstallable: Boolean(deferredPrompt),
     isInstalled: detectStandalone(),
@@ -62,21 +74,28 @@ function ensureInitialized() {
   };
 
   const mediaQuery = window.matchMedia("(display-mode: standalone)");
-  mediaQuery.addEventListener("change", (event) => {
-    if (event.matches) {
+  mediaQuery.addEventListener("change", () => {
+    const standalone = detectStandalone();
+    if (standalone) {
       deferredPrompt = null;
+      win.deferredPrompt = null;
       emit({ isInstalled: true, isInstallable: false });
+    } else {
+      emit({ isInstalled: false, isInstallable: Boolean(deferredPrompt) });
     }
   });
 
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredPrompt = event as BeforeInstallPromptEvent;
+    win.deferredPrompt = deferredPrompt;
     emit({ isInstallable: true });
   });
 
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
+    win.deferredPrompt = null;
+    win.__gavranAppInstalled = true;
     emit({ isInstalled: true, isInstallable: false });
   });
 }
@@ -105,23 +124,26 @@ function getServerSnapshot(): PWAState {
 export function usePWAInstall() {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const install = useCallback(async () => {
-    const promptEvent = deferredPrompt;
-    if (!promptEvent) return false;
+  const install = useCallback(async (): Promise<"accepted" | "dismissed" | "unavailable"> => {
+    const win = typeof window !== "undefined" ? (window as PWAWindow) : null;
+    const promptEvent = win?.deferredPrompt ?? deferredPrompt ?? null;
+    if (!promptEvent) return "unavailable";
 
     deferredPrompt = null;
+    if (win) win.deferredPrompt = null;
     emit({ isInstallable: false });
 
     try {
       await promptEvent.prompt();
       const { outcome } = await promptEvent.userChoice;
       if (outcome === "accepted") {
+        if (win) win.__gavranAppInstalled = true;
         emit({ isInstalled: true, isInstallable: false });
-        return true;
+        return "accepted";
       }
-      return false;
+      return "dismissed";
     } catch {
-      return false;
+      return "unavailable";
     }
   }, []);
 

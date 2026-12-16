@@ -17,9 +17,10 @@ export type SyncState = {
   status: "signed-out" | "syncing" | "saved" | "offline" | "error";
   email: string | null;
   displayName: string | null;
+  avatarUrl: string | null;
 };
 
-let state: SyncState = { status: "signed-out", email: null, displayName: null };
+let state: SyncState = { status: "signed-out", email: null, displayName: null, avatarUrl: null };
 const subs = new Set<() => void>();
 const set = (s: Partial<SyncState>) => {
   state = { ...state, ...s };
@@ -121,19 +122,31 @@ export function startCloudSync() {
     const rawName =
       session?.user.user_metadata?.["full_name"] ?? session?.user.user_metadata?.["name"];
     const nextDisplayName = typeof rawName === "string" && rawName.trim() ? rawName.trim() : null;
+    const rawAvatar =
+      session?.user.user_metadata?.["avatar_url"] ?? session?.user.user_metadata?.["picture"];
+    const nextAvatarUrl =
+      typeof rawAvatar === "string" && rawAvatar.trim() ? rawAvatar.trim() : null;
     const metaFarm = session?.user.user_metadata?.["farm_name"];
     profileFarmName = typeof metaFarm === "string" && metaFarm.trim() ? metaFarm.trim() : null;
     if (next && !isAdminEmail(nextEmail)) {
       clearAdminOwner();
     }
-    if (next === userId && nextEmail === state.email && nextDisplayName === state.displayName) {
+    if (
+      next === userId &&
+      nextEmail === state.email &&
+      nextDisplayName === state.displayName &&
+      nextAvatarUrl === state.avatarUrl
+    ) {
       return;
     }
     userId = next;
-    if (!next) return set({ status: "signed-out", email: null, displayName: null });
+    if (!next) {
+      return set({ status: "signed-out", email: null, displayName: null, avatarUrl: null });
+    }
     set({
       email: nextEmail,
       displayName: nextDisplayName,
+      avatarUrl: nextAvatarUrl,
       status: state.status === "signed-out" ? "syncing" : state.status,
     });
     setTimeout(() => void pull(next), 0);
@@ -145,7 +158,12 @@ export function startCloudSync() {
   };
 }
 
-const SERVER_SYNC_STATE: SyncState = { status: "signed-out", email: null, displayName: null };
+const SERVER_SYNC_STATE: SyncState = {
+  status: "signed-out",
+  email: null,
+  displayName: null,
+  avatarUrl: null,
+};
 
 export function getSyncState(): SyncState {
   return state;

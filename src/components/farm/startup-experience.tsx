@@ -15,6 +15,9 @@ import { cn } from "@/lib/utils";
 export const SPLASH_SESSION_KEY = "gavranfarm:splash-seen";
 export const ONBOARDING_LOCAL_KEY = "gavranfarm:onboarding-seen";
 
+const SPLASH_VISIBLE_MS = 5150;
+const SPLASH_TOTAL_MS = 5500;
+
 const ONBOARDING_STEPS = [
   "Google ने लॉगिन करा",
   "फार्मचा प्रकार निवडा (अंडी / मांस / हॅचरी / मिश्रित)",
@@ -23,7 +26,7 @@ const ONBOARDING_STEPS = [
   "Dashboard मधील नोंदी व रिपोर्ट पहा",
 ] as const;
 
-type SplashPhase = "idle" | "visible" | "fading" | "done";
+type SplashPhase = "visible" | "fading" | "done";
 
 function isAppShellRoute(pathname: string): boolean {
   return (
@@ -106,7 +109,7 @@ export function StartupExperience() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const inAppShell = isAppShellRoute(pathname);
 
-  const [splashPhase, setSplashPhase] = useState<SplashPhase>("idle");
+  const [splashPhase, setSplashPhase] = useState<SplashPhase>(inAppShell ? "visible" : "done");
   const [onboardingOpen, setOnboardingOpen] = useState(false);
 
   useEffect(() => {
@@ -132,17 +135,18 @@ export function StartupExperience() {
 
     const fadeTimer = window.setTimeout(() => {
       setSplashPhase("fading");
-    }, 2800);
+    }, SPLASH_VISIBLE_MS);
 
     const doneTimer = window.setTimeout(() => {
       try {
         window.sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
+        document.documentElement.dataset.splashSeen = "1";
       } catch {
         // ignore storage errors
       }
       setSplashPhase("done");
       window.dispatchEvent(new Event("gavranfarm:splash-done"));
-    }, 3150);
+    }, SPLASH_TOTAL_MS);
 
     return () => {
       window.clearTimeout(fadeTimer);
@@ -181,6 +185,7 @@ export function StartupExperience() {
     <>
       {splashPhase === "visible" || splashPhase === "fading" ? (
         <div
+          data-custom-splash
           role="status"
           aria-live="polite"
           aria-label="GavRan Farm"
@@ -189,22 +194,17 @@ export function StartupExperience() {
             splashPhase === "fading" ? "pointer-events-none opacity-0" : "opacity-100",
           )}
         >
-          {/* Subtle Botanical Leaf Accents in Top-Right and Bottom-Left Corners */}
           <BotanicalCornerAccent className="absolute -top-3 -right-3 size-48 opacity-90 sm:size-64" />
           <BotanicalCornerAccent className="absolute -bottom-3 -left-3 size-48 rotate-180 opacity-90 sm:size-64" />
 
-          {/* Top spacer for balanced vertical centering */}
           <div aria-hidden="true" className="h-4 sm:h-6" />
 
-          {/* Centerpiece Logo & Brand Headlines */}
-          <div className="relative z-10 flex max-w-md flex-col items-center animate-rise">
+          <div className="relative z-10 flex max-w-md flex-col items-center">
             <div className="relative flex items-center justify-center">
-              {/* Soft Radial Light Burst Behind Logo */}
               <div
                 aria-hidden="true"
                 className="splash-motion-target pointer-events-none absolute size-52 rounded-full bg-[radial-gradient(circle,_rgba(244,201,93,0.34)_0%,_rgba(244,201,93,0.12)_45%,_transparent_72%)] blur-xl animate-[splash-glow_2.2s_ease-in-out_infinite] sm:size-64"
               />
-              {/* Glowing Golden Ring */}
               <div className="relative grid size-28 place-items-center rounded-full border-2 border-[#F4C95D] bg-[#0E2B1D]/75 p-1.5 shadow-[0_0_32px_rgba(244,201,93,0.42),inset_0_0_16px_rgba(244,201,93,0.22)] sm:size-32">
                 <div className="grid size-full place-items-center overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-[#F4C95D]/40">
                   <img
@@ -235,10 +235,9 @@ export function StartupExperience() {
             </p>
           </div>
 
-          {/* Bottom Loader: Golden-Bordered Progress Bar & Pulsing Dots */}
           <div className="relative z-10 flex w-full max-w-[16rem] flex-col items-center pb-2 sm:max-w-xs">
             <div className="h-2.5 w-full overflow-hidden rounded-full border border-[#F4C95D]/80 bg-[#091D13]/85 p-0.5 shadow-[0_0_16px_rgba(244,201,93,0.18)]">
-              <div className="h-full w-full origin-left animate-[splash-load_2.8s_ease-in-out_forwards] rounded-full bg-gradient-to-r from-[#D9A738] via-[#F4C95D] to-[#FFE79E]" />
+              <div className="h-full w-full origin-left animate-[splash-load_5.2s_ease-in-out_forwards] rounded-full bg-gradient-to-r from-[#D9A738] via-[#F4C95D] to-[#FFE79E]" />
             </div>
 
             <p className="mt-3 text-xs font-semibold text-[#F7F5EE]/90 sm:text-sm">
@@ -254,7 +253,6 @@ export function StartupExperience() {
         </div>
       ) : null}
 
-      {/* First-Time Onboarding Modal */}
       <Dialog
         open={onboardingOpen}
         onOpenChange={(open) => {

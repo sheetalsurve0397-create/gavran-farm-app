@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { AccountSync } from "@/components/farm/account-sync";
 import { Batches } from "@/components/farm/batches";
 import { DataBackupCard } from "@/components/farm/data-backup";
 import { useForms } from "@/components/farm/forms-context";
@@ -331,6 +332,7 @@ function More() {
   return (
     <div className="grid w-full min-w-0 gap-5">
       <PageTitle title="अधिक" sub="फार्म बदला, PRO प्लॅन्स, मदत आणि सेटिंग्ज" />
+      <AccountSync />
       <PWAInstallButton variant="card" />
       <FarmSwitcher />
       <PlansAndSupport />

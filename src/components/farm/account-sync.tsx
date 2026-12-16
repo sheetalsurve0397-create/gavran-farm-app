@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   UserCheck,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useForms } from "@/components/farm/forms-context";
 import { ProStatusBadge, useEffectiveAdmin } from "@/components/farm/pro-activation";
@@ -19,6 +20,58 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useSyncState } from "@/lib/farm/cloud-sync";
 import { clearAdminOwner, toggleAdminLockPreview } from "@/lib/farm/pro";
+import { cn } from "@/lib/utils";
+
+export function ProfileAvatar({
+  name,
+  avatarUrl,
+  size = "md",
+  className,
+}: {
+  name: string | null;
+  avatarUrl: string | null;
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [avatarUrl]);
+
+  const dim = size === "sm" ? "size-9" : "size-10";
+  const iconDim = size === "sm" ? "size-4" : "size-5";
+  const initial = name?.trim().charAt(0).toUpperCase();
+
+  if (avatarUrl && !imgError) {
+    return (
+      <img
+        src={avatarUrl}
+        alt={name ?? "प्रोफाईल फोटो"}
+        referrerPolicy="no-referrer"
+        onError={() => setImgError(true)}
+        className={cn(
+          dim,
+          "shrink-0 rounded-full border border-gold/60 bg-card object-cover shadow-xs",
+          className,
+        )}
+      />
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        dim,
+        "grid shrink-0 place-items-center rounded-full border border-gold/50 bg-pine font-display text-sm font-extrabold text-gold",
+        className,
+      )}
+    >
+      {initial || <UserCheck className={iconDim} />}
+    </span>
+  );
+}
 
 const LABEL = {
   syncing: "जतन होत आहे…",
@@ -97,7 +150,7 @@ export function AccountSync() {
 
   if (s.status === "signed-out") {
     return (
-      <Panel>
+      <Panel className="border-2 border-gold/80 bg-gradient-to-br from-tint-amber/60 via-card to-tint-green/50">
         <SectionHeader
           title="माझे खाते"
           sub={
@@ -115,10 +168,17 @@ export function AccountSync() {
             onOpenAdminPanel={openAdminPanel}
           />
         ) : null}
-        <Button asChild size="xl" className="w-full">
+        <Button asChild size="xl" variant="gold" className="w-full font-extrabold shadow-sm">
           <Link
             to="/auth"
-            onClick={() => sessionStorage.setItem("gavranfarm:after-login", "/plans")}
+            onClick={() =>
+              sessionStorage.setItem(
+                "gavranfarm:after-login",
+                typeof window !== "undefined" && window.location.pathname === "/more"
+                  ? "/more"
+                  : "/plans",
+              )
+            }
           >
             <LogIn />
             Google ने लॉगिन करा / खाते उघडा
@@ -134,9 +194,7 @@ export function AccountSync() {
       <SectionHeader title="माझे खाते" sub="Google खात्याशी सुरक्षित जोडलेले" />
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-success/30 bg-tint-green/55 px-3.5 py-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-pine text-gold">
-            <UserCheck className="size-5" aria-hidden="true" />
-          </span>
+          <ProfileAvatar name={accountName} avatarUrl={s.avatarUrl} size="md" />
           <div className="min-w-0">
             <div data-no-translate className="truncate text-sm font-extrabold text-foreground">
               {accountName}

@@ -139,6 +139,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.json" },
     ],
+    scripts: [
+      {
+        children:
+          'try{if(sessionStorage.getItem("gavranfarm:splash-seen")==="1")document.documentElement.dataset.splashSeen="1";}catch{}window.deferredPrompt=null;window.__gavranAppInstalled=false;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.deferredPrompt=e;});window.addEventListener("appinstalled",function(){window.deferredPrompt=null;window.__gavranAppInstalled=true;});',
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -148,7 +154,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="mr">
+    <html lang="mr" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

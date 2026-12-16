@@ -1004,6 +1004,10 @@ export const translations: Record<string, readonly [string, string]> = {
   ],
   "पहिल्या दिवशी या ५ पायऱ्या करा:": ["Follow these 5 steps on day one:", "पहले दिन ये 5 कदम पूरे करें:"],
   "Google ने लॉगिन करा": ["Sign in with Google", "Google से लॉगिन करें"],
+  "तुमच्या फार्मच्या नोंदी सुरक्षित ठेवण्यासाठी खाते जोडा": [
+    "Connect an account to keep your farm records safe",
+    "अपने फार्म के रिकॉर्ड सुरक्षित रखने के लिए खाता जोड़ें",
+  ],
   "फार्मचा प्रकार निवडा (अंडी / मांस / हॅचरी / मिश्रित)": [
     "Choose farm type (Eggs / Meat / Hatchery / Mixed)",
     "फार्म प्रकार चुनें (अंडा / मांस / हैचरी / मिश्रित)",

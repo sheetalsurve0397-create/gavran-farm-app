@@ -31,13 +31,12 @@ import {
   ShoppingBag,
   ShoppingCart,
   Sparkles,
-  User,
-  UserCheck,
   Wallet,
   Wheat,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { ProfileAvatar } from "@/components/farm/account-sync";
 import { useForms } from "@/components/farm/forms-context";
 import { useEffectiveAdmin, useIsProLocked } from "@/components/farm/pro-activation";
 import { PWAInstallButton, PWAInstallMenuItem } from "@/components/farm/pwa-install";
@@ -237,8 +236,43 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
   const sync = useSyncState();
   const { openProLock, openAdminPanel } = useForms();
 
+  const sidebarProfileName = sync.displayName ?? sync.email?.split("@")[0] ?? "Google खाते";
+
   return (
     <div className="flex flex-col gap-3 sm:gap-3.5">
+      {sync.status !== "signed-out" ? (
+        <div className="border-b border-white/10 pb-2.5">
+          <Link
+            to="/plans"
+            onClick={onNavigate}
+            className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-primary-deep/85 p-2 text-left transition-colors hover:border-gold/50 hover:bg-primary-deep"
+          >
+            <ProfileAvatar
+              name={sidebarProfileName}
+              avatarUrl={sync.avatarUrl}
+              size="sm"
+              className="border-gold/70"
+            />
+            <div className="min-w-0 flex-1">
+              <div
+                data-no-translate
+                className="truncate text-xs font-extrabold leading-tight text-pine-foreground"
+              >
+                {sidebarProfileName}
+              </div>
+              {sync.email ? (
+                <div
+                  data-no-translate
+                  className="mt-0.5 truncate text-[10.5px] font-medium text-pine-foreground/75"
+                >
+                  {sync.email}
+                </div>
+              ) : null}
+            </div>
+          </Link>
+        </div>
+      ) : null}
+
       {NAV_GROUPS.map((group) => (
         <div key={group.title} className="grid gap-0.5 sm:gap-1">
           <div className="flex items-center justify-between gap-1 px-2 pb-0.5 text-[10.5px] font-bold text-pine-foreground/65 sm:text-[11px]">
@@ -546,27 +580,6 @@ export function AppHeader() {
               </span>
             ) : null}
           </button>
-
-          <Link
-            to="/plans"
-            aria-label={
-              sync.status !== "signed-out"
-                ? `माझे खाते: ${sync.displayName ?? sync.email ?? "लॉगिन सक्रिय"}`
-                : "माझे खाते व प्लॅन"
-            }
-            title={
-              sync.status !== "signed-out"
-                ? (sync.displayName ?? sync.email ?? "माझे खाते व प्लॅन")
-                : "माझे खाते व प्लॅन"
-            }
-            className="hidden size-9 shrink-0 items-center justify-center rounded-lg text-pine-foreground/90 transition-colors hover:bg-primary-deep hover:text-gold sm:inline-flex"
-          >
-            {sync.status !== "signed-out" ? (
-              <UserCheck className="size-[18px] text-gold" />
-            ) : (
-              <User className="size-[18px]" />
-            )}
-          </Link>
 
           {locked ? (
             <button
