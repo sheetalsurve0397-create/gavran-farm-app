@@ -33,7 +33,11 @@ function detectStandalone(): boolean {
   return (
     Boolean(win.__gavranAppInstalled) ||
     window.matchMedia("(display-mode: standalone)").matches ||
-    (window.navigator as Navigator & { standalone?: boolean }).standalone === true
+    window.matchMedia("(display-mode: fullscreen)").matches ||
+    window.matchMedia("(display-mode: minimal-ui)").matches ||
+    window.matchMedia("(display-mode: window-controls-overlay)").matches ||
+    (window.navigator as Navigator & { standalone?: boolean }).standalone === true ||
+    (typeof document !== "undefined" && document.referrer.startsWith("android-app://"))
   );
 }
 
@@ -73,8 +77,7 @@ function ensureInitialized() {
     isIOS: detectIOS(),
   };
 
-  const mediaQuery = window.matchMedia("(display-mode: standalone)");
-  mediaQuery.addEventListener("change", () => {
+  const syncDisplayMode = () => {
     const standalone = detectStandalone();
     if (standalone) {
       deferredPrompt = null;
@@ -83,7 +86,16 @@ function ensureInitialized() {
     } else {
       emit({ isInstalled: false, isInstallable: Boolean(deferredPrompt) });
     }
-  });
+  };
+
+  for (const query of [
+    "(display-mode: standalone)",
+    "(display-mode: fullscreen)",
+    "(display-mode: minimal-ui)",
+    "(display-mode: window-controls-overlay)",
+  ]) {
+    window.matchMedia(query).addEventListener("change", syncDisplayMode);
+  }
 
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
@@ -123,6 +135,14 @@ function getServerSnapshot(): PWAState {
 
 export function usePWAInstall() {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  useEffect(() => {
+    if (detectStandalone() && !state.isInstalled) {
+      deferredPrompt = null;
+      (window as PWAWindow).deferredPrompt = null;
+      emit({ isInstalled: true, isInstallable: false });
+    }
+  }, []);
 
   const install = useCallback(async (): Promise<"accepted" | "dismissed" | "unavailable"> => {
     const win = typeof window !== "undefined" ? (window as PWAWindow) : null;

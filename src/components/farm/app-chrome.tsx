@@ -68,6 +68,7 @@ import { fmtKg, fmtNum } from "@/lib/farm/format";
 import { clearAdminOwner, toggleAdminLockPreview } from "@/lib/farm/pro";
 import { farm, setDemoMode, useDemoMode, useFarm } from "@/lib/farm/store";
 import { useToday } from "@/lib/farm/use-today";
+import { usePWAInstall } from "@/hooks/use-pwa";
 import { LANGS, setLang, useLang } from "@/lib/i18n";
 import { PURCHASES } from "@/lib/plans";
 import { cn } from "@/lib/utils";
@@ -234,6 +235,7 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
   const locked = useIsProLocked();
   const admin = useEffectiveAdmin();
   const sync = useSyncState();
+  const { isInstalled } = usePWAInstall();
   const { openProLock, openAdminPanel } = useForms();
 
   const sidebarProfileName = sync.displayName ?? sync.email?.split("@")[0] ?? "Google खाते";
@@ -345,7 +347,7 @@ function SidebarNavContent({ onNavigate }: { onNavigate?: () => void }) {
           })}
           {group.title === "सेटअप" ? (
             <>
-              <PWAInstallMenuItem {...(onNavigate ? { onNavigate } : {})} />
+              {!isInstalled ? <PWAInstallMenuItem {...(onNavigate ? { onNavigate } : {})} /> : null}
               {admin.isAdmin ? (
                 <>
                   <button

@@ -160,8 +160,13 @@ export function PWAInstallBanner() {
 
 export function PWAInstallMenuItem({ onNavigate }: { onNavigate?: () => void }) {
   const { isInstalled, install } = usePWAInstall();
+  const [mounted, setMounted] = useState(false);
 
-  if (isInstalled) {
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted || isInstalled) {
     return null;
   }
 
@@ -190,8 +195,13 @@ export function PWAInstallButton({
   variant?: "header" | "sidebar" | "card";
 }) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const [mounted, setMounted] = useState(false);
 
-  if (isInstalled) {
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted || isInstalled) {
     return null;
   }
 
