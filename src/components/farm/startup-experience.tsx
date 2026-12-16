@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
 export const SPLASH_SESSION_KEY = "gavranfarm:splash-seen";
 export const ONBOARDING_LOCAL_KEY = "gavranfarm:onboarding-seen";
 
-const SPLASH_VISIBLE_MS = 5150;
-const SPLASH_TOTAL_MS = 5500;
+const SPLASH_VISIBLE_MS = 9650;
+const SPLASH_TOTAL_MS = 10000;
 
 const ONBOARDING_STEPS = [
   "Google ने लॉगिन करा",
@@ -237,7 +237,7 @@ export function StartupExperience() {
 
           <div className="relative z-10 flex w-full max-w-[16rem] flex-col items-center pb-2 sm:max-w-xs">
             <div className="h-2.5 w-full overflow-hidden rounded-full border border-[#F4C95D]/80 bg-[#091D13]/85 p-0.5 shadow-[0_0_16px_rgba(244,201,93,0.18)]">
-              <div className="h-full w-full origin-left animate-[splash-load_5.2s_ease-in-out_forwards] rounded-full bg-gradient-to-r from-[#D9A738] via-[#F4C95D] to-[#FFE79E]" />
+              <div className="h-full w-full origin-left animate-[splash-load_9.7s_ease-in-out_forwards] rounded-full bg-gradient-to-r from-[#D9A738] via-[#F4C95D] to-[#FFE79E]" />
             </div>
 
             <p className="mt-3 text-xs font-semibold text-[#F7F5EE]/90 sm:text-sm">
