@@ -1,4 +1,13 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { getSyncState } from "@/lib/farm/cloud-sync";
 import { getAdminState, getProState, resolveEffectiveAdmin } from "@/lib/farm/pro";
 import { isDemoActive } from "@/lib/farm/store";
@@ -44,6 +53,9 @@ type Ctx = {
   proLockedFeature: string | null;
   proFromLock: boolean;
   adminPanelOpen: boolean;
+  secretAdminOpen: boolean;
+  paymentModalOpen: boolean;
+  paymentModalFromReturn: boolean;
   open: (kind: FormKind, preset?: FormPreset) => void;
   close: () => void;
   openAllEntries: () => void;
@@ -54,7 +66,10 @@ type Ctx = {
   openProLock: (feature?: string) => void;
   closePro: () => void;
   openAdminPanel: () => void;
+  openSecretAdminGenerator: () => void;
   closeAdminPanel: () => void;
+  openPaymentModal: (opts?: { fromReturn?: boolean }) => void;
+  closePaymentModal: () => void;
 };
 
 const FormsContext = createContext<Ctx | null>(null);
@@ -81,6 +96,30 @@ export function FormsProvider({ children }: { children: ReactNode }) {
   const [proFromLock, setProFromLock] = useState(false);
   const [proLockedFeature, setProLockedFeature] = useState<string | null>(null);
   const [adminPanelOpen, setAdminPanelOpen] = useState(false);
+  const [secretAdminOpen, setSecretAdminOpen] = useState(false);
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
+  const [paymentModalFromReturn, setPaymentModalFromReturn] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("payment_success") !== "true") return;
+
+    params.delete("payment_success");
+    const nextSearch = params.toString();
+    const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`;
+    window.history.replaceState({}, "", cleanUrl);
+    try {
+      window.sessionStorage.setItem("gavranfarm:splash-seen", "1");
+      document.documentElement.dataset.splashSeen = "1";
+    } catch {
+      // ignore storage errors
+    }
+    setProOpen(false);
+    setAllEntriesOpen(false);
+    setPaymentModalFromReturn(true);
+    setPaymentModalOpen(true);
+  }, []);
 
   const openPro = useCallback((opts?: ProPromptOptions) => {
     setAllEntriesOpen(false);
@@ -138,7 +177,25 @@ export function FormsProvider({ children }: { children: ReactNode }) {
     setProOpen(false);
     setAdminPanelOpen(true);
   }, []);
-  const closeAdminPanel = useCallback(() => setAdminPanelOpen(false), []);
+  const openSecretAdminGenerator = useCallback(() => {
+    setAllEntriesOpen(false);
+    setProOpen(false);
+    setSecretAdminOpen(true);
+  }, []);
+  const closeAdminPanel = useCallback(() => {
+    setAdminPanelOpen(false);
+    setSecretAdminOpen(false);
+  }, []);
+  const openPaymentModal = useCallback((opts?: { fromReturn?: boolean }) => {
+    setAllEntriesOpen(false);
+    setProOpen(false);
+    setPaymentModalFromReturn(Boolean(opts?.fromReturn));
+    setPaymentModalOpen(true);
+  }, []);
+  const closePaymentModal = useCallback(() => {
+    setPaymentModalOpen(false);
+    setPaymentModalFromReturn(false);
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -150,6 +207,9 @@ export function FormsProvider({ children }: { children: ReactNode }) {
       proLockedFeature,
       proFromLock,
       adminPanelOpen,
+      secretAdminOpen,
+      paymentModalOpen,
+      paymentModalFromReturn,
       open,
       close,
       openAllEntries,
@@ -160,7 +220,10 @@ export function FormsProvider({ children }: { children: ReactNode }) {
       openProLock,
       closePro,
       openAdminPanel,
+      openSecretAdminGenerator,
       closeAdminPanel,
+      openPaymentModal,
+      closePaymentModal,
     }),
     [
       kind,
@@ -171,6 +234,9 @@ export function FormsProvider({ children }: { children: ReactNode }) {
       proLockedFeature,
       proFromLock,
       adminPanelOpen,
+      secretAdminOpen,
+      paymentModalOpen,
+      paymentModalFromReturn,
       open,
       close,
       openAllEntries,
@@ -181,7 +247,10 @@ export function FormsProvider({ children }: { children: ReactNode }) {
       openProLock,
       closePro,
       openAdminPanel,
+      openSecretAdminGenerator,
       closeAdminPanel,
+      openPaymentModal,
+      closePaymentModal,
     ],
   );
   return <FormsContext.Provider value={value}>{children}</FormsContext.Provider>;
@@ -191,4 +260,23 @@ export function useForms() {
   const ctx = useContext(FormsContext);
   if (!ctx) throw new Error("useForms must be used inside FormsProvider");
   return ctx;
+}
+
+export function useSecretAdminTrigger() {
+  const { openSecretAdminGenerator } = useForms();
+  const tapCountRef = useRef(0);
+  const lastTapAtRef = useRef(0);
+
+  return useCallback(() => {
+    const now = Date.now();
+    if (now - lastTapAtRef.current > 3000) {
+      tapCountRef.current = 0;
+    }
+    lastTapAtRef.current = now;
+    tapCountRef.current += 1;
+    if (tapCountRef.current >= 5) {
+      tapCountRef.current = 0;
+      openSecretAdminGenerator();
+    }
+  }, [openSecretAdminGenerator]);
 }

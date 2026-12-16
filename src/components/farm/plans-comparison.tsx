@@ -687,10 +687,13 @@ export function PlansComparison() {
           {/* Card 2: वार्षिक PRO (सर्वोत्तम मूल्य) — ₹799 / वर्ष */}
           <article className="flex flex-col justify-between rounded-3xl border-2 border-gold bg-pine p-5 text-pine-foreground shadow-card">
             <div>
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1 text-xs font-extrabold text-gold">
                   <Crown className="size-3.5" />
                   वार्षिक PRO (सर्वोत्तम मूल्य)
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-extrabold text-gold-foreground">
+                  ₹99 चे ई-बुक पूर्णपणे मोफत!
                 </span>
               </div>
               <h3 className="mt-1 font-display text-2xl font-extrabold text-pine-foreground tabular-nums">

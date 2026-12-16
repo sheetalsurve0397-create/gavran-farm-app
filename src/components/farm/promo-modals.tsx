@@ -86,7 +86,7 @@ function markFarmTypePrompted() {
 export function FarmTypeDialog() {
   const d = useFarm();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { farmTypeOpen, openFarmType, closeFarmType } = useForms();
+  const { farmTypeOpen, paymentModalOpen, openFarmType, closeFarmType } = useForms();
   const currentType = normalizeFarmType(d.settings.farmType);
   const [selected, setSelected] = useState<CanonicalFarmType>(currentType);
 
@@ -96,6 +96,7 @@ export function FarmTypeDialog() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (paymentModalOpen) return;
     if (d.settings.farmType) {
       markFarmTypePrompted();
       return;
@@ -129,7 +130,7 @@ export function FarmTypeDialog() {
       window.removeEventListener("gavranfarm:onboarding-closed", tryPrompt);
       window.removeEventListener("gavranfarm:splash-done", tryPrompt);
     };
-  }, [d.settings.farmType, openFarmType, pathname]);
+  }, [d.settings.farmType, openFarmType, pathname, paymentModalOpen]);
 
   const dismiss = () => {
     markFarmTypePrompted();
@@ -218,7 +219,7 @@ export function FarmTypeDialog() {
 }
 
 export function ProSheetDialog() {
-  const { proOpen, proFromLock, proLockedFeature, closePro } = useForms();
+  const { proOpen, proFromLock, proLockedFeature, closePro, openPaymentModal } = useForms();
   const demo = useDemoMode();
   const [plan, setPlan] = useState<"monthly" | "yearly">("yearly");
 
@@ -324,16 +325,18 @@ export function ProSheetDialog() {
               </div>
               <div
                 className={cn(
-                  "mt-0.5 text-[11px] font-bold",
-                  plan === "yearly" ? "text-gold" : "text-gold-deep",
+                  "mt-1.5 inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[11px] font-extrabold",
+                  plan === "yearly"
+                    ? "bg-gold text-gold-foreground"
+                    : "bg-tint-amber text-tint-amber-ink",
                 )}
               >
-                + ₹{PURCHASES.ebook.price} चे 15-धड्यांचे मराठी ई-बुक मोफत!
+                ₹{PURCHASES.ebook.price} चे ई-बुक पूर्णपणे मोफत!
               </div>
             </button>
           </div>
 
-          {/* Primary Payment & WhatsApp Activation CTAs */}
+          {/* Primary Payment & Activation CTAs */}
           <div className="grid gap-2 sm:grid-cols-2">
             <Button asChild variant="gold" size="lg" className="min-h-[44px] font-extrabold">
               <a href={activeUrl} target="_blank" rel="noopener noreferrer">
@@ -347,25 +350,33 @@ export function ProSheetDialog() {
               </a>
             </Button>
             <Button
-              asChild
+              type="button"
               size="lg"
-              className="min-h-[44px] bg-whatsapp font-extrabold text-white hover:brightness-95"
+              onClick={() => openPaymentModal({ fromReturn: false })}
+              className="min-h-[44px] bg-pine font-extrabold text-pine-foreground hover:bg-primary-deep"
             >
-              <a href={WHATSAPP_PRO_URL} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="size-4 shrink-0" />
-                <span>WhatsApp वर सक्रिय करा</span>
-              </a>
+              <Sparkles className="size-4 shrink-0 text-gold" />
+              <span>PRO ॲक्टिव्हेट करा (Payment ID टाका)</span>
             </Button>
           </div>
 
           {/* Persuasive Free vs PRO Comparison Matrix */}
           <FreeVsProMatrix compact />
 
-          {/* Activation Box */}
+          {/* Inline Payment ID Activation Box */}
           <ActivateProBox compact onActivated={closePro} />
 
           {/* Free E-book + WhatsApp Quick Links */}
-          <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
+            <a
+              href={PURCHASES.ebook.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-gold/60 bg-tint-amber px-3 py-2 font-extrabold text-tint-amber-ink hover:brightness-95"
+            >
+              <BookOpen className="size-4 shrink-0 text-gold-deep" />
+              <span>ई-बुक खरेदी करा (₹{PURCHASES.ebook.price})</span>
+            </a>
             <a
               href={PURCHASES.ebook.previewUrl}
               target="_blank"

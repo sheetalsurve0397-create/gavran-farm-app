@@ -230,7 +230,7 @@ function Plans() {
       <SectionHeader title="ॲप प्लॅन" sub="लवकर नोंदणी करा" />
       <div className="grid grid-cols-1 gap-2 @2xs:grid-cols-2">
         {plan("monthly", `₹${PURCHASES.monthly.price}`, "मासिक PRO")}
-        {plan("yearly", `₹${PURCHASES.yearly.price}`, "वार्षिक PRO", "मोफत ई-बुक")}
+        {plan("yearly", `₹${PURCHASES.yearly.price}`, "वार्षिक PRO", "₹99 चे ई-बुक पूर्णपणे मोफत!")}
       </div>
       <div className="mt-3 grid grid-cols-1 gap-2 @sm:grid-cols-2">
         <Button asChild>

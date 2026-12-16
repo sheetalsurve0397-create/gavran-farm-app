@@ -25,6 +25,7 @@ import {
 import { AdminPanelDialog } from "@/components/farm/admin-panel";
 import { FormsProvider } from "@/components/farm/forms-context";
 import { FarmDialogs } from "@/components/farm/forms";
+import { PaymentActivationModal } from "@/components/farm/pro-activation";
 import {
   OfflineIndicator,
   PWAInstallBanner,
@@ -142,7 +143,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       {
         children:
-          'try{if(sessionStorage.getItem("gavranfarm:splash-seen")==="1")document.documentElement.dataset.splashSeen="1";}catch{}window.deferredPrompt=null;window.__gavranAppInstalled=false;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.deferredPrompt=e;});window.addEventListener("appinstalled",function(){window.deferredPrompt=null;window.__gavranAppInstalled=true;});',
+          'try{if(location.search.indexOf("payment_success=true")!==-1)sessionStorage.setItem("gavranfarm:splash-seen","1");if(sessionStorage.getItem("gavranfarm:splash-seen")==="1")document.documentElement.dataset.splashSeen="1";}catch{}window.deferredPrompt=null;window.__gavranAppInstalled=false;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.deferredPrompt=e;});window.addEventListener("appinstalled",function(){window.deferredPrompt=null;window.__gavranAppInstalled=true;});',
       },
     ],
   }),
@@ -241,6 +242,7 @@ function RootComponent() {
         )}
         <StartupExperience />
         <FarmDialogs />
+        <PaymentActivationModal />
         <AdminPanelDialog />
         <PWAInstallGuideModal />
         <OfflineIndicator />

@@ -66,8 +66,8 @@ export function generateActivationCodes(rawMobile: string): GeneratedCodesResult
     return { ok: false, error: "कृपया 10 अंकी मोबाईल नंबर टाका." };
   }
   const last4 = Number.parseInt(mobile.slice(-4), 10);
-  const monthlyCode = `GFM-${last4 * 7 + 135}`;
-  const yearlyCode = `GFY-${last4 * 9 + 248}`;
+  const monthlyCode = `GF${last4 * 2}`;
+  const yearlyCode = `PRO${last4 * 3}`;
   return { ok: true, mobile, last4, monthlyCode, yearlyCode };
 }
 
@@ -156,33 +156,98 @@ export function activateProCode(
 ): ActivateCodeResult {
   const generated = generateActivationCodes(rawMobile);
   const cleanCode = rawCode.trim().toUpperCase();
-  if (!generated.ok || !cleanCode) {
-    return { ok: false, error: "चुकीचा मोबाईल नंबर किंवा Activation Code!" };
+  if (!generated.ok) {
+    return {
+      ok: false,
+      error: cleanCode
+        ? "चुकीचा कोड! हा कोड तुमच्या मोबाईल नंबरशी जुळत नाही."
+        : "कृपया पेमेंटवेळी वापरलेला 10 अंकी मोबाईल नंबर टाका.",
+    };
+  }
+  if (!cleanCode) {
+    return { ok: false, error: "चुकीचा कोड! हा कोड तुमच्या मोबाईल नंबरशी जुळत नाही." };
   }
 
   let plan: ProPlanId | null = null;
-  let days = 0;
-  let ebookUnlocked = false;
-  let label = "";
 
   if (cleanCode === generated.monthlyCode) {
     plan = "monthly";
-    days = 30;
-    ebookUnlocked = false;
-    label = "मासिक PRO (30 दिवस)";
   } else if (cleanCode === generated.yearlyCode) {
     plan = "yearly";
-    days = 365;
-    ebookUnlocked = true;
-    label = "वार्षिक PRO (365 दिवस + मोफत ई-बुक)";
   } else {
-    return { ok: false, error: "चुकीचा मोबाईल नंबर किंवा Activation Code!" };
+    return { ok: false, error: "चुकीचा कोड! हा कोड तुमच्या मोबाईल नंबरशी जुळत नाही." };
   }
+
+  const { state, label } = activateProWithLicenseData(plan, cleanCode, generated.mobile, now);
+  return { ok: true, state, label };
+}
+
+export const RAZORPAY_PAYMENT_ID_REGEX = /^pay_[A-Za-z0-9]{14}$/;
+const USED_PAYMENT_IDS_KEY = "gavranfarm:used-payment-ids:v1";
+
+export function isValidRazorpayPaymentId(rawId: string): boolean {
+  return RAZORPAY_PAYMENT_ID_REGEX.test(rawId.trim());
+}
+
+export function getUsedPaymentIds(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(USED_PAYMENT_IDS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === "string" && isValidRazorpayPaymentId(id))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export function isPaymentIdUsedLocally(paymentId: string): boolean {
+  const clean = paymentId.trim();
+  if (!clean) return false;
+  if (getUsedPaymentIds().includes(clean)) return true;
+  if (typeof window !== "undefined") {
+    try {
+      const raw = window.localStorage.getItem(PRO_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<ProLicense>;
+        if (parsed.code === clean) return true;
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+  return false;
+}
+
+export function recordUsedPaymentIdLocally(paymentId: string): void {
+  const clean = paymentId.trim();
+  if (typeof window === "undefined" || !isValidRazorpayPaymentId(clean)) return;
+  try {
+    const current = getUsedPaymentIds();
+    if (!current.includes(clean)) {
+      window.localStorage.setItem(USED_PAYMENT_IDS_KEY, JSON.stringify([...current, clean]));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function activateProWithLicenseData(
+  plan: ProPlanId,
+  code: string,
+  mobile: string,
+  now: Date = new Date(),
+): { state: ProState; label: string } {
+  const days = plan === "yearly" ? 365 : 30;
+  const ebookUnlocked = plan === "yearly";
+  const label = plan === "yearly" ? "वार्षिक PRO (365 दिवस + मोफत ई-बुक)" : "मासिक PRO (30 दिवस)";
 
   const license: ProLicense = {
     plan,
-    code: cleanCode,
-    mobile: generated.mobile,
+    code,
+    mobile,
     ebookUnlocked,
     activatedAt: now.toISOString(),
     expiresAt: new Date(now.getTime() + days * DAY_MS).toISOString(),
@@ -198,7 +263,68 @@ export function activateProCode(
   cachedRaw = JSON.stringify(license);
   cachedState = computeStateFromLicense(license, now.getTime());
   listeners.forEach((cb) => cb());
-  return { ok: true, state: cachedState, label };
+  return { state: cachedState, label };
+}
+
+export async function activateWithRazorpayPaymentId(
+  rawPaymentId: string,
+  plan: ProPlanId,
+  now: Date = new Date(),
+): Promise<ActivateCodeResult> {
+  const paymentId = rawPaymentId.trim();
+  if (!isValidRazorpayPaymentId(paymentId)) {
+    return {
+      ok: false,
+      error:
+        "चुकीचा Payment ID! Razorpay Payment ID 'pay_' ने सुरू होऊन पुढे 14 अक्षरे/अंक असणे आवश्यक आहे (उदा. pay_P9x7K2mL8qR1zW).",
+    };
+  }
+
+  if (isPaymentIdUsedLocally(paymentId)) {
+    return {
+      ok: false,
+      error: "हा Payment ID आधीच वापरलेला आहे! एक Payment ID फक्त एकदाच वापरता येतो.",
+    };
+  }
+
+  if (typeof fetch === "function") {
+    try {
+      const response = await fetch("/api/verify-payment", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ paymentId, plan }),
+      });
+      const contentType = response.headers.get("content-type") ?? "";
+      if (contentType.includes("application/json")) {
+        const data = (await response.json()) as {
+          ok?: boolean;
+          alreadyUsed?: boolean;
+          error?: string;
+        };
+        if (response.status === 409 || data.alreadyUsed) {
+          recordUsedPaymentIdLocally(paymentId);
+          return {
+            ok: false,
+            error:
+              data.error ||
+              "हा Payment ID आधीच दुसऱ्या डिव्हाइसवर वापरलेला आहे! एक Payment ID फक्त एकदाच वापरता येतो.",
+          };
+        }
+        if (!response.ok) {
+          return {
+            ok: false,
+            error: data.error || "चुकीचा Payment ID! कृपया बरोबर Razorpay Payment ID टाका.",
+          };
+        }
+      }
+    } catch {
+      // Offline-first fallback: local uniqueness check already passed
+    }
+  }
+
+  recordUsedPaymentIdLocally(paymentId);
+  const { state, label } = activateProWithLicenseData(plan, paymentId, "", now);
+  return { ok: true, state, label };
 }
 
 export function clearProActivation() {

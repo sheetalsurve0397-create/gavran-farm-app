@@ -19,8 +19,12 @@ import { toast } from "sonner";
 import { AccountSync } from "@/components/farm/account-sync";
 import { Batches } from "@/components/farm/batches";
 import { DataBackupCard } from "@/components/farm/data-backup";
-import { useForms } from "@/components/farm/forms-context";
-import { useEffectiveAdmin, useHasFreeEbook } from "@/components/farm/pro-activation";
+import { useForms, useSecretAdminTrigger } from "@/components/farm/forms-context";
+import {
+  ActivateProBox,
+  useEffectiveAdmin,
+  useHasFreeEbook,
+} from "@/components/farm/pro-activation";
 import { PWAInstallButton } from "@/components/farm/pwa-install";
 import { PageTitle, Panel, SectionHeader } from "@/components/farm/ui-bits";
 import { UserGuide } from "@/components/site/user-guide";
@@ -140,7 +144,7 @@ function FarmSwitcher() {
 
 function PlansAndSupport() {
   const hasFreeEbook = useHasFreeEbook();
-  const { openPro } = useForms();
+  const { openPro, openPaymentModal } = useForms();
 
   return (
     <div className="grid gap-5">
@@ -160,19 +164,35 @@ function PlansAndSupport() {
             </Button>
           }
         />
-        <button
-          type="button"
-          onClick={() => openPro({ locked: false })}
-          className="mb-3 flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-gold/60 bg-tint-amber px-3.5 py-2.5 text-left text-xs font-extrabold text-tint-amber-ink transition-colors hover:bg-tint-amber/80"
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <Crown className="size-4 shrink-0 text-gold-deep" />
-            <span>₹99/महिना व ₹799/वर्ष + मोफत ई-बुक</span>
-          </span>
-          <span className="rounded-lg bg-pine px-2 py-0.5 text-[11px] text-gold">
-            Free vs PRO तुलना पहा
-          </span>
-        </button>
+        <div className="mb-3 grid gap-2 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() => openPro({ locked: false })}
+            className="flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-gold/60 bg-tint-amber px-3.5 py-2.5 text-left text-xs font-extrabold text-tint-amber-ink transition-colors hover:bg-tint-amber/80"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Crown className="size-4 shrink-0 text-gold-deep" />
+              <span>₹99/महिना व ₹799/वर्ष + मोफत ई-बुक</span>
+            </span>
+            <span className="rounded-lg bg-pine px-2 py-0.5 text-[11px] text-gold">
+              Free vs PRO तुलना पहा
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openPaymentModal({ fromReturn: false })}
+            className="flex w-full items-center justify-between gap-2 rounded-2xl border-2 border-pine bg-pine px-3.5 py-2.5 text-left text-xs font-extrabold text-pine-foreground transition-colors hover:bg-primary-deep"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <KeyRound className="size-4 shrink-0 text-gold" />
+              <span>PRO ॲक्टिव्हेट करा (Payment ID टाका)</span>
+            </span>
+            <span className="rounded-lg bg-gold px-2 py-0.5 text-[11px] font-extrabold text-gold-foreground">
+              तत्काळ अनलॉक
+            </span>
+          </button>
+        </div>
         <div className="grid gap-3 @sm:grid-cols-2">
           <div className="min-w-0 rounded-2xl border border-card-line bg-card p-4">
             <div className="text-sm font-bold text-primary">मासिक PRO</div>
@@ -190,7 +210,12 @@ function PlansAndSupport() {
             </Button>
           </div>
           <div className="min-w-0 rounded-2xl border border-gold bg-pine p-4 text-pine-foreground">
-            <div className="text-sm font-bold text-gold">वार्षिक PRO · सर्वोत्तम मूल्य</div>
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="text-sm font-bold text-gold">वार्षिक PRO · सर्वोत्तम मूल्य</div>
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-extrabold text-gold-foreground">
+                ₹99 चे ई-बुक पूर्णपणे मोफत!
+              </span>
+            </div>
             <div className="mt-1 font-display text-2xl font-extrabold">
               ₹{PURCHASES.yearly.price}/वर्ष
             </div>
@@ -255,6 +280,8 @@ function PlansAndSupport() {
           </div>
         )}
       </Panel>
+
+      <ActivateProBox />
 
       <Panel>
         <SectionHeader title="WhatsApp मदत" sub="कोणत्याही मदतीसाठी थेट संपर्क साधा" />
@@ -328,6 +355,7 @@ function SettingsForm() {
 function More() {
   const admin = useEffectiveAdmin();
   const { openAdminPanel } = useForms();
+  const handleSecretAdminTap = useSecretAdminTrigger();
 
   return (
     <div className="grid w-full min-w-0 gap-5">
@@ -374,7 +402,12 @@ function More() {
       <Batches />
       <SettingsForm />
       <DataBackupCard showRestore showReset />
-      <p className="text-center text-xs text-muted-foreground">GavRanFarm · इंटरनेट नसतानाही चालते</p>
+      <p
+        onClick={handleSecretAdminTap}
+        className="select-none text-center text-xs text-muted-foreground"
+      >
+        GavRanFarm · इंटरनेट नसतानाही चालते
+      </p>
     </div>
   );
 }

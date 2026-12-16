@@ -1,11 +1,12 @@
 import {
   BookOpen,
+  Check,
   CheckCircle2,
   Crown,
   Eye,
   KeyRound,
   Lock,
-  Phone,
+  Receipt,
   ShieldCheck,
   Sparkles,
   Unlock,
@@ -14,18 +15,28 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import { useForms } from "@/components/farm/forms-context";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useSyncState } from "@/lib/farm/cloud-sync";
 import { fmtNum } from "@/lib/farm/format";
 import {
-  activateProCode,
+  activateWithRazorpayPaymentId,
   resolveEffectiveAdmin,
   toggleAdminLockPreview,
   useAdminState,
   useProState,
+  type ProPlanId,
 } from "@/lib/farm/pro";
 import { setDemoMode, useDemoMode } from "@/lib/farm/store";
 import { PURCHASES } from "@/lib/plans";
 import { cn } from "@/lib/utils";
+
+const PAYMENT_SUCCESS_TITLE = "अभिनंदन! तुमचा GavRan Farm PRO प्लॅन यशस्वीरीत्या सक्रिय झाला आहे!";
 
 export function useEffectiveAdmin() {
   const sync = useSyncState();
@@ -50,6 +61,192 @@ export function useHasFreeEbook(): boolean {
   return pro.active && pro.ebookUnlocked;
 }
 
+function PaymentIdPlanForm({
+  onActivated,
+  autoFocus = false,
+}: {
+  onActivated: (plan: ProPlanId) => void;
+  autoFocus?: boolean;
+}) {
+  const [paymentId, setPaymentId] = useState("");
+  const [plan, setPlan] = useState<ProPlanId>("yearly");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    const res = await activateWithRazorpayPaymentId(paymentId, plan);
+    setBusy(false);
+    if (!res.ok) {
+      setError(res.error);
+      toast.error(res.error);
+      return;
+    }
+    setError("");
+    setPaymentId("");
+    toast.success(PAYMENT_SUCCESS_TITLE);
+    onActivated(plan);
+  };
+
+  return (
+    <form onSubmit={(e) => void submit(e)} className="grid gap-3">
+      <div className="grid gap-1.5">
+        <span className="text-xs font-bold text-foreground">तुमचा PRO प्लॅन निवडा</span>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <button
+            type="button"
+            aria-pressed={plan === "monthly"}
+            onClick={() => {
+              setPlan("monthly");
+              if (error) setError("");
+            }}
+            className={cn(
+              "flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-extrabold transition-colors",
+              plan === "monthly"
+                ? "border-2 border-pine bg-tint-green text-primary"
+                : "border-card-line bg-card text-foreground hover:bg-muted/60",
+            )}
+          >
+            <span>₹99 मासिक PRO - 30 दिवस</span>
+            {plan === "monthly" ? <Check className="size-4 shrink-0 text-pine" /> : null}
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={plan === "yearly"}
+            onClick={() => {
+              setPlan("yearly");
+              if (error) setError("");
+            }}
+            className={cn(
+              "flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-extrabold transition-colors",
+              plan === "yearly"
+                ? "border-2 border-gold bg-pine text-gold"
+                : "border-card-line bg-card text-foreground hover:bg-muted/60",
+            )}
+          >
+            <span>₹799 वार्षिक PRO - 365 दिवस</span>
+            {plan === "yearly" ? <Check className="size-4 shrink-0 text-gold" /> : null}
+          </button>
+        </div>
+      </div>
+
+      <label className="grid gap-1.5">
+        <span className="text-xs font-bold text-foreground">
+          Razorpay Payment ID (उदा. pay_P9x7K2mL8qR1zW)
+        </span>
+        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="relative">
+            <Receipt className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="text"
+              autoFocus={autoFocus}
+              value={paymentId}
+              onChange={(e) => {
+                setPaymentId(e.target.value.replace(/\s/g, ""));
+                if (error) setError("");
+              }}
+              placeholder="pay_P9x7K2mL8qR1zW"
+              aria-label="Razorpay Payment ID"
+              className="field bg-card pl-9 font-mono font-bold"
+            />
+          </div>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={busy}
+            className="bg-pine font-extrabold text-pine-foreground hover:bg-primary-deep"
+          >
+            <Unlock className="size-4 text-gold" />
+            <span>{busy ? "तपासत आहे..." : "PRO सक्रिय करा"}</span>
+          </Button>
+        </div>
+      </label>
+
+      {error ? <p className="text-xs font-semibold text-destructive">{error}</p> : null}
+    </form>
+  );
+}
+
+export function PaymentActivationModal() {
+  const { paymentModalOpen, paymentModalFromReturn, closePaymentModal } = useForms();
+  const [activatedPlan, setActivatedPlan] = useState<ProPlanId | null>(null);
+
+  const handleClose = () => {
+    setActivatedPlan(null);
+    closePaymentModal();
+  };
+
+  return (
+    <Dialog
+      open={paymentModalOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
+      <DialogContent className="rounded-3xl border border-gold/60 bg-card p-5 text-foreground sm:max-w-md">
+        {activatedPlan ? (
+          <div className="grid gap-4 py-2 text-center">
+            <div className="mx-auto grid size-14 place-items-center rounded-full bg-tint-green text-success">
+              <CheckCircle2 className="size-8" />
+            </div>
+            <DialogHeader className="text-center">
+              <DialogTitle className="font-display text-lg font-extrabold leading-snug text-primary sm:text-xl">
+                {PAYMENT_SUCCESS_TITLE}
+              </DialogTitle>
+              <DialogDescription className="mt-1 text-xs font-semibold text-muted-foreground sm:text-sm">
+                {activatedPlan === "yearly"
+                  ? "तुमचा ₹799 वार्षिक PRO प्लॅन (365 दिवस + ₹99 ई-बुक मोफत) आता सुरू झाला आहे."
+                  : "तुमचा ₹99 मासिक PRO प्लॅन (30 दिवस) आता सुरू झाला आहे."}
+              </DialogDescription>
+            </DialogHeader>
+            {activatedPlan === "yearly" ? (
+              <Button asChild variant="outline" size="lg" className="w-full font-bold">
+                <a href={PURCHASES.ebook.previewUrl} target="_blank" rel="noopener noreferrer">
+                  <BookOpen className="size-4 text-primary" />
+                  <span>मोफत ई-बुक वाचा</span>
+                </a>
+              </Button>
+            ) : null}
+            <Button
+              type="button"
+              size="lg"
+              onClick={handleClose}
+              className="w-full bg-pine font-extrabold text-pine-foreground hover:bg-primary-deep"
+            >
+              <span>ठीक आहे · ॲप वापरा</span>
+            </Button>
+          </div>
+        ) : (
+          <>
+            <DialogHeader className="text-left">
+              <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-tint-green px-3 py-1 text-xs font-extrabold text-tint-green-ink">
+                <Crown className="size-3.5 text-gold-deep" />
+                <span>तत्काळ स्वयंचलित सक्रियता</span>
+              </div>
+              <DialogTitle className="mt-2 font-display text-lg font-extrabold leading-snug text-primary sm:text-xl">
+                {paymentModalFromReturn
+                  ? "पेमेंट यशस्वी! तुमचा PRO प्लॅन सक्रिय करा"
+                  : "PRO ॲक्टिव्हेट करा (Payment ID टाका)"}
+              </DialogTitle>
+              <DialogDescription className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                तुमच्या ईमेलवर आलेल्या Razorpay पावतीमधील Payment ID (जो pay_ ने सुरू होतो) खाली टाका आणि
+                तुमचा प्लॅन निवडा.
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="mt-2">
+              <PaymentIdPlanForm autoFocus onActivated={(p) => setActivatedPlan(p)} />
+            </div>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export function ActivateProBox({
   onActivated,
   compact = false,
@@ -59,72 +256,37 @@ export function ActivateProBox({
 }) {
   const pro = useProState();
   const admin = useEffectiveAdmin();
-  const [mobile, setMobile] = useState("");
-  const [code, setCode] = useState("");
-  const [error, setError] = useState("");
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const res = activateProCode(mobile, code);
-    if (!res.ok) {
-      setError(res.error);
-      toast.error(res.error);
-      return;
-    }
-    setError("");
-    setMobile("");
-    setCode("");
-    toast.success(`${res.label} सक्रिय झाले! सर्व कुलूप उघडले आहेत.`);
-    onActivated?.();
-  };
+  const [activatedPlan, setActivatedPlan] = useState<ProPlanId | null>(null);
 
   return (
-    <div
-      className={cn(
-        "rounded-2xl border border-pine/25 bg-tint-green/45",
-        compact ? "p-3.5" : "p-4 sm:p-5",
-      )}
-    >
-      <div className="flex items-start gap-2.5">
-        <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-pine text-gold">
-          <KeyRound className="size-4" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="font-display text-sm font-extrabold text-primary sm:text-base">
-            पेमेंट केले आहे? PRO सक्रिय करा (Activate PRO)
-          </h3>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            तुमचा 10 अंकी मोबाईल नंबर आणि WhatsApp वरून मिळालेला Activation Code टाका.
-          </p>
+    <>
+      <div
+        className={cn(
+          "rounded-2xl border border-pine/25 bg-tint-green/45",
+          compact ? "p-3.5" : "p-4 sm:p-5",
+        )}
+      >
+        <div className="flex items-start gap-2.5">
+          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-pine text-gold">
+            <KeyRound className="size-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-sm font-extrabold text-primary sm:text-base">
+              PRO ॲक्टिव्हेट करा (Payment ID टाका)
+            </h3>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              तुमच्या ईमेलवर आलेल्या Razorpay पावतीमधील Payment ID (जो pay_ ने सुरू होतो) खाली टाका आणि तुमचा
+              प्लॅन निवडा.
+            </p>
+          </div>
         </div>
-      </div>
 
-      {admin.isAdmin && !admin.previewCustomerLock ? (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/30 bg-card px-3 py-2.5 text-xs font-bold text-tint-green-ink">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="size-4 shrink-0 text-success" />
-            <span>Admin प्रवेश · सर्व PRO सुविधा व मोफत ई-बुक कायमचे खुले आहेत</span>
-          </span>
-          <a
-            href={PURCHASES.ebook.previewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-pine px-2.5 py-1 text-[11px] font-extrabold text-gold hover:bg-primary-deep"
-          >
-            <BookOpen className="size-3.5" />
-            <span>मोफत ई-बुक वाचा</span>
-          </a>
-        </div>
-      ) : pro.active ? (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/30 bg-card px-3 py-2.5 text-xs font-bold text-tint-green-ink">
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="size-4 shrink-0 text-success" />
-            <span>
-              PRO सक्रिय ({pro.plan === "yearly" ? "वार्षिक PRO + मोफत ई-बुक" : "मासिक PRO"}) · वैधता
-              शिल्लक {fmtNum(pro.daysRemaining)} दिवस
+        {admin.isAdmin && !admin.previewCustomerLock ? (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/30 bg-card px-3 py-2.5 text-xs font-bold text-tint-green-ink">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="size-4 shrink-0 text-success" />
+              <span>Admin प्रवेश · सर्व PRO सुविधा व मोफत ई-बुक कायमचे खुले आहेत</span>
             </span>
-          </span>
-          {pro.ebookUnlocked ? (
             <a
               href={PURCHASES.ebook.previewUrl}
               target="_blank"
@@ -134,54 +296,76 @@ export function ActivateProBox({
               <BookOpen className="size-3.5" />
               <span>मोफत ई-बुक वाचा</span>
             </a>
-          ) : null}
-        </div>
-      ) : null}
+          </div>
+        ) : pro.active ? (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/30 bg-card px-3 py-2.5 text-xs font-bold text-tint-green-ink">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="size-4 shrink-0 text-success" />
+              <span>
+                PRO सक्रिय ({pro.plan === "yearly" ? "वार्षिक PRO + मोफत ई-बुक" : "मासिक PRO"}) · वैधता
+                शिल्लक {fmtNum(pro.daysRemaining)} दिवस
+              </span>
+            </span>
+            {pro.ebookUnlocked ? (
+              <a
+                href={PURCHASES.ebook.previewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg bg-pine px-2.5 py-1 text-[11px] font-extrabold text-gold hover:bg-primary-deep"
+              >
+                <BookOpen className="size-3.5" />
+                <span>मोफत ई-बुक वाचा</span>
+              </a>
+            ) : null}
+          </div>
+        ) : null}
 
-      <form onSubmit={submit} className="mt-3 grid gap-2">
-        <div className="relative">
-          <Phone className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="tel"
-            inputMode="numeric"
-            maxLength={10}
-            value={mobile}
-            onChange={(e) => {
-              const digitsOnly = e.target.value.replace(/\D/g, "").slice(0, 10);
-              setMobile(digitsOnly);
-              if (error) setError("");
+        <div className="mt-3">
+          <PaymentIdPlanForm
+            onActivated={(plan) => {
+              setActivatedPlan(plan);
             }}
-            placeholder="तुमचा मोबाईल नंबर टाका"
-            aria-label="तुमचा मोबाईल नंबर टाका"
-            className="field bg-card pl-9 font-bold tabular-nums"
           />
         </div>
+      </div>
 
-        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-          <input
-            type="text"
-            value={code}
-            onChange={(e) => {
-              setCode(e.target.value.toUpperCase());
-              if (error) setError("");
-            }}
-            placeholder="ACTIVATION CODE टाका"
-            aria-label="ACTIVATION CODE टाका"
-            className="field bg-card font-bold"
-          />
+      <Dialog
+        open={activatedPlan !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setActivatedPlan(null);
+            onActivated?.();
+          }
+        }}
+      >
+        <DialogContent className="rounded-3xl border border-gold/60 bg-card p-5 text-center text-foreground sm:max-w-md">
+          <div className="mx-auto grid size-14 place-items-center rounded-full bg-tint-green text-success">
+            <CheckCircle2 className="size-8" />
+          </div>
+          <DialogHeader className="text-center">
+            <DialogTitle className="font-display text-lg font-extrabold leading-snug text-primary sm:text-xl">
+              {PAYMENT_SUCCESS_TITLE}
+            </DialogTitle>
+            <DialogDescription className="mt-1 text-xs font-semibold text-muted-foreground sm:text-sm">
+              {activatedPlan === "yearly"
+                ? "तुमचा ₹799 वार्षिक PRO प्लॅन (365 दिवस + ₹99 ई-बुक मोफत) आता सुरू झाला आहे."
+                : "तुमचा ₹99 मासिक PRO प्लॅन (30 दिवस) आता सुरू झाला आहे."}
+            </DialogDescription>
+          </DialogHeader>
           <Button
-            type="submit"
+            type="button"
             size="lg"
-            className="bg-pine font-extrabold text-pine-foreground hover:bg-primary-deep"
+            onClick={() => {
+              setActivatedPlan(null);
+              onActivated?.();
+            }}
+            className="w-full bg-pine font-extrabold text-pine-foreground hover:bg-primary-deep"
           >
-            <Unlock className="size-4 text-gold" />
-            <span>अ‍ॅप अनलॉक करा</span>
+            <span>ठीक आहे · ॲप वापरा</span>
           </Button>
-        </div>
-      </form>
-
-      {error ? <p className="mt-1.5 text-xs font-semibold text-destructive">{error}</p> : null}
-    </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 

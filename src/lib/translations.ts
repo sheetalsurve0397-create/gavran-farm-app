@@ -2269,4 +2269,44 @@ export const translations: Record<string, readonly [string, string]> = {
     "Use 'Practice Demo' so beginners can learn freely without altering real farm records.",
     "नए सीखने वालों के लिए 'अभ्यास डेमो' उपयोग करें ताकि असली डेटा सुरक्षित रहे।",
   ],
+  "₹99 चे ई-बुक पूर्णपणे मोफत!": ["₹99 E-Book completely FREE!", "₹99 की ई-बुक बिल्कुल मुफ्त!"],
+  "मासिक PRO घ्या (₹99)": ["Get Monthly PRO (₹99)", "मासिक PRO लें (₹99)"],
+  "वार्षिक PRO घ्या (₹799)": ["Get Yearly PRO (₹799)", "वार्षिक PRO लें (₹799)"],
+  "अभिनंदन! तुमच्या मोबाईल नंबरवर PRO प्लॅन यशस्वीरीत्या सक्रिय झाला आहे.": [
+    "Congratulations! The PRO plan has been successfully activated on your mobile number.",
+    "बधाई हो! आपके मोबाइल नंबर पर PRO प्लान सफलतापूर्वक सक्रिय हो गया है।",
+  ],
+  "चुकीचा कोड! हा कोड तुमच्या मोबाईल नंबरशी जुळत नाही.": [
+    "Invalid code! This code does not match your mobile number.",
+    "गलत कोड! यह कोड आपके मोबाइल नंबर से मेल नहीं खाता।",
+  ],
+  "10 अंकी मोबाईल नंबर (पेमेंटवेळी वापरलेला)": [
+    "10-digit Mobile Number (used during payment)",
+    "10 अंकों का मोबाइल नंबर (पेमेंट के समय उपयोग किया गया)",
+  ],
+  "कॉपी करून WhatsApp पाठवा": ["Copy & Send on WhatsApp", "कॉपी करके WhatsApp भेजें"],
+  "पेमेंट यशस्वी! तुमचा PRO प्लॅन सक्रिय करा": [
+    "Payment Successful! Activate Your PRO Plan",
+    "पेमेंट सफल! अपना PRO प्लान सक्रिय करें",
+  ],
+  "तुमच्या ईमेलवर आलेल्या Razorpay पावतीमधील Payment ID (जो pay_ ने सुरू होतो) खाली टाका आणि तुमचा प्लॅन निवडा.": [
+    "Enter the Payment ID (starting with pay_) from your Razorpay email receipt below and choose your plan.",
+    "अपने ईमेल पर आई Razorpay रसीद से Payment ID (जो pay_ से शुरू होता है) नीचे डालें और अपना प्लान चुनें।",
+  ],
+  "PRO ॲक्टिव्हेट करा (Payment ID टाका)": [
+    "Activate PRO (Enter Payment ID)",
+    "PRO एक्टिवेट करें (Payment ID डालें)",
+  ],
+  "₹99 मासिक PRO - 30 दिवस": ["₹99 Monthly PRO - 30 Days", "₹99 मासिक PRO - 30 दिन"],
+  "₹799 वार्षिक PRO - 365 दिवस": ["₹799 Yearly PRO - 365 Days", "₹799 वार्षिक PRO - 365 दिन"],
+  "अभिनंदन! तुमचा GavRan Farm PRO प्लॅन यशस्वीरीत्या सक्रिय झाला आहे!": [
+    "Congratulations! Your GavRan Farm PRO plan has been successfully activated!",
+    "बधाई हो! आपका GavRan Farm PRO प्लान सफलतापूर्वक सक्रिय हो गया है!",
+  ],
+  "हा Payment ID आधीच वापरलेला आहे! एक Payment ID फक्त एकदाच वापरता येतो.": [
+    "This Payment ID has already been used! Each Payment ID can only be used once.",
+    "यह Payment ID पहले ही उपयोग किया जा चुका है! एक Payment ID केवल एक बार उपयोग किया जा सकता है।",
+  ],
+  "PRO सक्रिय करा": ["Activate PRO", "PRO सक्रिय करें"],
+  "तत्काळ अनलॉक": ["Instant Unlock", "तुरंत अनलॉक"],
 };

@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useForms } from "@/components/farm/forms-context";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -106,6 +107,7 @@ function BotanicalCornerAccent({ className }: { className?: string }) {
 export function StartupExperience() {
   const t = useT();
   const navigate = useNavigate();
+  const { paymentModalOpen } = useForms();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const inAppShell = isAppShellRoute(pathname);
 
@@ -156,7 +158,7 @@ export function StartupExperience() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!inAppShell || splashPhase !== "done" || pathname === "/guide") return;
+    if (!inAppShell || splashPhase !== "done" || pathname === "/guide" || paymentModalOpen) return;
 
     try {
       if (window.localStorage.getItem(ONBOARDING_LOCAL_KEY) !== "1") {
@@ -165,7 +167,7 @@ export function StartupExperience() {
     } catch {
       // ignore storage errors
     }
-  }, [inAppShell, pathname, splashPhase]);
+  }, [inAppShell, pathname, paymentModalOpen, splashPhase]);
 
   const dismissOnboarding = (goToGuide = false) => {
     try {

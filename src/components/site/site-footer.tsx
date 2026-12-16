@@ -10,13 +10,19 @@ import {
   ShieldCheck,
   Tag,
 } from "lucide-react";
+import { useSecretAdminTrigger } from "@/components/farm/forms-context";
 import { UserGuide } from "./user-guide";
 
 export function SiteFooter() {
+  const handleSecretAdminTap = useSecretAdminTrigger();
+
   return (
     <footer className="mx-auto mt-2 w-full max-w-7xl px-3 pb-[85px] sm:px-5 lg:px-8 lg:pb-10">
       <div className="grid gap-3 rounded-3xl border border-card-line bg-card p-4 text-center shadow-card">
-        <div className="font-brand text-lg font-extrabold">
+        <div
+          onClick={handleSecretAdminTap}
+          className="select-none font-brand text-lg font-extrabold"
+        >
           <span className="text-primary">GavRan</span> <span className="text-gold">Farm</span>{" "}
           <span className="text-primary">Team</span>
         </div>
